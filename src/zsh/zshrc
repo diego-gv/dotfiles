@@ -45,15 +45,40 @@ source $ZSH_CUSTOM/zsh-docker-wrapper.zsh
 source $ZSH_CUSTOM/zsh-utils.zsh
 
 # Initialize starship in zsh
-eval "$(starship init zsh)"
+if command -v starship >/dev/null 2>&1; then
+    eval "$(starship init zsh)"
+fi
 
 # Make nvm available in the terminal
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+if [[ -s "$HOME/.nvm/nvm.sh" ]]; then
+    export NVM_DIR="$HOME/.nvm"
+    source "$NVM_DIR/nvm.sh"
+    [[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
+fi
 
 # Make pyenv available in the terminal
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - bash)"
-eval "$(pyenv virtualenv-init -)"
+if [[ -d "$HOME/.pyenv" ]]; then
+    export PYENV_ROOT="$HOME/.pyenv"
+    if [[ -d "$PYENV_ROOT/bin" && ${path[(Ie)$PYENV_ROOT/bin]} -eq 0 ]]; then
+        path=("$PYENV_ROOT/bin" $path)
+    fi
+fi
+if command -v pyenv >/dev/null 2>&1; then
+    eval "$(pyenv init - zsh)"
+    if pyenv commands | command grep -qx 'virtualenv-init'; then
+        eval "$(pyenv virtualenv-init -)"
+    fi
+fi
+
+# JDKs used by projects requiring different Java versions
+if [[ -x /usr/lib/jvm/java-11-openjdk-amd64/bin/javac ]]; then
+    export JAVA_HOME_11=/usr/lib/jvm/java-11-openjdk-amd64
+fi
+if [[ -x /usr/lib/jvm/java-21-openjdk-amd64/bin/javac ]]; then
+    export JAVA_HOME_21=/usr/lib/jvm/java-21-openjdk-amd64
+fi
+
+# Make opencode available in the terminal
+if [[ -x "$HOME/.opencode/bin/opencode" && ${path[(Ie)$HOME/.opencode/bin]} -eq 0 ]]; then
+    path=("$HOME/.opencode/bin" $path)
+fi
