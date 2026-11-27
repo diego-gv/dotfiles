@@ -43,5 +43,5 @@ alias clear-cache="sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'"
 alias clear-ram="sudo sysctl -w vm.drop_caches=3"
 
 # Dropbox
-alias dropbox-up='rclone copy "$HOME/Dropbox" dropbox: --filter-from "$HOME/.config/rclone/dropbox-filter.txt" -P'
-alias dropbox-down='rclone copy dropbox: "$HOME/Dropbox" --filter-from "$HOME/.config/rclone/dropbox-filter.txt" -P'
+alias dropbox-upload='rclone copy "$HOME/Dropbox" dropbox: --filter-from "$HOME/.config/rclone/dropbox-filter.txt" -P'
+alias dropbox-download='rclone copy dropbox: "$HOME/Dropbox" --filter-from "$HOME/.config/rclone/dropbox-filter.txt" -P'
