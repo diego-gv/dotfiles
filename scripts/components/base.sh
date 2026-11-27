@@ -5,8 +5,8 @@
 # Purpose: prepare a minimal Ubuntu system for later dotfiles installation.
 # Dependencies: Ubuntu 26.04 amd64, APT, dpkg, and administrator privileges
 # only when package metadata must be refreshed or packages installed.
-# Side effects: refreshes local APT package indexes and installs curl and wget
-# if either package is absent. It does not configure either tool, modify user
+# Side effects: refreshes local APT package indexes and installs curl, wget and git
+# if any package is absent. It does not configure these tools, modify user
 # files, add repositories, or generate persistent project-managed state.
 # Internal interface: install or verify; invoked by install.sh, never public.
 # =============================================================================
@@ -16,7 +16,7 @@ readonly COMPONENT_NAME='base'
 readonly EXIT_OPERATIONAL=1
 readonly EXIT_USAGE=2
 readonly EXIT_PRECONDITION=4
-readonly BASE_PACKAGES=(curl wget)
+readonly BASE_PACKAGES=(curl wget git)
 
 on_error() {
   local line_number="$1"
@@ -105,7 +105,7 @@ install() {
   if (( ${#packages_to_install[@]} > 0 )); then
     run_as_root env DEBIAN_FRONTEND=noninteractive apt-get install --yes "${packages_to_install[@]}"
   else
-    printf '%s: curl and wget are already installed\n' "$COMPONENT_NAME"
+    printf '%s: curl, wget and git are already installed\n' "$COMPONENT_NAME"
   fi
 
   verify

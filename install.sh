@@ -5,7 +5,7 @@
 # Purpose: orchestrate the currently available installation profile.
 # Dependencies: Bash, scripts/components/base.sh, and the target's APT tools.
 # Side effects: delegates to the selected component; the base profile refreshes
-# APT package indexes and may install curl and wget. It creates no files in the
+# APT package indexes and may install curl, wget and git. It creates no files in the
 # repository and generates no persistent installer state.
 # Supported interface: --non-interactive --profile base --yes.
 # =============================================================================

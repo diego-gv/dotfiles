@@ -25,7 +25,7 @@ uso y validación del estado implementado está en el [README](../README.md).
 
 **Actual:** `install.sh` es el único punto de entrada público. Su primer
 contrato implementado es `--non-interactive --profile base --yes`: actualiza
-los índices de APT e instala `curl` y `wget` cuando falten. El perfil no crea
+los índices de APT e instala `curl`, `wget` y `git` cuando falten. El perfil no crea
 ficheros de usuario ni configura esas herramientas.
 
 **Planificado:** menú interactivo, perfiles adicionales, `--all`,
@@ -50,7 +50,7 @@ El menú no preselecciona ningún perfil: el usuario elige uno o varios perfiles
 
 | Perfil | Componentes que pueden incluirse | Dependencia propuesta |
 | --- | --- | --- |
-| `base` | **Actual:** curl y wget. **Planificado:** Git, certificados, directorios de trabajo, Timeshift, shell y dotfiles comunes | Ninguna |
+| `base` | **Actual:** curl, wget y Git. **Planificado:** certificados, directorios de trabajo, Timeshift, shell y dotfiles comunes | Ninguna |
 | `developer` | Mise, herramientas de terminal, configuración Git de desarrollo, VS Code y Postman | `base` |
 | `desktop` | Fuentes, tema, dock, navegadores, Spotify y configuraciones de escritorio | `base` |
 | `agents` | Configuración no sensible, instrucciones y skills de Claude, Codex y Copilot | `base` |
@@ -160,11 +160,11 @@ build` con `.docker/` como único contexto, por lo que Docker reutiliza sus capa
 si esos archivos no cambian. Después monta el checkout actual en solo lectura
 como `/root/.dotfiles` dentro de un contenedor efímero. El *entrypoint* invoca
 exclusivamente `install.sh` dos veces con el perfil `base` y comprueba que
-`curl` y `wget` están disponibles. `make lint` ejecuta ShellCheck y `bash -n`
+`curl`, `wget` y `git` están disponibles. `make lint` ejecuta ShellCheck y `bash -n`
 sobre los scripts implicados. `make shell` abre una terminal manual en esa
 misma imagen, con el checkout montado en solo lectura como `/root/.dotfiles`.
 
-**Planificado:** se ampliará esta primera validación a curl y el resto de
+**Planificado:** se ampliará esta primera validación al resto de
 componentes no gráficos. Las validaciones de escritorio se añadirán de forma
 independiente en Incus.
 
