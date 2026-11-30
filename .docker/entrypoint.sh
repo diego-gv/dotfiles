@@ -1,26 +1,31 @@
 #!/usr/bin/env bash
-# =============================================================================
-# Ubuntu Docker validation entrypoint
-#
-# Purpose: verify the public installer in an isolated Ubuntu 26.04 container.
-# Dependencies: this checkout mounted read-only at /root/.dotfiles and the base
-# profile exposed by install.sh.
-# Side effects: confined to the ephemeral container; APT indexes are refreshed
-# and curl, wget and git are installed there. No host or repository files are modified.
-# Coverage: invokes the public entry point twice, then verifies the commands.
-# =============================================================================
+# Verify the base installer in an ephemeral Ubuntu 26.04 container.
+# Requires the checkout mounted read-only at /root/.dotfiles.
+# Refreshes APT indexes and installs missing base packages in the container.
+# Copies the dpkg log to /tmp to check the second installation makes no changes.
+# Invoked by Docker without arguments.
 set -Eeuo pipefail
 
 readonly REPO_DIR='/root/.dotfiles'
 
-# Repetition proves that the public installation flow remains safe after the
-# required packages have already been installed.
-bash "$REPO_DIR/install.sh" --non-interactive --profile base --yes
-bash "$REPO_DIR/install.sh" --non-interactive --profile base --yes
+if (( $# != 0 )); then
+  printf '%s\n' 'usage: entrypoint.sh' >&2
+  exit 2
+fi
 
+bash "$REPO_DIR/install.sh" --non-interactive --profile base --yes
 command -v curl >/dev/null
 command -v wget >/dev/null
 command -v git >/dev/null
 curl --version >/dev/null
 wget --version >/dev/null
 git --version >/dev/null
+
+# The second installation must not install or reinstall packages.
+cp /var/log/dpkg.log /tmp/dpkg-before-base.log
+bash "$REPO_DIR/install.sh" --non-interactive --profile base --yes
+
+if ! cmp -s /tmp/dpkg-before-base.log /var/log/dpkg.log; then
+  printf '%s\n' 'entrypoint: the second base installation changed the dpkg log' >&2
+  exit 1
+fi

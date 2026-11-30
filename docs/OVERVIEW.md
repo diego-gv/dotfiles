@@ -16,10 +16,11 @@ El repositorio público del proyecto es <https://github.com/diego-gv/dotfiles>.
 Este documento es el índice funcional del repositorio. La política de
 [gobernanza de la documentación](DOCUMENTATION-GOVERNANCE.md) establece cómo
 mantener coherentes los documentos, la implementación y las decisiones futuras.
-La lista curada de componentes está en
-[CURATED-SYSTEM-BASELINE.md](CURATED-SYSTEM-BASELINE.md), y las convenciones de
-automatización en [SCRIPT-CONVENTIONS.md](SCRIPT-CONVENTIONS.md). La guía de
-uso y validación del estado implementado está en el [README](../README.md).
+El catálogo y los perfiles están en
+[CURATED-SYSTEM-BASELINE.md](CURATED-SYSTEM-BASELINE.md), las convenciones de
+automatización en [SCRIPT-CONVENTIONS.md](SCRIPT-CONVENTIONS.md) y la guía para
+desarrollar y validar en [DEVELOPMENT.md](DEVELOPMENT.md). El [README](../README.md)
+describe el uso actual.
 
 ## Instalación
 
@@ -164,15 +165,15 @@ Las validaciones se ejecutarán mediante objetivos de `make`.
 - Docker validará scripts, instalación de paquetes y configuraciones no gráficas de forma no interactiva y repetible.
 - Incus validará aplicaciones de escritorio, configuraciones de interfaz y otros comportamientos que requieran un entorno de sistema más completo.
 
-**Actual:** `.docker/Dockerfile.ubuntu` define la imagen estable de validación
-y `.docker/entrypoint.sh` la comprobación. `make validate` ejecuta `docker
-build` con `.docker/` como único contexto, por lo que Docker reutiliza sus capas
-si esos archivos no cambian. Después monta el checkout actual en solo lectura
-como `/root/.dotfiles` dentro de un contenedor efímero. El *entrypoint* invoca
-exclusivamente `install.sh` dos veces con el perfil `base` y comprueba que
-`curl`, `wget` y `git` están disponibles. `make lint` ejecuta ShellCheck y `bash -n`
-sobre los scripts implicados. `make shell` abre una terminal manual en esa
-misma imagen, con el checkout montado en solo lectura como `/root/.dotfiles`.
+**Actual:** `make lint` ejecuta ShellCheck y `bash -n` localmente sobre todos
+los archivos `.sh` del checkout, excepto `.git/`. `make test`
+construye la imagen `dotfiles-test` definida en `.docker/Dockerfile.ubuntu` y
+prueba la instalación de forma independiente del lint. El contenedor monta el
+checkout en solo lectura y `.docker/entrypoint.sh` ejecuta el perfil `base` dos
+veces: comprueba `curl`, `wget` y `git` tras la primera instalación y verifica
+que la segunda no modifica el registro de dpkg. `make shell`
+abre una terminal en esa imagen. Los requisitos se detallan en
+[DEVELOPMENT.md](DEVELOPMENT.md).
 
 **Planificado:** se ampliará esta primera validación al resto de
 componentes no gráficos. Las validaciones de escritorio se añadirán de forma

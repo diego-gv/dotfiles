@@ -75,6 +75,12 @@ La ruta del repositorio se calcula desde `BASH_SOURCE`, nunca desde el directori
 
 Cada script debe aceptar solo acciones documentadas, emitir mensajes breves sin secretos, devolver los códigos `0` a `5` de `OVERVIEW.md`, ser idempotente y terminar con `main "$@"`, sin lógica operativa al importarlo.
 
+El entrypoint de Docker es una excepción a la organización en funciones: se
+ejecuta directamente, con una secuencia lineal que instala un perfil y comprueba
+su resultado antes de pasar al siguiente bloque. No se importa. Actualmente
+comprueba las herramientas tras instalar `base` y repite la instalación para
+verificar que no modifica el registro de dpkg.
+
 ## Secuencia de un componente gestionado
 
 Un script de `scripts/components/` implementa `install`, `configure`, `verify` y `uninstall` solo cuando apliquen. `install` puede llamar a `configure`; el orquestador no debe asumirlo ni ejecutar ambas a ciegas. Una acción no aplicable se omite del contrato, no se implementa como una operación vacía.
@@ -126,12 +132,13 @@ El orquestador pasa un contrato mínimo y explícito: acción, `--repo-dir`, mod
 
 ## Calidad mínima
 
-Los scripts nuevos se validan con ShellCheck y `bash -n`. Las pruebas de Docker
+Los scripts nuevos se validan localmente con ShellCheck y `bash -n`; los
+requisitos se explican en [DEVELOPMENT.md](DEVELOPMENT.md). Las pruebas de Docker
 definen sus imágenes y *entrypoints* en `.docker/`; el contexto de construcción
 se limita a ese directorio para reutilizar sus capas cuando no cambien. Montan
 el checkout en solo lectura bajo la ruta de instalación esperada y ejecutan
 exclusivamente `install.sh` en modo no interactivo al menos dos veces.
 Comprueban su estado final y eliminan el contenedor efímero incluso si falla la
-validación. Incus cubre por separado los componentes de escritorio. Todo cambio
+validación. Está previsto que Incus cubra por separado los componentes de escritorio. Todo cambio
 de script debe añadir o actualizar la comprobación que demuestre idempotencia,
 verificación final y, cuando aplique, desinstalación segura.

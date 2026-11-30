@@ -27,18 +27,15 @@ se admite `base`; repetirlo no duplica su ejecución.
 
 ## Validación
 
-La definición de la imagen y su `entrypoint` están en `.docker/`. `make`
-ejecuta `docker build` y Docker reutiliza las capas sin cambios; el contexto se
-limita a `.docker/`. Después monta el checkout actual en solo lectura en
-`/root/.dotfiles` dentro de un contenedor efímero. El `entrypoint` invoca
-exclusivamente `install.sh` dos veces y comprueba que `curl`, `wget` y `git` quedan
-disponibles:
+El desarrollo requiere `make`. Para probar el instalador en Docker, con el
+checkout montado en solo lectura, ejecuta:
 
 ```bash
-make validate
+make test
 ```
 
-Para ejecutar únicamente el análisis estático y sintáctico:
+Para ejecutar de forma independiente el análisis estático y sintáctico local,
+con ShellCheck instalado:
 
 ```bash
 make lint
@@ -55,3 +52,7 @@ Dentro del contenedor, ejecutar:
 ```bash
 bash /root/.dotfiles/install.sh --non-interactive --profile base --yes
 ```
+
+Para preparar el entorno de desarrollo y conocer las dependencias y límites de
+estas pruebas, consulta [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Los perfiles
+y componentes previstos están en [docs/CURATED-SYSTEM-BASELINE.md](docs/CURATED-SYSTEM-BASELINE.md).
