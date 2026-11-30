@@ -33,6 +33,11 @@ soportado devuelve código `2` antes de instalar, aunque haya otros perfiles
 válidos en la selección. Repetir `--profile base` es válido y ejecuta el perfil
 una sola vez por invocación.
 
+El perfil `base` ejecuta las operaciones privilegiadas como root o con
+`sudo -n`. Si sudo requiere contraseña, muestra su diagnóstico y termina sin
+solicitarla. Actualmente el instalador devuelve código `1` ante ese fallo;
+también conserva los diagnósticos de otros errores de sudo o del comando.
+
 **Planificado:** menú interactivo, perfiles adicionales, `--all`,
 desinstalación, actualización del clon y el resto del contrato de línea de
 comandos.
@@ -105,7 +110,7 @@ Los códigos de salida son comunes al instalador, desinstalador y scripts de com
 | `4` | Precondición no cumplida, como plataforma no soportada, dependencia ausente o permiso insuficiente. |
 | `5` | Operación bloqueada por seguridad, como un estado Git no seguro, un conflicto o un recurso no gestionado. |
 
-Los scripts internos deben devolver estos códigos cuando puedan clasificarlos. `install.sh` debe propagarlos y registrar qué componente falló.
+Los scripts internos deben devolver estos códigos cuando puedan clasificarlos. **Planificado:** `install.sh` propagará el código y señalará el componente que falló. **Actual:** un fallo del componente se convierte en código `1` por el manejador del instalador.
 
 La instalación mostrará progreso y la salida reciente de los comandos en la consola. No guardará logs persistentes ni registrará secretos, credenciales, contenido de plantillas locales o argumentos sensibles.
 

@@ -15,8 +15,11 @@ Ejecutar la instalación:
 bash install.sh --non-interactive --profile base --yes
 ```
 
-Requiere Ubuntu 26.04 amd64. APT solicita privilegios de administrador para
-actualizar sus índices e instalar paquetes. El menú, otros perfiles,
+Requiere Ubuntu 26.04 amd64 y privilegios de administrador para actualizar los
+índices de APT e instalar paquetes. Se ejecuta como root o mediante `sudo -n`:
+si sudo necesita contraseña, muestra su diagnóstico y termina sin preguntar.
+Actualmente el instalador devuelve código `1` ante ese fallo.
+El menú, otros perfiles,
 desinstalación y actualización del clon están planificados.
 
 Un perfil no soportado devuelve código `2` antes de instalar. Actualmente solo

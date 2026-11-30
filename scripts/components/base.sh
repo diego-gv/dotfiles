@@ -5,6 +5,7 @@
 # Purpose: prepare a minimal Ubuntu system for later dotfiles installation.
 # Dependencies: Ubuntu 26.04 amd64, APT, dpkg, and administrator privileges
 # only when package metadata must be refreshed or packages installed.
+# Runs without prompting; sudo must authorize the command non-interactively.
 # Side effects: refreshes local APT package indexes and installs curl, wget and git
 # if any package is absent. It does not configure these tools, modify user
 # files, add repositories, or generate persistent project-managed state.
@@ -63,7 +64,7 @@ run_as_root() {
   if (( EUID == 0 )); then
     "$@"
   elif command -v sudo >/dev/null 2>&1; then
-    sudo -- "$@"
+    sudo -n -- "$@"
   else
     fail "$EXIT_PRECONDITION" 'administrator privileges are required'
   fi
