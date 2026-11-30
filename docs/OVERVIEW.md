@@ -51,24 +51,22 @@ cd ~/.dotfiles
 bash install.sh --non-interactive --profile base --yes
 ```
 
-También se proporcionará un *one-liner* para sistemas nuevos, antes de disponer de Git. Descargará un bootstrap de release versionado y verificado mediante SHA-256, que clonará el repositorio oficial en `~/.dotfiles`. El clon conservará `origin` y seguirá la rama `main`, protegida contra reescritura. La verificación del bootstrap protege la descarga inicial; las actualizaciones posteriores confían en el repositorio oficial y en la protección de su rama.
+También se proporcionará un *one-liner* para sistemas nuevos, antes de disponer de Git. Descargará un bootstrap de release versionado y verificado mediante SHA-256, que clonará el repositorio oficial en `~/.dotfiles`. El clon conservará `origin` y seguirá la rama `main`, protegida contra reescritura. La verificación del bootstrap protege la descarga inicial; las actualizaciones posteriores confían en el repositorio oficial y en la protección de su rama. **Por decidir:** cómo obtiene el bootstrap Git antes de clonar.
 
 Al iniciarse, el instalador ofrecerá un menú de perfiles y una opción de instalación completa. Su interfaz no sustituye los argumentos no interactivos que se definirán para automatización y pruebas.
 
 ### Perfiles de instalación
 
-El menú no preselecciona ningún perfil: el usuario elige uno o varios perfiles, o la instalación completa. El catálogo inicial es pequeño y explícito; los componentes siguientes son ejemplos de pertenencia, no una lista cerrada.
-
-| Perfil | Componentes que pueden incluirse | Dependencia propuesta |
-| --- | --- | --- |
-| `base` | **Actual:** curl, wget y Git. **Planificado:** certificados, directorios de trabajo, Timeshift, shell y dotfiles comunes | Ninguna |
-| `developer` | Mise, herramientas de terminal, configuración Git de desarrollo, VS Code y Postman | `base` |
-| `desktop` | Fuentes, tema, dock, navegadores, Spotify y configuraciones de escritorio | `base` |
-| `agents` | Configuración no sensible, instrucciones y skills de Claude, Codex y Copilot | `base` |
-
-`--all` selecciona la unión de todos los perfiles disponibles, incluidas sus dependencias; no representa un conjunto oculto distinto. Los perfiles pueden ampliarse, dividirse o diversificarse si surge una necesidad concreta. Todo cambio debe actualizar este catálogo, las pruebas y la información mostrada por el menú.
+**Planificado:** el menú no preseleccionará perfiles. El catálogo de perfiles,
+su responsabilidad y los componentes asignados se mantienen exclusivamente en
+[CURATED-SYSTEM-BASELINE.md](CURATED-SYSTEM-BASELINE.md). Los perfiles `system`,
+`terminal`, `developer`, `desktop` y `agents` dependerán de `base`. `--all`
+seleccionará todos los perfiles disponibles y sus dependencias.
 
 ### Contrato de línea de comandos
+
+**Planificado**, salvo el contrato `base` descrito arriba y `--help` y
+`--version`, que ya están disponibles.
 
 La primera versión no incluirá `--dry-run`. Para un instalador que gestiona paquetes, Git, permisos, enlaces y configuraciones de escritorio, una simulación incompleta sería más engañosa que útil. La idempotencia y las pruebas aisladas en Docker e Incus son el mecanismo de validación inicial.
 
@@ -117,6 +115,8 @@ La instalación mostrará progreso y la salida reciente de los comandos en la co
 
 ### Política de actualización
 
+**Planificado:** esta operación aún no está implementada.
+
 `install.sh --update` es la interfaz pública de actualización. Solo opera sobre un repositorio Git en `main`, que siga `origin/main`, y cuyo remoto `origin` sea una de las direcciones oficiales equivalentes: `https://github.com/diego-gv/dotfiles.git` o `git@github.com:diego-gv/dotfiles.git`.
 
 Antes de modificar el clon, obtiene el estado del remoto y aborta con código `5` si hay cambios sin confirmar, commits locales que divergen de `origin/main`, una rama distinta, un remoto no reconocido o una actualización que no sea *fast-forward*. No crea merges, no hace rebase, no descarta cambios ni ejecuta `reset`.
@@ -124,6 +124,9 @@ Antes de modificar el clon, obtiene el estado del remoto y aborta con código `5
 Si la actualización es posible, aplica únicamente el avance rápido y muestra los ficheros añadidos, modificados, eliminados o renombrados. Si detecta scripts de instalación nuevos o modificados, los muestra como recomendación: nunca ejecuta instalaciones nuevas automáticamente. Cuando existan cambios o commits locales pendientes, los informa junto con la acción manual recomendada —revisar, confirmar y subir, o descartarlos— antes de volver a actualizar.
 
 ## Capacidades
+
+**Planificado:** las siguientes capacidades aún no están implementadas, salvo
+la instalación y validación del perfil `base` descritas arriba.
 
 - Clonar el repositorio en `~/.dotfiles` cuando no exista.
 - Detectar que una instalación existente pertenece al proyecto y actualizarla de forma segura, sin volver a clonar.
@@ -140,9 +143,12 @@ El software se instalará exclusivamente desde fuentes oficiales y siguiendo sus
 
 ## Seguridad, actualización y desinstalación
 
+**Planificado:** los respaldos, el registro de recursos y la desinstalación
+aún no están implementados.
+
 Antes de una operación potencialmente destructiva se realizarán comprobaciones de seguridad y una copia de respaldo adecuada. El proyecto debe registrar los recursos que instala, crea o modifica y el estado necesario para revertirlos.
 
-Timeshift será la herramienta de snapshots del sistema. Se configurará con una retención inicial de 7 snapshots diarios, 4 semanales y 2 mensuales, y creará una snapshot antes de una actualización gestionada por los dotfiles. La restauración será una operación manual y explícita: el instalador no revertirá el sistema automáticamente. Timeshift no sustituye las copias de seguridad específicas de archivos o datos que queden fuera del alcance de sus snapshots.
+Timeshift está planificado en el perfil opcional `system`, con una retención inicial de 7 snapshots diarios, 4 semanales y 2 mensuales. Se prevé crear una snapshot antes de una actualización gestionada; **queda por decidir** si se permitirá esa actualización sin Timeshift. La restauración será una operación manual y explícita: el instalador no revertirá el sistema automáticamente. Timeshift no sustituye las copias de seguridad específicas de archivos o datos que queden fuera del alcance de sus snapshots.
 
 La desinstalación solo eliminará paquetes, enlaces, configuraciones y otros recursos registrados como gestionados por el proyecto. No eliminará recursos preexistentes ni recursos que no pueda atribuir de forma fiable al instalador. Cuando exista una copia de respaldo válida, restaurará el estado anterior.
 
@@ -151,6 +157,8 @@ La instalación debe ser idempotente: una segunda ejecución con el mismo perfil
 Una segunda ejecución con la misma versión del repositorio y los mismos perfiles debe terminar correctamente, sin reinstalar paquetes ya conformes, recrear enlaces correctos ni modificar configuraciones locales. La validación en Docker ejecutará ese escenario dos veces y comprobará el estado de los recursos gestionados tras ambas ejecuciones.
 
 ## Configuración compartida y local
+
+**Planificado:** todavía no se instalan ni enlazan dotfiles.
 
 Los dotfiles versionados definen el estándar común y se enlazan desde su ubicación real. Sus actualizaciones se propagan a todos los equipos al actualizar el clon del repositorio.
 
@@ -181,7 +189,8 @@ independiente en Incus.
 
 ## Organización del repositorio
 
-La estructura busca mantener cada script centrado en un componente, sin duplicar lógica común:
+La siguiente estructura es **planificada e ilustrativa**, no un inventario de
+archivos existentes. Busca mantener cada script centrado en un componente:
 
 ```text
 install.sh
@@ -197,6 +206,7 @@ agents/
   shared/
 scripts/
   components/
+    base.sh
     chrome.sh
     brave-origin.sh
     vscode.sh
@@ -229,6 +239,6 @@ Una capa interna pequeña en `core/` podrá incorporar la lógica repetida de de
 
 Los scripts deben respetar el principio de responsabilidad única: instalar, configurar y desinstalar un componente concreto. Pueden agruparse instalaciones simples que se resuelvan con un único comando de paquetes; cuando un componente requiera pasos propios de configuración, debe tener su script.
 
-Se evaluará el uso de [Mise](https://mise.jdx.dev/) como gestor de versiones y herramientas de desarrollo cuando se concrete qué componentes resuelve mejor que el gestor de paquetes de Ubuntu.
+La adopción de Mise sigue por decidir; véase el [catálogo](CURATED-SYSTEM-BASELINE.md).
 
 El repositorio debe incluir un `README.md` con la instalación, perfiles, componentes, configuraciones manuales, aliases, pruebas y validaciones. También mantendrá `AGENTS.md` y sus equivalentes para orientar a las herramientas de agentes; esos documentos deberán actualizarse al introducir una funcionalidad, corrección o protocolo relevante.

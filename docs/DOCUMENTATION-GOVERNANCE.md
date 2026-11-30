@@ -25,6 +25,20 @@ son documentación válida, pero se marcan como planificados o por decidir. Si n
 hay evidencia suficiente para corregir una discrepancia, se debe pedir
 aclaración en vez de inventar el estado real.
 
+## Dónde está la información
+
+- [OVERVIEW.md](OVERVIEW.md): alcance, estado y contratos del instalador.
+- [CURATED-SYSTEM-BASELINE.md](CURATED-SYSTEM-BASELINE.md): perfiles,
+  asignación de componentes y decisiones sobre su instalación.
+- [SCRIPT-CONVENTIONS.md](SCRIPT-CONVENTIONS.md): contratos objetivo para scripts.
+- [DEVELOPMENT.md](DEVELOPMENT.md): requisitos y ejecución de validaciones del
+  repositorio, diferenciando lo disponible de lo pendiente.
+- [README.md](../README.md): uso y validación del comportamiento actual.
+
+Consultar la fuente responsable antes de cambiar un área; actualizarla junto con
+los documentos que resuman o enlacen información afectada. No duplicar listas de
+componentes ni presentar herramientas de validación como requisitos de perfiles.
+
 ## Responsabilidad de mantenimiento
 
 Toda persona, agente o IA que vaya a analizar, modificar, revisar o validar el

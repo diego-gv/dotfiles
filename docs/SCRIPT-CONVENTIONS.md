@@ -2,6 +2,12 @@
 
 Este documento define el contrato de los scripts que instalan, configuran, validan o retiran recursos gestionados por el repositorio. Complementa [`OVERVIEW.md`](OVERVIEW.md): no altera el contrato público de `install.sh` ni sus códigos de salida.
 
+Estas convenciones describen el **contrato objetivo**. El componente `base`
+actual es una primera implementación y todavía no cumple todos los pasos: no
+registra recursos gestionados, actualiza APT antes de inspeccionar los paquetes
+y el instalador convierte los errores del componente en código `1`. No existe
+aún `core/`. Estas diferencias requieren cambios de implementación posteriores.
+
 La [gobernanza de la documentación](DOCUMENTATION-GOVERNANCE.md) define cómo
 mantener este contrato alineado con la implementación y sus validaciones.
 
@@ -41,7 +47,8 @@ Los nombres de `core/*.sh` describen su responsabilidad. No se crea un archivo g
 
 ## Contrato común de los ejecutables
 
-Todo ejecutable Bash interno empieza así, adaptando los nombres al componente:
+Cuando exista y sea necesario `core/common.sh`, un ejecutable interno podrá
+comenzar así, adaptando los nombres al componente:
 
 ```bash
 #!/usr/bin/env bash
@@ -73,7 +80,15 @@ La ruta del repositorio se calcula desde `BASH_SOURCE`, nunca desde el directori
 
 `set -Eeuo pipefail` es el valor por defecto de los ejecutables, no de los ficheros importables de `core/`: un fichero importado no cambia las opciones de shell ni instala traps del llamador. Las condiciones que puedan fallar como parte del flujo normal se escriben con `if` o `case`; no se silencian con `|| true` salvo que se documente por qué el fallo es inocuo.
 
-Cada script debe aceptar solo acciones documentadas, emitir mensajes breves sin secretos, devolver los códigos `0` a `5` de `OVERVIEW.md`, ser idempotente y terminar con `main "$@"`, sin lógica operativa al importarlo.
+Cada script ejecutable debe aceptar solo acciones documentadas, emitir mensajes
+breves sin secretos, devolver los códigos `0` a `5` de `OVERVIEW.md`, ser
+idempotente y terminar con `main "$@"`. Se ejecuta con `bash`, no se importa
+mediante `source`.
+
+Los futuros módulos importables de `core/` definirán funciones y constantes
+compartidas. No llamarán a `main` ni iniciarán operaciones al cargarse mediante
+`source`; el script que los importe invocará explícitamente las funciones que
+necesite.
 
 El entrypoint de Docker es una excepción a la organización en funciones: se
 ejecuta directamente, con una secuencia lineal que instala un perfil y comprueba
