@@ -28,6 +28,11 @@ contrato implementado es `--non-interactive --profile base --yes`: actualiza
 los índices de APT e instala `curl`, `wget` y `git` cuando falten. El perfil no crea
 ficheros de usuario ni configura esas herramientas.
 
+Cada valor de `--profile` se valida al leer los argumentos. Un perfil no
+soportado devuelve código `2` antes de instalar, aunque haya otros perfiles
+válidos en la selección. Repetir `--profile base` es válido y ejecuta el perfil
+una sola vez por invocación.
+
 **Planificado:** menú interactivo, perfiles adicionales, `--all`,
 desinstalación, actualización del clon y el resto del contrato de línea de
 comandos.

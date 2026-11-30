@@ -57,6 +57,7 @@ main() {
         ;;
       --profile)
         (( $# >= 2 )) || fail "$EXIT_USAGE" '--profile requires a value'
+        [[ "$2" == 'base' ]] || fail "$EXIT_USAGE" "unsupported profile: $2 (available: base)"
         profile="$2"
         shift
         ;;
@@ -80,7 +81,7 @@ main() {
 
   "$non_interactive" || fail "$EXIT_USAGE" 'interactive mode is not implemented yet'
   "$confirmation" || fail "$EXIT_USAGE" '--yes is required in non-interactive mode'
-  [[ "$profile" == 'base' ]] || fail "$EXIT_USAGE" 'the only available profile is base'
+  [[ -n "$profile" ]] || fail "$EXIT_USAGE" '--profile is required'
 
   run_base_profile
 }

@@ -19,6 +19,9 @@ Requiere Ubuntu 26.04 amd64. APT solicita privilegios de administrador para
 actualizar sus índices e instalar paquetes. El menú, otros perfiles,
 desinstalación y actualización del clon están planificados.
 
+Un perfil no soportado devuelve código `2` antes de instalar. Actualmente solo
+se admite `base`; repetirlo no duplica su ejecución.
+
 ## Validación
 
 La definición de la imagen y su `entrypoint` están en `.docker/`. `make`
