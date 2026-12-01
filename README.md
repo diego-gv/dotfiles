@@ -1,26 +1,84 @@
-![dotfiles](docs/assets/logo.svg)
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="dotfiles" width="420"/>
+</p>
 
-# dotfiles
+<p align="center">
+  <strong>Un equipo nuevo. Un entorno familiar.</strong>
+</p>
 
-Automatización del entorno personal para Ubuntu 26.04 amd64.
-El perfil terminal instala Zsh y Starship sin configurarlos.
-Los perfiles system, developer, desktop y agents todavía no tienen componentes.
+<p align="center">
+  <img src="https://img.shields.io/badge/Ubuntu-26.04%20amd64-E95420?logo=ubuntu&amp;logoColor=white" alt="Ubuntu 26.04 amd64"/>
+  <img src="https://img.shields.io/badge/Shell-Bash-4EAA25?logo=gnu-bash&amp;logoColor=white" alt="Bash"/>
+  <img src="https://img.shields.io/badge/Pruebas-Docker-2496ED?logo=docker&amp;logoColor=white" alt="Pruebas en Docker"/>
+  <img src="https://img.shields.io/badge/Estado-Desarrollo%20continuo-f59e0b" alt="Desarrollo continuo"/>
+  <img src="https://img.shields.io/badge/Licencia-MIT-334155" alt="Licencia MIT"/>
+</p>
 
-## Instalación
+Este repositorio reúne los scripts con los que preparo mis equipos Ubuntu.
+Aquí dejo por escrito qué herramientas uso y cómo las instalo, para no tener
+que reconstruir el entorno de memoria cada vez que cambio de máquina.
 
-Ejecutar con el usuario propietario del entorno. El instalador comprueba Git y
-APT/dpkg, permite seleccionar perfiles y pide confirmar el plan antes de instalar.
+La instalación se organiza por perfiles y muestra un plan antes de empezar.
+El clon puede actualizarse entre releases, conservando los cambios locales
+compatibles.
+
+El proyecto está en continuo desarrollo.
+
+> [!CAUTION]
+> **NO ejecutes estos scripts si no entiendes exactamente qué hacen.
+> ¡En serio, NO lo hagas!**
+>
+> - Están hechos para mi entorno personal y **modifican tu sistema**, instalando
+>   software con privilegios de administrador cuando hace falta. Un error puede
+>   dejar la instalación incompleta.
+> - **Lee el código antes de ejecutarlo:** revisa el [bootstrap](bootstrap.sh),
+>   el [instalador](install.sh) y el [catálogo de software](docs/COMPONENTS.md).
+> - **NO guardes credenciales, claves ni secretos en este repositorio.**
+
+## 🧩 Compatibilidad
+
+- 🐧 **Ubuntu 26.04 amd64** (x64/x86_64).
+- Otras distribuciones y arquitecturas todavía no están soportadas.
+- 🐳 Docker se utiliza para las pruebas; no es necesario para instalar los dotfiles.
+
+Consulta los [requisitos de instalación](docs/INSTALLATION.md) antes de empezar.
+
+## ✨ Dotfiles: qué son y por qué usarlos
+
+Los **dotfiles** son archivos de configuración que definen cómo se comportan
+tus herramientas: la shell, el editor o Git, entre otras. Su nombre viene del
+punto inicial que suele ocultarlos en Linux, como `.zshrc` o `.gitconfig`.
+
+Mantenerlos en Git permite conservar tus ajustes, consultar su historial y
+reproducir tu entorno al cambiar de equipo o reinstalar el sistema.
+
+## 🚀 Instalación
+
+El proceso consiste en:
+
+- Comprobar que el equipo utiliza Ubuntu 26.04 amd64.
+- Preparar Git y los certificados necesarios si faltan y clonar una release en
+  `~/.dotfiles`, mediante el bootstrap de la instalación rápida.
+- Elegir los perfiles desde el menú de la terminal y confirmar el plan.
+- Instalar y verificar los componentes seleccionados.
+
+Ejecuta los comandos con tu usuario; se solicitarán privilegios cuando hagan
+falta. La opción manual requiere Git disponible. Requisitos, descarga y
+actualización: [guía de instalación](docs/INSTALLATION.md).
 
 ### Opción 1: instalación rápida (one-liner)
 
+Con **wget**:
+
 ```bash
 bash <(wget -qO- https://github.com/diego-gv/dotfiles/releases/download/v0.1.0/bootstrap.sh)
-# O con curl:
-bash <(curl -fsSL https://github.com/diego-gv/dotfiles/releases/download/v0.1.0/bootstrap.sh)
 ```
 
-El bootstrap prepara Git y certificados si faltan y obtiene el clon. Rechaza
-cualquier destino existente. Confía en HTTPS, sin autoverificación SHA del script.
+Con **curl**:
+
+```bash
+bash <(curl -fsSL https://github.com/diego-gv/dotfiles/releases/download/v0.1.0/bootstrap.sh)
+```
 
 ### Opción 2: clonar y ejecutar manualmente
 
@@ -30,34 +88,52 @@ cd ~/.dotfiles
 bash install.sh
 ```
 
-Sin interacción, indicar perfiles y confirmación explícitos:
+### 🖥️ Ejemplo de instalación
+
+Ejemplo simplificado en Ubuntu 26.04 con los perfiles `system` y `terminal`.
+La salida de APT y Git es representativa y depende del equipo.
+
+![Simulación del bootstrap, selección de perfiles, instalación de Zsh y Starship y aviso de configuración pendiente](docs/assets/install-preview.svg)
+
+## 🛠️ Configuración local
+
+La configuración personal se realiza manualmente. El instalador no crea archivos
+de configuración de usuario, no cambia tu shell predeterminada ni activa Starship.
+
+Las credenciales y los secretos deben permanecer fuera del repositorio.
+
+## ⚡ Comandos útiles
+
+Desde el clon, puedes consultar la ayuda o actualizar el repositorio:
 
 ```bash
-bash install.sh --non-interactive --profile terminal --yes
+bash install.sh --help
+bash install.sh --update
 ```
 
-## Actualización
+La actualización del clon avanza entre releases estables y conserva los cambios
+locales compatibles. Consulta sus [condiciones](docs/INSTALLATION.md#actualización).
+La instalación no añade alias ni funciones a tu shell.
 
-```bash
-bash ~/.dotfiles/install.sh --update
-```
+## 🧪 Pruebas y validación
 
-Avanza solo entre releases estables, preservando cambios locales compatibles;
-bloquea conflictos y divergencias. No instala componentes automáticamente.
+- `make run`: abre el instalador interactivo en Docker para revisar el flujo.
+- `make test`: comprueba la instalación y su idempotencia en Docker.
+- `make lint`: ejecuta ShellCheck y la comprobación de sintaxis de Bash localmente.
 
-## Validación
+`make run` y `make test` utilizan contenedores efímeros; las instalaciones se
+realizan dentro del contenedor. Consulta los requisitos y límites de estas
+comprobaciones en la [guía de desarrollo](docs/DEVELOPMENT.md).
 
-- `make lint`: análisis estático y sintaxis local.
-- `make test`: instalación e idempotencia en Docker.
-- `make shell`: diagnóstico manual en Docker.
-- `make run`: instalador interactivo en Docker.
+## 📘 Documentación
 
-## Documentación
+- [Visión general](docs/OVERVIEW.md): alcance, arquitectura y organización.
+- [Instalación](docs/INSTALLATION.md): requisitos, argumentos y actualización.
+- [Componentes](docs/COMPONENTS.md): perfiles, herramientas y estado de implementación.
+- [Desarrollo](docs/DEVELOPMENT.md): pruebas y publicación de releases.
+- [Convenciones](docs/CONVENTIONS.md): nombres y estilo de programación.
+- [Documentación](docs/DOCUMENTATION.md): responsabilidades y mantenimiento documental.
 
-- [Visión general](docs/OVERVIEW.md).
-- [Componentes](docs/COMPONENTS.md).
-- [Desarrollo](docs/DEVELOPMENT.md).
+## ⚖️ Licencia
 
-## Licencia
-
-[MIT](LICENSE).
+Código disponible bajo la [licencia MIT](LICENSE).
