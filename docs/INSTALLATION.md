@@ -117,6 +117,43 @@ La salida muestra el progreso en consola y no crea registros persistentes propio
   La política local puede impedir reutilizarla: no se garantiza una sola pregunta
   con cualquier configuración de sudo.
 
+## Registro de recursos
+
+[core/resources.sh](../core/resources.sh) proporciona un mecanismo interno para
+gestionar enlaces con respaldos. Está implementado, pero todavía no se integra
+en la instalación de componentes ni modifica el entorno por sí solo.
+
+Requiere `flock`, `getent` y utilidades básicas. Comprueba que se ejecuta con el
+propietario de `HOME`, sin `sudo`. El registro se guarda en
+`${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/v1`, con permisos `700` y bloqueo
+exclusivo durante el proceso consumidor.
+
+Cada recurso contiene `metadata` y, si había algo en el destino, `original`.
+El respaldo conserva el archivo o enlace anterior mediante un movimiento;
+si era un enlace, no se copia el contenido al que apuntaba.
+
+`metadata` contiene exactamente cuatro pares `clave=valor`, uno por línea:
+
+```text
+source=/ruta/del/clon/configuracion
+destination=/home/usuario/.config/aplicacion.conf
+previous=absent
+complete=false
+```
+
+`previous` guarda `absent` o el dispositivo e inodo del destino anterior;
+`complete` admite `true` o `false`. Los valores son literales, sin expansión de
+variables ni ejecución de contenido. Se conservan espacios, barras y signos `=`;
+se rechazan saltos de línea, claves desconocidas, duplicadas o ausentes.
+Las actualizaciones usan un archivo temporal y renombrado.
+
+Un enlace correcto preexistente se conserva sin atribuirse su creación.
+Los directorios como destino, el propio archivo fuente, los registros inválidos
+y los enlaces gestionados modificados bloquean con `5`, sin sobrescribirlos.
+Una interrupción después del respaldo permite reanudar el enlace pendiente si
+el estado conservado sigue siendo válido. No hay restauración automática ni
+registro de directorios contenedores para su eliminación.
+
 ## Actualización
 
 ```bash

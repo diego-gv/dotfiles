@@ -35,6 +35,7 @@ este documento mantiene el diseño y las políticas generales.
 | [Componentes](../scripts/components/) | Instalar y verificar cada herramienta. | No interpretan el menú ni seleccionan perfiles. |
 | [core/common.sh](../core/common.sh) | Diagnósticos y comprobación de comandos. | Sin reglas específicas de herramientas. |
 | [core/system.sh](../core/system.sh) | Plataforma y privilegios. | Sin catálogo de perfiles ni listas de paquetes. |
+| [core/resources.sh](../core/resources.sh) | Registro privado, bloqueo, enlaces y respaldos. | Los componentes deciden qué rutas gestionar. |
 | [core/ui.sh](../core/ui.sh) | Presentación en terminal. | Sin operaciones de instalación ni dependencias externas. |
 | [scripts/update.sh](../scripts/update.sh) | Actualizar el clon. | Separado de la instalación de componentes. |
 
@@ -78,20 +79,28 @@ No se crean directorios o módulos vacíos para completar una estructura futura.
   en la nube, certificados privados, archivos `.env` ni datos personales.
 - No registrar secretos, contenido de plantillas locales ni argumentos sensibles.
 
+## Recursos gestionados
+
+[core/resources.sh](../core/resources.sh) ofrece un mecanismo para registrar
+enlaces, respaldar destinos existentes y conservar enlaces correctos al repetir
+una operación. Usa un registro privado de texto con formato `clave=valor`,
+versionado como `v1`, y bloqueo exclusivo mediante `flock`.
+No se interpreta el registro como código ni se registran paquetes instalados.
+
+El mecanismo está disponible para los componentes, pero el instalador todavía
+no lo utiliza. Su formato y sus límites se describen en
+[Instalación](INSTALLATION.md#registro-de-recursos).
+
 ## Diseño planificado
 
 Estas capacidades no están implementadas. Las herramientas concretas y las
 decisiones abiertas de cada una se mantienen en el [catálogo](COMPONENTS.md).
 
-### Recursos gestionados
+### Integración de recursos
 
-- Registrar recursos creados o modificados y el estado necesario para revertirlos.
-- Respaldar antes de reemplazar recursos y verificar que pueden atribuirse al proyecto.
-- Desinstalar únicamente recursos registrados; restaurar respaldos válidos.
-- Repetir operaciones sin reinstalar paquetes conformes ni recrear enlaces correctos.
-
-El registro será responsabilidad del core. Su formato, ubicación, bloqueo y
-versionado están **por decidir** antes de implementarlo.
+El despliegue de configuración desde los componentes sigue pendiente.
+La desinstalación deberá actuar únicamente sobre recursos registrados y restaurar
+respaldos válidos; todavía no está implementada.
 
 ### Configuración compartida y local
 
