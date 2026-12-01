@@ -17,7 +17,7 @@ y se omiten, sin instalar nada ni solicitar sudo por ellos.
 | Perfil | Responsabilidad | Componentes actuales |
 | --- | --- | --- |
 | `system` | Administración y protección del sistema. | Sin componentes configurados. |
-| `terminal` | Shell, prompt y herramientas de consola. | Zsh y Starship (solo instalación). |
+| `terminal` | Shell, prompt y herramientas de consola. | Vim, Zsh y Starship (solo instalación). |
 | `developer` | Herramientas de desarrollo. | Sin componentes configurados. |
 | `desktop` | Aplicaciones y configuración gráfica. | Sin componentes configurados. |
 | `agents` | Herramientas y configuración de agentes. | Sin componentes configurados. |
@@ -65,7 +65,7 @@ parte del componente, no son componentes separados.
 | `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | APT de Ubuntu | Shell interactiva; se instala si falta. | ✅ | Cambio de shell predeterminada y archivos de configuración compartidos aún no implementados. |
 | `terminal` | Oh My Zsh | Instalador oficial con versión fijada | Marco de configuración de Zsh. | | Archivos de configuración compartidos. |
 | `terminal` | [Starship](../scripts/components/starship.sh) | Binario oficial con versión y SHA-256 fijados | Prompt de terminal; instalación sin activación. | ✅ | Integración con la shell y configuración pendientes. |
-| `terminal` | Vim | APT de Ubuntu | Editor de consola. | | |
+| `terminal` | [Vim](../scripts/components/vim.sh) (`vim`) | APT de Ubuntu | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
 | `terminal` | fzf | APT de Ubuntu | Búsqueda interactiva. | | Archivos de configuración compartidos. |
 | `terminal` | bat | APT de Ubuntu | Visualización de archivos. | | Archivos de configuración compartidos. |
 | `terminal` | btop | APT de Ubuntu | Monitor de recursos. | | |

@@ -15,7 +15,7 @@ profile_components() {
     terminal)
       # Array de salida que consume el instalador.
       # shellcheck disable=SC2034
-      PROFILE_COMPONENTS=(zsh starship)
+      PROFILE_COMPONENTS=(vim zsh starship)
       ;;
   esac
 }
