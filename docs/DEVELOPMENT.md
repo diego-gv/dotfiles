@@ -44,6 +44,23 @@ shell predeterminada o comportamiento de Zsh.
 Las instalaciones y comprobaciones se realizan dentro del contenedor. Se elimina al terminar, incluso si falla. No se ejecutan instalaciones
 en el sistema anfitrión.
 
+### Evolución del entrypoint
+
+Su alcance se limita a ejecutar la instalación y comprobar su idempotencia.
+Mantener los cuatro pasos señalados en el script: primera instalación, captura
+del estado, segunda instalación con la misma selección y comparación del estado.
+
+Al incorporar un perfil a la prueba, añadir su argumento `--profile NOMBRE` a
+ambas invocaciones del instalador. Incluir únicamente perfiles que puedan
+ejecutarse en el contenedor; no duplicar el flujo por perfil o componente.
+
+No añadir escenarios específicos, configuraciones de ejemplo, simulaciones de
+errores ni comprobaciones de funcionalidad de cada herramienta al entrypoint.
+Estas revisiones son manuales y se describen en el apartado siguiente.
+Los indicadores actuales cubren operaciones registradas en `dpkg.log` y cambios
+en el listado y fechas de `/usr/local/bin`; no acreditan la idempotencia de todos
+los recursos del sistema ni de otros métodos de instalación.
+
 ## Revisión manual
 
 Para revisar menús, mensajes y confirmación, ejecutar `make run` o el
@@ -97,6 +114,7 @@ Las pruebas no publican nada. No reescribir etiquetas ya publicadas.
 
 ## Pendiente
 
-- Ampliar las comprobaciones al implementar nuevos componentes no gráficos.
+- Incorporar perfiles aptos para el contenedor conforme se implementen, conservando
+  el flujo de instalación e idempotencia descrito arriba.
 - Definir instalación y comandos de Incus, QEMU y Virt Viewer para validar
   sistema y escritorio por separado.

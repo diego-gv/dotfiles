@@ -57,7 +57,7 @@ reproducir tu entorno al cambiar de equipo o reinstalar el sistema.
 El proceso consiste en:
 
 - Comprobar que el equipo utiliza Ubuntu 26.04 amd64.
-- Preparar Git y los certificados necesarios si faltan y clonar una versión publicada en
+- Preparar los requisitos si faltan y clonar una versión publicada en
   `~/.dotfiles`, mediante el bootstrap de la instalación rápida.
 - Elegir los perfiles desde el menú de la terminal y confirmar el plan.
 - Instalar y verificar los componentes seleccionados.
@@ -98,10 +98,10 @@ equipo y del idioma de cada herramienta.
 
 ## 🛠️ Configuración local
 
-El perfil `terminal` enlaza las configuraciones de Zsh y Starship, respalda las
-anteriores y establece Zsh como shell predeterminada. Al terminar la instalación
-interactiva abre el nuevo entorno. Consulta los
-[detalles y límites](docs/INSTALLATION.md#configuración-y-entrada-en-zsh).
+El instalador aplica la configuración de los componentes seleccionados. Consulta
+el [catálogo](docs/COMPONENTS.md#software-por-perfil) para las herramientas y sus métodos,
+y la [guía de configuración](docs/INSTALLATION.md#configuración-y-entrada-en-zsh)
+para el despliegue y la entrada en el nuevo entorno.
 Puedes añadir ajustes personales en `~/.zshrc.local`.
 
 Las credenciales y los secretos deben permanecer fuera del repositorio.

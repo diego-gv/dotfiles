@@ -24,7 +24,7 @@ Ejecutar el bootstrap con el usuario propietario del entorno, sin `sudo`.
 
 1. Comprueba plataforma y destino; rechaza la ejecución como administrador y cualquier destino existente,
    incluidos archivos, carpetas y enlaces colgantes.
-2. Autoriza sudo y prepara Git y `ca-certificates` desde APT si faltan.
+2. Autoriza sudo y prepara los [paquetes del bootstrap](COMPONENTS.md#instalaciones-fuera-de-perfiles) si faltan.
 3. Clona la versión publicada fijada en `BOOTSTRAP_RELEASE`, conserva el origen oficial y
    crea `main` en ese commit.
 4. Abre el instalador interactivo desde el clon.

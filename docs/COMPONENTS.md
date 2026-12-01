@@ -14,29 +14,27 @@ Todos los perfiles siguientes pueden seleccionarse, incluso combinados.
 Solo se ejecutan los componentes implementados. Los perfiles vacíos se anuncian
 y se omiten, sin instalar nada ni solicitar sudo por ellos.
 
-| Perfil | Responsabilidad | Componentes actuales |
-| --- | --- | --- |
-| `system` | Administración y protección del sistema. | Sin componentes configurados. |
-| `terminal` | Shell, prompt y herramientas de consola. | Vim; Zsh y Starship con configuración. |
-| `developer` | Herramientas de desarrollo. | Sin componentes configurados. |
-| `desktop` | Aplicaciones y configuración gráfica. | Sin componentes configurados. |
-| `agents` | Herramientas y configuración de agentes. | Sin componentes configurados. |
+| Perfil | Responsabilidad |
+| --- | --- |
+| `system` | Administración y protección del sistema. |
+| `terminal` | Shell, prompt y herramientas de consola. |
+| `developer` | Herramientas de desarrollo. |
+| `desktop` | Aplicaciones y configuración gráfica. |
+| `agents` | Herramientas y configuración de agentes. |
 
-Las demás herramientas de la tabla de software siguen planificadas. La selección
-de un perfil no implica que esas instalaciones estén implementadas.
+La tabla de [software por perfil](#software-por-perfil) indica las herramientas,
+sus métodos y su estado de implementación. Seleccionar un perfil no implica
+instalar sus componentes planificados.
 
 ## Instalaciones fuera de perfiles
 
-**Actual:** paquetes solicitados directamente a APT, además del
+**Actual:** paquetes solicitados explícitamente, además del
 [software de los perfiles](#software-por-perfil).
 
-| Programa o paquete | Quién lo instala | Cuándo | Finalidad |
-| --- | --- | --- | --- |
-| Git (`git`) | [Bootstrap](../bootstrap.sh) | Si el paquete falta. | Obtener el clon y permitir su actualización. |
-| `ca-certificates` | [Bootstrap](../bootstrap.sh) | Si el paquete falta. | Certificados de confianza para HTTPS. |
-
-Ambos proceden de APT de Ubuntu.
-El software del perfil se indica en la tabla siguiente.
+| Programa o paquete | Método | Quién lo instala | Cuándo | Finalidad |
+| --- | --- | --- | --- | --- |
+| Git (`git`) | APT de Ubuntu | [Bootstrap](../bootstrap.sh) | Si el paquete falta. | Obtener el clon y permitir su actualización. |
+| `ca-certificates` | APT de Ubuntu | [Bootstrap](../bootstrap.sh) | Si el paquete falta. | Certificados de confianza para HTTPS. |
 
 ### Dependencias automáticas de APT
 
@@ -64,7 +62,7 @@ parte del componente, no son componentes separados.
 | `system` | Timeshift | APT de Ubuntu | Instantáneas del sistema. | | Definir comportamiento de actualización sin Timeshift. |
 | `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | APT de Ubuntu | Shell interactiva; configuración enlazada, con respaldo y cambio de shell predeterminada. | ✅ | |
 | `terminal` | Oh My Zsh | Instalador oficial con versión fijada | Marco de configuración de Zsh. | | Archivos de configuración compartidos. |
-| `terminal` | [Starship](../scripts/components/starship.sh) | Binario oficial con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Fuente Nerd Font, todavía no instalada. |
+| `terminal` | [Starship](../scripts/components/starship.sh) | [Binario oficial](https://github.com/starship/starship/releases) `x86_64-unknown-linux-musl`, con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Fuente Nerd Font, todavía no instalada. |
 | `terminal` | [Vim](../scripts/components/vim.sh) (`vim`) | APT de Ubuntu | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
 | `terminal` | fzf | APT de Ubuntu | Búsqueda interactiva. | | Archivos de configuración compartidos. |
 | `terminal` | bat | APT de Ubuntu | Visualización de archivos. | | Archivos de configuración compartidos. |
@@ -148,11 +146,10 @@ sobrescribir los valores compartidos. Ambos son archivos opcionales de código
 Zsh mantenidos por el usuario; no se crean ni se incorporan al repositorio.
 La [guía de instalación](INSTALLATION.md#revisión-manual-de-zsh) explica cómo probarla.
 
-**Actual — Starship:** binario `x86_64-unknown-linux-musl` de las
-[versiones publicadas oficiales](https://github.com/starship/starship/releases), como el que
-selecciona el [instalador oficial](https://starship.rs/install.sh) para Linux amd64.
+**Actual — Starship:** el artefacto de la [tabla](#software-por-perfil) corresponde
+al que selecciona el [instalador oficial](https://starship.rs/install.sh) para Linux amd64.
 
-- Versión y SHA-256 fijados en su script; se verifica el archivo antes de extraerlo.
+- Se verifica la suma de comprobación antes de extraer el archivo.
 - Se instala en `/usr/local/bin/starship`. Si la versión exacta ya está en `PATH`,
   se conserva; una versión distinta o un destino ocupado bloquean con `5`.
 - Necesita curl o wget, tar/gzip, sha256sum y utilidades básicas ya disponibles;
