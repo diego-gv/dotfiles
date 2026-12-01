@@ -33,10 +33,13 @@ El [Makefile](../Makefile) mantiene los comandos concretos.
 La copia de trabajo se monta en `/workspace` en solo lectura y el contexto de construcción
 se limita a `.docker/` para reutilizar las capas de dependencias.
 
-El [punto de entrada](../.docker/entrypoint.sh) hace únicamente dos instalaciones del
+El [punto de entrada](../.docker/entrypoint.sh) hace dos instalaciones del
 perfil `terminal`. Cada componente verifica su resultado. Entre ejecuciones,
 compara el registro de dpkg y el listado con fechas de `/usr/local/bin` para detectar
 reinstalaciones o reescrituras de binarios.
+Ambas ejecuciones también pasan por la fase de configuración del instalador,
+pero no hay comprobaciones automáticas específicas de enlaces, respaldos,
+shell predeterminada o comportamiento de Zsh.
 
 Las instalaciones y comprobaciones se realizan dentro del contenedor. Se elimina al terminar, incluso si falla. No se ejecutan instalaciones
 en el sistema anfitrión.
@@ -49,7 +52,27 @@ Cancelar antes de confirmar el plan si solo se quiere revisar la interfaz.
 No se automatiza la interacción con la terminal.
 
 Los argumentos inválidos, los perfiles vacíos, la importación de módulos y los
-conflictos con instalaciones preexistentes tampoco se prueban en el punto de entrada.
+conflictos con binarios preexistentes tampoco se prueban en el punto de entrada.
+La apertura interactiva final de Zsh se revisa manualmente con `make run`;
+`make test` usa el modo no interactivo para poder terminar.
+
+Para revisar la configuración, usar `make run` para el flujo completo o `make shell`
+para preparar cada escenario dentro de un contenedor desechable y ejecutar
+`bash /workspace/install.sh --profile terminal`. Comprobar manualmente:
+
+- Primera instalación con destinos ausentes, archivos existentes y enlaces colgantes:
+  enlaces correctos, respaldos conservados y cambio de shell predeterminada.
+- Segunda instalación: enlaces y respaldos sin cambios.
+- Protección ante enlaces gestionados modificados, directorios como destino o el
+  propio archivo fuente como destino; no deben sobrescribirse.
+- Bloqueo concurrente y recuperación de una configuración interrumpida después
+  de respaldar el original, según el [contrato](INSTALLATION.md#configuración-y-entrada-en-zsh).
+- Arranque de Zsh con Starship sin plugins, completado, atajos, persistencia del
+  historial y navegación; Vim como editor por defecto, respetando un `EDITOR` previo.
+- Carga opcional de `~/.secrets.local` y después de `~/.zshrc.local`, usando
+  valores de prueba sin credenciales reales.
+
+Estos escenarios de configuración no tienen cobertura automática.
 
 La descarga del bootstrap y la actualización del clon requieren una
 máquina o contenedor desechable y una versión publicada. Revisar los escenarios de su

@@ -1,0 +1,79 @@
+# Configuración interactiva de Zsh sin plugins, con Starship si está instalado.
+# vim: set filetype=zsh foldmethod=marker:
+
+# Entorno {{{1
+# Editor que consultan herramientas como Git; respeta una elección previa.
+export EDITOR="${EDITOR:-vim}"
+
+# Comportamiento interactivo {{{1
+setopt INTERACTIVE_COMMENTS # Permite comentarios al pegar comandos en la terminal.
+setopt NO_FLOW_CONTROL      # Evita pausar accidentalmente la terminal con Ctrl-S.
+
+# Historial {{{1
+HISTFILE="$HOME/.zsh_history"
+# Más entradas en memoria que en disco para poder descartar duplicados primero.
+HISTSIZE=20000
+SAVEHIST=10000
+
+setopt APPEND_HISTORY         # Conserva el historial existente al guardar la sesión.
+setopt INC_APPEND_HISTORY     # Guarda cada comando sin esperar al cierre de la shell.
+setopt HIST_EXPIRE_DUPS_FIRST  # Descarta duplicados antes que entradas únicas al reducir el historial.
+setopt HIST_IGNORE_ALL_DUPS    # Conserva la aparición más reciente de cada comando.
+setopt HIST_FIND_NO_DUPS       # Evita resultados repetidos al buscar en el historial.
+setopt HIST_IGNORE_SPACE      # Excluye comandos precedidos por un espacio.
+setopt HIST_SAVE_NO_DUPS      # Omite duplicados al reescribir el archivo de historial.
+
+# Navegación {{{1
+setopt AUTO_CD    # Permite entrar en un directorio escribiendo su ruta.
+setopt AUTO_PUSHD # Conserva los directorios visitados para volver con popd.
+
+# Edición de comandos {{{1
+# Mantiene los mismos atajos aunque EDITOR o VISUAL seleccionen un editor vi.
+bindkey -e
+
+# Completado {{{1
+setopt ALWAYS_TO_END    # Sitúa el cursor al final tras completar una palabra.
+setopt AUTO_PARAM_SLASH # Añade / al completar parámetros que contienen directorios.
+setopt COMPLETE_IN_WORD # Completa desde el cursor aunque esté en mitad de una palabra.
+
+# Describe los grupos de resultados y reutiliza los colores disponibles en la sesión.
+zstyle ':completion:*:descriptions' format '[%d]'
+if [[ -n "${LS_COLORS:-}" ]]; then
+  zstyle ':completion:*' list-colors "${(@s.:.)LS_COLORS}"
+fi
+
+# Prepara la carga de compinit: -U evita expandir alias y -z usa el estilo de carga Zsh.
+autoload -Uz compinit
+# Inicializa el completado y crea o reutiliza ~/.zcompdump para acelerar otros arranques.
+compinit
+
+# Alias {{{1
+# Reservado para alias compartidos; los personales van en ~/.zshrc.local.
+
+# Funciones {{{1
+# Reservado para funciones compartidas; las personales van en ~/.zshrc.local.
+
+# Plugins {{{1
+# No se carga ningún plugin por ahora; su carga irá después de compinit.
+
+# Prompt {{{1
+# Permite usar la shell incluso cuando Starship no está instalado.
+PROMPT='%n@%m %~ %# '
+
+if command -v starship >/dev/null 2>&1; then
+  export STARSHIP_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/starship/starship.toml"
+  eval "$(starship init zsh)"
+fi
+
+# Secretos {{{1
+# Archivo opcional de código Zsh, mantenido por el usuario fuera del repositorio.
+if [[ -r "$HOME/.secrets.local" ]]; then
+  source "$HOME/.secrets.local"
+fi
+
+# Ajustes locales {{{1
+# Se cargan al final para poder sobrescribir los valores compartidos.
+# Los ajustes personales y sensibles permanecen fuera del repositorio.
+if [[ -r "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi

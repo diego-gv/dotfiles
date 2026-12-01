@@ -81,28 +81,18 @@ No se crean directorios o módulos vacíos para completar una estructura futura.
 
 ## Recursos gestionados
 
-[core/resources.sh](../core/resources.sh) ofrece un mecanismo para registrar
-enlaces, respaldar destinos existentes y conservar enlaces correctos al repetir
-una operación. Usa un registro privado de texto con formato `clave=valor`,
-versionado como `v1`, y bloqueo exclusivo mediante `flock`.
-No se interpreta el registro como código ni se registran paquetes instalados.
+- Registrar recursos creados o modificados y el estado necesario para revertirlos.
+- Respaldar antes de reemplazar recursos y verificar que pueden atribuirse al proyecto.
+- Repetir operaciones sin reinstalar paquetes conformes ni recrear enlaces correctos.
 
-El mecanismo está disponible para los componentes, pero el instalador todavía
-no lo utiliza. Su formato y sus límites se describen en
-[Instalación](INSTALLATION.md#registro-de-recursos).
+El registro actual pertenece al core y cubre los enlaces de configuración y la
+shell anterior, no los paquetes instalados. Usa archivos de texto en un directorio
+privado versionado como `v1` y bloqueo exclusivo mediante `flock` durante cada
+componente de configuración. No se interpreta el registro como código.
+Su ubicación, conflictos y límites se describen en
+[Instalación](INSTALLATION.md#configuración-y-entrada-en-zsh).
 
-## Diseño planificado
-
-Estas capacidades no están implementadas. Las herramientas concretas y las
-decisiones abiertas de cada una se mantienen en el [catálogo](COMPONENTS.md).
-
-### Integración de recursos
-
-El despliegue de configuración desde los componentes sigue pendiente.
-La desinstalación deberá actuar únicamente sobre recursos registrados y restaurar
-respaldos válidos; todavía no está implementada.
-
-### Configuración compartida y local
+## Configuración compartida y local
 
 - Enlazar la configuración versionada desde su ubicación en el clon.
 - Admitir extensiones locales solo cuando la herramienta pueda cargarlas.
@@ -110,9 +100,16 @@ respaldos válidos; todavía no está implementada.
 - El usuario crea y mantiene las plantillas sensibles; no hay enlaces inversos
   que introduzcan su contenido en el clon.
 
-Por ejemplo, una configuración compartida de Zsh podrá cargar `~/.zshrc.local`
-si existe. No se creará ese archivo si no hace falta ni se inventarán variantes
+La configuración compartida de Zsh carga `~/.zshrc.local`
+si es legible. No se crea ese archivo ni se inventan variantes
 `.local` para herramientas que no las soportan.
+
+## Diseño planificado
+
+La desinstalación deberá actuar únicamente sobre recursos registrados y restaurar
+respaldos válidos. Todavía no está implementada.
+Las herramientas concretas y sus decisiones abiertas se mantienen en el
+[catálogo](COMPONENTS.md).
 
 ### Ampliaciones
 

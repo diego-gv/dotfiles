@@ -156,6 +156,12 @@ confirm_installation() {
     profile_components "$profile"
     if (( ${#PROFILE_COMPONENTS[@]} > 0 )); then
       print_message info "$profile: install ${PROFILE_COMPONENTS[*]}." 1
+      if (( ${#PROFILE_CONFIGURATION_COMPONENTS[@]} > 0 )); then
+        print_message info "Configure ${PROFILE_CONFIGURATION_COMPONENTS[*]}." 2
+      fi
+      if [[ "$profile" == terminal ]]; then
+        print_message info 'Back up existing configurations, link Zsh/Starship and set Zsh as default shell.' 2
+      fi
     else
       print_message warning "$profile: no configured components; nothing to install." 1
     fi
@@ -209,6 +215,20 @@ install_selected_profiles() {
   done
 }
 
+configure_selected_profiles() {
+  local profile component
+
+  for profile in "${INSTALLER_SELECTED_PROFILES[@]}"; do
+    profile_components "$profile"
+    for component in "${PROFILE_CONFIGURATION_COMPONENTS[@]}"; do
+      print_message subtitle "${component^}" 1
+      bash "$REPO_DIR/scripts/components/$component.sh" configure ||
+        exit_with_error "$?" "configuration of $component failed"
+    done
+    printf '\n'
+  done
+}
+
 main() {
   parse_arguments "$@"
   validate_options
@@ -233,7 +253,19 @@ main() {
   print_message success 'Installation complete.'
 
   print_section 'Configuration'
-  print_message warning 'Nothing to configure yet.' 1
+  configure_selected_profiles
+  print_message success 'Configuration complete.'
+
+  if contains_value terminal "${INSTALLER_SELECTED_PROFILES[@]}"; then
+    if ! "$INSTALLER_NON_INTERACTIVE"; then
+      stop_sudo_keepalive
+      print_message info 'Opening the configured Zsh environment. Use exit to return to the previous shell.'
+      SHELL="$(command -v zsh)"
+      export SHELL
+      exec zsh -i
+    fi
+    print_message info 'Open a new Zsh session to use the configured environment.'
+  fi
 }
 
 main "$@"

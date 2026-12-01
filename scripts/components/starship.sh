@@ -3,8 +3,8 @@
 # Requiere curl o wget, tar, sha256sum, coreutils y sudo autorizado o el usuario administrador.
 # Verifica SHA-256 antes de extraer; solo instala /usr/local/bin/starship.
 # Descarga y extrae en un directorio temporal que se elimina al salir.
-# No activa el prompt ni modifica la configuración de la shell o del usuario.
-# Interfaz interna: starship.sh install|verify.
+# Enlaza la configuración del prompt con respaldo de la configuración anterior.
+# Interfaz interna: starship.sh install|configure|verify.
 # shellcheck source-path=SCRIPTDIR
 set -Eeuo pipefail
 
@@ -17,6 +17,8 @@ source "$REPO_DIR/core/ui.sh"
 source "$REPO_DIR/core/common.sh"
 # shellcheck source=../../core/system.sh
 source "$REPO_DIR/core/system.sh"
+# shellcheck source=../../core/resources.sh
+source "$REPO_DIR/core/resources.sh"
 
 CORE_SCRIPT_NAME='starship'
 readonly STARSHIP_VERSION='1.27.0'
@@ -92,8 +94,8 @@ install_starship() {
 }
 
 main() {
-  if (( $# != 1 )) || ! contains_value "$1" install verify; then
-    exit_with_error 2 'usage: starship.sh install|verify'
+  if (( $# != 1 )) || ! contains_value "$1" install configure verify; then
+    exit_with_error 2 'usage: starship.sh install|configure|verify'
   fi
 
   require_supported_platform
@@ -104,6 +106,12 @@ main() {
       ;;
     verify)
       verify
+      ;;
+    configure)
+      initialize_resources
+      manage_link starship "$REPO_DIR/config/starship/starship.toml" \
+        "${XDG_CONFIG_HOME:-$HOME/.config}/starship/starship.toml"
+      print_message success 'Starship configured' 3
       ;;
   esac
 }

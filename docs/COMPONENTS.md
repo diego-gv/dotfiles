@@ -17,7 +17,7 @@ y se omiten, sin instalar nada ni solicitar sudo por ellos.
 | Perfil | Responsabilidad | Componentes actuales |
 | --- | --- | --- |
 | `system` | Administración y protección del sistema. | Sin componentes configurados. |
-| `terminal` | Shell, prompt y herramientas de consola. | Vim, Zsh y Starship (solo instalación). |
+| `terminal` | Shell, prompt y herramientas de consola. | Vim; Zsh y Starship con configuración. |
 | `developer` | Herramientas de desarrollo. | Sin componentes configurados. |
 | `desktop` | Aplicaciones y configuración gráfica. | Sin componentes configurados. |
 | `agents` | Herramientas y configuración de agentes. | Sin componentes configurados. |
@@ -62,9 +62,9 @@ parte del componente, no son componentes separados.
 | Perfil | Componente | Método previsto | Descripción | Estado | Pendiente |
 | --- | --- | --- | --- | :---: | --- |
 | `system` | Timeshift | APT de Ubuntu | Instantáneas del sistema. | | Definir comportamiento de actualización sin Timeshift. |
-| `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | APT de Ubuntu | Shell interactiva; se instala si falta. | ✅ | Cambio de shell predeterminada y archivos de configuración compartidos aún no implementados. |
+| `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | APT de Ubuntu | Shell interactiva; configuración enlazada, con respaldo y cambio de shell predeterminada. | ✅ | |
 | `terminal` | Oh My Zsh | Instalador oficial con versión fijada | Marco de configuración de Zsh. | | Archivos de configuración compartidos. |
-| `terminal` | [Starship](../scripts/components/starship.sh) | Binario oficial con versión y SHA-256 fijados | Prompt de terminal; instalación sin activación. | ✅ | Integración con la shell y configuración pendientes. |
+| `terminal` | [Starship](../scripts/components/starship.sh) | Binario oficial con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Fuente Nerd Font, todavía no instalada. |
 | `terminal` | [Vim](../scripts/components/vim.sh) (`vim`) | APT de Ubuntu | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
 | `terminal` | fzf | APT de Ubuntu | Búsqueda interactiva. | | Archivos de configuración compartidos. |
 | `terminal` | bat | APT de Ubuntu | Visualización de archivos. | | Archivos de configuración compartidos. |
@@ -122,12 +122,31 @@ Las herramientas para desarrollar y probar el repositorio se documentan en
 
 ## Definición ejecutable de perfiles
 
-[scripts/profiles.sh](../scripts/profiles.sh) mantiene el orden de los componentes
-de cada perfil.
+[scripts/profiles.sh](../scripts/profiles.sh) mantiene las listas ordenadas de
+instalación y configuración de cada perfil. Solo los componentes con una acción
+de configuración propia participan en esa fase.
 El instalador usa esa lista para el menú, el plan y la ejecución. El catálogo
 explica su estado y métodos; no se interpreta como configuración ejecutable.
 
 ## Decisiones de componentes
+
+**Actual — Zsh:** [configuración básica](../config/zsh/zshrc) sin plugins
+ni Oh My Zsh. Activa Starship si está disponible. Define historial persistente de hasta
+10 000 entradas, sin duplicados ni comandos precedidos por un espacio;
+completado nativo y atajos Emacs; si Starship no está disponible, utiliza un
+prompt con usuario, equipo y directorio.
+El completado muestra descripciones y reutiliza `LS_COLORS` si está definido.
+La búsqueda del historial omite resultados repetidos.
+Permite cambiar de directorio escribiendo su ruta y conserva los directorios
+visitados en la pila de Zsh.
+
+Define Vim como `EDITOR` por defecto y respeta un valor previo.
+El archivo de Zsh reserva apartados para alias, funciones y plugins.
+
+Carga `~/.secrets.local` si es legible y después `~/.zshrc.local`, que permite
+sobrescribir los valores compartidos. Ambos son archivos opcionales de código
+Zsh mantenidos por el usuario; no se crean ni se incorporan al repositorio.
+La [guía de instalación](INSTALLATION.md#revisión-manual-de-zsh) explica cómo probarla.
 
 **Actual — Starship:** binario `x86_64-unknown-linux-musl` de las
 [versiones publicadas oficiales](https://github.com/starship/starship/releases), como el que
@@ -138,7 +157,9 @@ selecciona el [instalador oficial](https://starship.rs/install.sh) para Linux am
   se conserva; una versión distinta o un destino ocupado bloquean con `5`.
 - Necesita curl o wget, tar/gzip, sha256sum y utilidades básicas ya disponibles;
   el componente no instala paquetes adicionales para obtenerlos.
-- No activa el prompt ni modifica `.zshrc`, `starship.toml` o la shell predeterminada.
+- Enlaza la [configuración versionada](../config/starship/starship.toml), con el
+  prompt personal de dos líneas y paleta pastel. La configuración de Zsh lo activa.
+  Sus iconos requieren una Nerd Font en el emulador de terminal, aún no gestionada.
 
 
 **Planificado — Timeshift:** retención inicial de 7 instantáneas diarias,

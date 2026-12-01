@@ -94,12 +94,15 @@ Ejemplo simplificado en Ubuntu 26.04 con los perfiles `system` y `terminal`.
 El texto del ejemplo está traducido al español; la salida real depende del
 equipo y del idioma de cada herramienta.
 
-![Simulación del bootstrap, selección de perfiles, instalación de Zsh y Starship y aviso de configuración pendiente](docs/assets/install-preview.svg)
+![Simulación del bootstrap, selección de perfiles, instalación y configuración](docs/assets/install-preview.svg)
 
 ## 🛠️ Configuración local
 
-La configuración personal se realiza manualmente. El instalador no crea archivos
-de configuración de usuario, no cambia tu shell predeterminada ni activa Starship.
+El perfil `terminal` enlaza las configuraciones de Zsh y Starship, respalda las
+anteriores y establece Zsh como shell predeterminada. Al terminar la instalación
+interactiva abre el nuevo entorno. Consulta los
+[detalles y límites](docs/INSTALLATION.md#configuración-y-entrada-en-zsh).
+Puedes añadir ajustes personales en `~/.zshrc.local`.
 
 Las credenciales y los secretos deben permanecer fuera del repositorio.
 
@@ -114,7 +117,7 @@ bash install.sh --update
 
 La actualización del clon avanza entre versiones publicadas estables y conserva los cambios
 locales compatibles. Consulta sus [condiciones](docs/INSTALLATION.md#actualización).
-La instalación no añade alias ni funciones a tu shell.
+La instalación no añade alias propios del proyecto.
 
 ## 🧪 Pruebas y validación
 

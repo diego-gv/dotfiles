@@ -60,9 +60,9 @@ El color no modifica el resultado de los comandos ni oculta su salida.
 Los separadores distinguen las secciones de perfiles (selección y plan),
 instalación y configuración. Cada perfil agrupa sus componentes con un contador `[actual/total]`,
 calculado desde su lista de componentes y reiniciado en cada perfil.
-Los errores conservan el nombre del script como contexto. La sección de
-configuración avisa de que aún no hay nada que configurar; sus acciones siguen
-pendientes. Los perfiles sin componentes también usan el formato de aviso en el plan.
+Los errores conservan el nombre del script como contexto. Tras instalar todos los
+componentes seleccionados, ejecuta sus acciones de configuración.
+Los perfiles sin componentes también usan el formato de aviso en el plan.
 
 Sin selección explícita, dibuja las casillas debajo del logotipo en la misma terminal,
 sin cambiar de pantalla ni borrar la salida anterior. No hay preselecciones ni
@@ -101,7 +101,8 @@ bash install.sh --non-interactive --all --yes
 El plan distingue los perfiles con acciones de los que no tienen componentes.
 Estos últimos se omiten con un mensaje; seleccionarlos no instala nada.
 Cancelar devuelve `3`; aceptar el menú sin seleccionar devuelve `2`.
-La salida muestra el progreso en consola y no crea registros persistentes propios.
+La salida muestra el progreso en consola. El registro privado de recursos descrito
+abajo conserva los respaldos y metadatos de configuración; no es un log de ejecución.
 
 ### Privilegios
 
@@ -117,42 +118,89 @@ La salida muestra el progreso en consola y no crea registros persistentes propio
   La política local puede impedir reutilizarla: no se garantiza una sola pregunta
   con cualquier configuración de sudo.
 
-## Registro de recursos
+## Configuración y entrada en Zsh
 
-[core/resources.sh](../core/resources.sh) proporciona un mecanismo interno para
-gestionar enlaces con respaldos. Está implementado, pero todavía no se integra
-en la instalación de componentes ni modifica el entorno por sí solo.
+Las herramientas y sus métodos se mantienen en la tabla de
+[software por perfil](COMPONENTS.md#software-por-perfil).
+Al seleccionar `terminal`, la configuración del entorno interactivo realiza estas acciones:
 
-Requiere `flock`, `getent` y utilidades básicas. Comprueba que se ejecuta con el
-propietario de `HOME`, sin `sudo`. El registro se guarda en
-`${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/v1`, con permisos `700` y bloqueo
-exclusivo durante el proceso consumidor.
+- Enlaza `~/.zshrc` con `config/zsh/zshrc` del clon.
+- Enlaza `${XDG_CONFIG_HOME:-$HOME/.config}/starship/starship.toml` con la
+  configuración versionada de Starship. La configuración de Zsh activa el prompt.
+- Establece Zsh como shell predeterminada del usuario mediante `chsh`, usando
+  privilegios solo para ese comando. Conserva la shell anterior en el registro.
+- En modo interactivo abre Zsh al terminar. `exit` vuelve a la shell desde la que
+  se lanzó el instalador; el proceso padre no puede sustituirse desde el instalador.
+  En modo no interactivo no abre ninguna shell.
 
-Cada recurso contiene `metadata` y, si había algo en el destino, `original`.
-El respaldo conserva el archivo o enlace anterior mediante un movimiento;
-si era un enlace, no se copia el contenido al que apuntaba.
+Ejecutar como propietario del entorno, sin `sudo`, con `HOME` igual al directorio
+de la cuenta. La ejecución directa como administrador configura la cuenta de
+administrador, como en las pruebas; ejecutar mediante `sudo` se rechaza al configurar.
+La configuración requiere `flock`, `getent`, `chsh` y utilidades básicas ya presentes
+en Ubuntu; no instala paquetes adicionales para obtenerlas.
+Los directorios XDG deben ser absolutos. No se admite un `ZDOTDIR` diferente de
+`HOME`, ni configuraciones previas de `zshenv` que redirijan los archivos de inicio.
+
+Los archivos existentes y enlaces, incluidos los colgantes, se mueven a un respaldo
+antes de reemplazarlos. Un directorio en el destino bloquea con `5`.
+El estado privado se guarda en `${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/v1`,
+con permisos `700`. Cada recurso (`zshrc` o `starship`) contiene un archivo
+`metadata` y el respaldo `original` si existía algo. `shell-before` conserva la
+shell anterior, fuera de esas carpetas.
 
 `metadata` contiene exactamente cuatro pares `clave=valor`, uno por línea:
 
 ```text
-source=/ruta/del/clon/configuracion
-destination=/home/usuario/.config/aplicacion.conf
+source=/ruta/del/clon/config/starship/starship.toml
+destination=/home/usuario/.config/starship/starship.toml
 previous=absent
-complete=false
+complete=true
 ```
 
 `previous` guarda `absent` o el dispositivo e inodo del destino anterior;
-`complete` admite `true` o `false`. Los valores son literales, sin expansión de
-variables ni ejecución de contenido. Se conservan espacios, barras y signos `=`;
-se rechazan saltos de línea, claves desconocidas, duplicadas o ausentes.
-Las actualizaciones usan un archivo temporal y renombrado.
+`complete` admite `true` o `false`. Los valores son literales: se conservan
+espacios, barras y signos `=`, sin comillas, expansión de variables ni ejecución
+del contenido. No se admiten valores con saltos de línea, claves desconocidas,
+duplicadas o ausentes. Las actualizaciones usan un archivo temporal y renombrado.
+Los registros del formato anterior con archivos separados se rechazan con `5`,
+sin migrarlos automáticamente ni modificar sus respaldos.
 
-Un enlace correcto preexistente se conserva sin atribuirse su creación.
-Los directorios como destino, el propio archivo fuente, los registros inválidos
-y los enlaces gestionados modificados bloquean con `5`, sin sobrescribirlos.
-Una interrupción después del respaldo permite reanudar el enlace pendiente si
-el estado conservado sigue siendo válido. No hay restauración automática ni
-registro de directorios contenedores para su eliminación.
+Los respaldos permanecen fuera del clon y no se muestra su contenido.
+
+Repetir la instalación conserva los enlaces y respaldos. Un enlace correcto que
+ya existiera se deja intacto sin atribuirse su creación. Un recurso gestionado
+modificado manualmente o perteneciente a otra ruta del clon bloquea con `5`.
+No mover ni borrar el clon, el estado o los respaldos mientras se utilicen.
+
+El bloqueo evita dos configuraciones simultáneas sobre el mismo registro.
+Una interrupción tras guardar el respaldo permite reanudar el enlace pendiente;
+si la identidad del original cambia antes de respaldarlo, se bloquea.
+No hay reversión automática de todo el perfil si falla un componente: se conservan
+las acciones completadas, los respaldos y los metadatos para inspección.
+La desinstalación y restauración automáticas siguen pendientes. Los directorios
+contenedores creados no se registran para su eliminación; tampoco se eliminan
+directorios existentes. No se permite usar el propio archivo versionado como destino.
+
+## Revisión manual de Zsh
+
+La [configuración versionada](../config/zsh/zshrc) también puede probarse desde la raíz del clon en
+una shell hija, sin reemplazar los archivos de inicio existentes:
+
+```zsh
+zsh -df
+source ./config/zsh/zshrc
+```
+
+`-d` omite los archivos globales de inicio posteriores al `zshenv` del sistema y `-f`
+omite los archivos de inicio del usuario. La configuración cargada manualmente
+sí inicializa el completado y carga `~/.secrets.local` y `~/.zshrc.local`
+si son legibles. Ambos contienen código Zsh y deben ser archivos de confianza
+mantenidos por el usuario, fuera del repositorio; el instalador no los crea.
+La prueba usa el historial `~/.zsh_history` y la caché normal del completado de Zsh;
+no es un entorno aislado. Ejecutar `exit` vuelve a la shell anterior.
+
+Starship se inicializa si está disponible. Después se cargan los secretos y,
+por último, `~/.zshrc.local`, que puede ajustar el entorno y sobrescribir valores.
 
 ## Actualización
 
