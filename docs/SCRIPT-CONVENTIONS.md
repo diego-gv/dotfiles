@@ -2,11 +2,10 @@
 
 Este documento define el contrato de los scripts que instalan, configuran, validan o retiran recursos gestionados por el repositorio. Complementa [`OVERVIEW.md`](OVERVIEW.md): no altera el contrato público de `install.sh` ni sus códigos de salida.
 
-Estas convenciones describen el **contrato objetivo**. El componente `base`
-actual es una primera implementación y todavía no cumple todos los pasos: no
-registra recursos gestionados, actualiza APT antes de inspeccionar los paquetes
-y el instalador convierte los errores del componente en código `1`. No existe
-aún `core/`. Estas diferencias requieren cambios de implementación posteriores.
+Estas convenciones describen el **contrato objetivo**. El componente base
+instala y verifica paquetes, pero todavía no registra recursos gestionados.
+El instalador conserva su interfaz no interactiva y sus códigos de salida.
+El core comparte los diagnósticos, comandos, plataforma y privilegios.
 
 La [gobernanza de la documentación](DOCUMENTATION-GOVERNANCE.md) define cómo
 mantener este contrato alineado con la implementación y sus validaciones.

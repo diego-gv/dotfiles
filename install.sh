@@ -13,27 +13,16 @@ set -Eeuo pipefail
 
 readonly INSTALLER_NAME='install'
 readonly INSTALLER_VERSION='0.1.0'
-readonly EXIT_OPERATIONAL=1
 readonly EXIT_USAGE=2
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 readonly SCRIPT_DIR
 
-on_error() {
-  local line_number="$1"
-  trap - ERR
-  printf '%s: operation failed at line %s\n' "$INSTALLER_NAME" "$line_number" >&2
-  exit "$EXIT_OPERATIONAL"
-}
+# shellcheck source=core/common.sh
+source "$SCRIPT_DIR/core/common.sh"
+CORE_SCRIPT_NAME="$INSTALLER_NAME"
 
-trap 'on_error "$LINENO"' ERR
-
-fail() {
-  local exit_code="$1"
-  shift
-  printf '%s: %s\n' "$INSTALLER_NAME" "$*" >&2
-  exit "$exit_code"
-}
+trap 'report_error "$LINENO"' ERR
 
 usage() {
   printf '%s\n' 'usage: install.sh --non-interactive --profile base --yes'
@@ -56,8 +45,8 @@ main() {
         non_interactive=true
         ;;
       --profile)
-        (( $# >= 2 )) || fail "$EXIT_USAGE" '--profile requires a value'
-        [[ "$2" == 'base' ]] || fail "$EXIT_USAGE" "unsupported profile: $2 (available: base)"
+        (( $# >= 2 )) || exit_with_error "$EXIT_USAGE" '--profile requires a value'
+        [[ "$2" == 'base' ]] || exit_with_error "$EXIT_USAGE" "unsupported profile: $2 (available: base)"
         profile="$2"
         shift
         ;;
@@ -73,15 +62,15 @@ main() {
         return
         ;;
       *)
-        fail "$EXIT_USAGE" "unsupported option: $1"
+        exit_with_error "$EXIT_USAGE" "unsupported option: $1"
         ;;
     esac
     shift
   done
 
-  "$non_interactive" || fail "$EXIT_USAGE" 'interactive mode is not implemented yet'
-  "$confirmation" || fail "$EXIT_USAGE" '--yes is required in non-interactive mode'
-  [[ -n "$profile" ]] || fail "$EXIT_USAGE" '--profile is required'
+  "$non_interactive" || exit_with_error "$EXIT_USAGE" 'interactive mode is not implemented yet'
+  "$confirmation" || exit_with_error "$EXIT_USAGE" '--yes is required in non-interactive mode'
+  [[ -n "$profile" ]] || exit_with_error "$EXIT_USAGE" '--profile is required'
 
   run_base_profile
 }
