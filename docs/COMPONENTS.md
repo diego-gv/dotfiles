@@ -1,24 +1,56 @@
-# Catálogo de componentes y perfiles
+# Catálogo de software y perfiles
 
-Este catálogo es la fuente de verdad de la asignación de software a perfiles.
-[OVERVIEW.md](OVERVIEW.md) define el funcionamiento del instalador y
-[DOCUMENTATION-GOVERNANCE.md](DOCUMENTATION-GOVERNANCE.md) su mantenimiento.
+Este catálogo enumera todo el software que el proyecto instala explícitamente,
+con o sin perfil, además de los componentes planificados. Una dependencia técnica
+no debe desaparecer del inventario por no ser una herramienta elegida por el usuario.
+El contrato de ejecución está en [Instalación](INSTALLATION.md); el alcance y las
+políticas generales, en [Visión general](OVERVIEW.md).
 La auditoría original se realizó en Ubuntu 24.04.4 LTS; los métodos pendientes
 se deben verificar en Ubuntu 26.04 antes de automatizarlos.
 
 ## Perfiles
 
-Todos los perfiles pueden seleccionarse. Solo terminal instala componentes;
-los demás se omiten sin solicitar sudo. La configuración de herramientas no está
-implementada. Las entradas sin marca siguen planificadas.
+Todos los perfiles siguientes pueden seleccionarse, incluso combinados.
+Solo se ejecutan los componentes implementados. Los perfiles vacíos se anuncian
+y se omiten, sin instalar nada ni solicitar sudo por ellos.
 
-| Perfil | Responsabilidad |
-| --- | --- |
-| `system` | Administración y protección del sistema. |
-| `terminal` | Shell, prompt y herramientas de consola de uso general. |
-| `developer` | Herramientas de desarrollo. |
-| `desktop` | Aplicaciones y configuración gráfica. |
-| `agents` | Herramientas y configuración de agentes. |
+| Perfil | Responsabilidad | Componentes actuales |
+| --- | --- | --- |
+| `system` | Administración y protección del sistema. | Sin componentes configurados. |
+| `terminal` | Shell, prompt y herramientas de consola. | Zsh y Starship (solo instalación). |
+| `developer` | Herramientas de desarrollo. | Sin componentes configurados. |
+| `desktop` | Aplicaciones y configuración gráfica. | Sin componentes configurados. |
+| `agents` | Herramientas y configuración de agentes. | Sin componentes configurados. |
+
+Las demás herramientas de la tabla de software siguen planificadas. La selección
+de un perfil no implica que esas instalaciones estén implementadas.
+
+## Instalaciones fuera de perfiles
+
+**Actual:** paquetes solicitados directamente a APT, además del
+[software de los perfiles](#software-por-perfil).
+
+| Programa o paquete | Quién lo instala | Cuándo | Finalidad |
+| --- | --- | --- | --- |
+| Git (`git`) | [Bootstrap](../bootstrap.sh) | Si el paquete falta. | Obtener el clon y permitir su actualización. |
+| `ca-certificates` | [Bootstrap](../bootstrap.sh) | Si el paquete falta. | Certificados de confianza para HTTPS. |
+
+Ambos proceden de APT de Ubuntu.
+El software del perfil se indica en la tabla siguiente.
+
+### Dependencias automáticas de APT
+
+APT puede añadir o actualizar otros paquetes requeridos por los anteriores. La lista depende
+de la versión de Ubuntu, los repositorios y el estado previo del equipo.
+Por eso las tablas enumeran peticiones directas, no una lista fija de transitivas.
+
+- APT muestra los paquetes adicionales en la salida de cada instalación.
+- Sus registros del sistema permiten revisar la transacción realizada.
+- **Pendiente:** un registro propio que atribuya al proyecto todos los paquetes
+  añadidos en cada equipo, incluidas las dependencias automáticas.
+
+Este catálogo describe lo que se puede instalar; no acredita qué se añadió en
+una máquina concreta ni implica que exista ya una desinstalación segura.
 
 ## Software por perfil
 
@@ -64,6 +96,11 @@ remotos sin trazabilidad.
 
 ## Dependencias y software sin perfil
 
+**Requerido no significa instalado:** Bash, sudo, APT/dpkg y uno de `curl` o
+`wget` deben estar disponibles para los flujos que los necesitan; los scripts no
+los instalan. El contrato de esos requisitos está en [Instalación](INSTALLATION.md).
+Los paquetes técnicos que sí se instalan figuran arriba, aunque no tengan perfil.
+
 Las dependencias no constituyen perfiles: cada componente comprobará o
 instalará las que necesite según su contrato. Su gestión concreta sigue por
 decidir salvo donde se indica lo contrario.
@@ -80,29 +117,36 @@ decidir salvo donde se indica lo contrario.
 | `python3` | Comprobar presencia antes de depender de él; no gestionarlo explícitamente por ahora. |
 | Azure CLI, AWS CLI | Sin perfil asignado; su inclusión y método están por decidir. |
 
-ShellCheck es una dependencia actual de validación del repositorio; Incus, QEMU
-y Virt Viewer son dependencias previstas. No son componentes de estos perfiles. Véase
-[DEVELOPMENT.md](DEVELOPMENT.md).
+Las herramientas para desarrollar y probar el repositorio se documentan en
+[Desarrollo](DEVELOPMENT.md); no son componentes de los perfiles.
 
-## Seguridad
+## Definición ejecutable de perfiles
 
-No versionar claves SSH o GPG, tokens, contraseñas, cookies, sesiones, perfiles
-VPN, certificados privados, archivos `.env`, credenciales cloud ni datos de
-usuario. Las plantillas sensibles no contienen valores reales; el usuario crea
-y mantiene manualmente los archivos reales fuera del clon.
+[profiles.sh](../profiles.sh) mantiene el orden de los componentes de cada perfil.
+El instalador usa esa lista para el menú, el plan y la ejecución. El catálogo
+explica su estado y métodos; no se interpreta como configuración ejecutable.
 
-## Requisitos técnicos
+## Decisiones de componentes
 
-Git, Bash, APT/dpkg, sudo cuando no se ejecuta como root y uno de curl o wget
-son precondiciones de los flujos que los necesitan; no son perfiles.
-Los componentes se definen en [profiles.sh](../profiles.sh).
-Starship usa la release oficial 1.27.0 para Linux amd64 musl, con SHA-256 fijado
-y verificado antes de extraer. Se instala en /usr/local/bin; una versión distinta
-o un destino ocupado bloquean con código 5, sin sobrescribirlos.
+**Actual — Starship:** binario `x86_64-unknown-linux-musl` de las
+[releases oficiales](https://github.com/starship/starship/releases), como el que
+selecciona el [instalador oficial](https://starship.rs/install.sh) para Linux amd64.
 
-## Preparación fuera de perfiles
+- Versión y SHA-256 fijados en su script; se verifica el archivo antes de extraerlo.
+- Se instala en `/usr/local/bin/starship`. Si la versión exacta ya está en `PATH`,
+  se conserva; una versión distinta o un destino ocupado bloquean con `5`.
+- Necesita curl o wget, tar/gzip, sha256sum y utilidades básicas ya disponibles;
+  el componente no instala paquetes adicionales para obtenerlos.
+- No activa el prompt ni modifica `.zshrc`, `starship.toml` o la shell predeterminada.
 
-[bootstrap.sh](../bootstrap.sh) instala git y ca-certificates mediante APT de
-Ubuntu si faltan. Los descargadores curl/wget siguen siendo requisitos previos.
-APT puede resolver dependencias adicionales; sus registros muestran lo instalado.
-El bootstrap rechaza destinos existentes y se ejecuta siempre con el usuario.
+
+**Planificado — Timeshift:** retención inicial de 7 snapshots diarios,
+4 semanales y 2 mensuales. Se prevé una snapshot antes de una actualización
+gestionada del sistema; la restauración será manual y explícita.
+
+**Por decidir:** permitir o bloquear esa actualización sin Timeshift.
+Sus snapshots no sustituyen respaldos de datos fuera de su alcance.
+La actualización del clon descrita en la guía de instalación no crea snapshots.
+
+Para fuentes oficiales y tratamiento de secretos, aplicar las
+[políticas generales](OVERVIEW.md#seguridad).

@@ -1,15 +1,19 @@
 # Instrucciones para agentes
 
 Antes de analizar, modificar, revisar o validar el repositorio, lee por completo
-la documentación versionada aplicable: todos los documentos de `docs/` y los de
-la raíz, incluido este archivo y `README.md` cuando exista. Empieza por
-[docs/OVERVIEW.md](docs/OVERVIEW.md), sigue sus enlaces y aplica la política de
-[docs/DOCUMENTATION-GOVERNANCE.md](docs/DOCUMENTATION-GOVERNANCE.md).
+los documentos de la raíz y de `docs/`. Empieza por
+[docs/OVERVIEW.md](docs/OVERVIEW.md) y sigue sus enlaces.
 
-La documentación debe mantenerse coherente con la implementación, los
-requisitos, las pruebas y los procesos reales. Al encontrar una discrepancia,
-actualízala de forma consistente dentro del cambio si está en alcance; si exige
-una decisión no autorizada o no se puede verificar, indícalo y pide dirección.
+Aplica la [política documental](docs/DOCUMENTATION.md) para localizar
+la fuente responsable de cada cambio. Actualiza únicamente los documentos cuya
+información cambie; un enlace a una fuente actualizada no obliga a modificar
+el documento que lo contiene.
 
-Los requisitos y funcionalidades aún no implementados deben marcarse como
-planificados o por decidir, nunca describirse como comportamiento actual.
+Sigue las [convenciones de programación](docs/CONVENTIONS.md) y las
+[instrucciones de validación](docs/DEVELOPMENT.md). No dupliques aquí contratos,
+funcionalidades, inventarios ni detalles de las pruebas.
+
+Si encuentras una discrepancia verificable, corrígela dentro del alcance del
+cambio. Si requiere una decisión no autorizada, indícala y pide dirección.
+Distingue siempre comportamiento actual, planificado y por decidir según la
+política documental.

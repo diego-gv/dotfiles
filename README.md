@@ -55,7 +55,7 @@ bloquea conflictos y divergencias. No instala componentes automáticamente.
 ## Documentación
 
 - [Visión general](docs/OVERVIEW.md).
-- [Componentes](docs/CURATED-SYSTEM-BASELINE.md).
+- [Componentes](docs/COMPONENTS.md).
 - [Desarrollo](docs/DEVELOPMENT.md).
 
 ## Licencia
