@@ -24,6 +24,19 @@ describe el uso actual.
 
 ## Instalación
 
+`bootstrap.sh` es el punto de entrada descargable y autónomo. Comprueba
+Ubuntu 26.04 amd64, rechaza root y cualquier destino existente, autoriza
+sudo e instala Git y ca-certificates mediante APT si faltan. Clona la release
+fijada, crea main en ese commit y abre install.sh. Su destino predeterminado
+es ~/.dotfiles; --repo-dir permite cambiarlo y el padre debe existir.
+Si el clon falla se conserva el destino parcial para inspección.
+Detiene su renovación de sudo antes de entregar el control al instalador.
+
+La descarga inicial confía en HTTPS y el origen oficial; no se autoverifica
+el script. Se necesita Bash, APT/dpkg, sudo y curl o wget con certificados
+válidos. Para exigir descarga completa, descargar a un archivo y ejecutar
+solo si la descarga termina correctamente. No se instalan ambos descargadores.
+
 ### Uso y perfiles
 
 `install.sh` ofrece selección interactiva en la misma terminal, sin dependencias
@@ -66,7 +79,6 @@ La lista recoge el alcance objetivo. El comportamiento implementado se
 describe arriba; el registro de recursos, configuración y desinstalación siguen
 pendientes.
 
-- Clonar el repositorio en `~/.dotfiles` cuando no exista.
 - Detectar que una instalación existente pertenece al proyecto y actualizarla de forma segura, sin volver a clonar.
 - Crear los directorios de trabajo, proyectos personales y demás rutas necesarias para los componentes seleccionados.
 - Instalar herramientas de línea de comandos, fuentes, shell, prompt, aplicaciones de escritorio y configuraciones de interfaz seleccionadas.

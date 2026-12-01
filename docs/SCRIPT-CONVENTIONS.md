@@ -13,7 +13,7 @@ mantener este contrato alineado con la implementación y sus validaciones.
 ## Decisiones
 
 - Los scripts internos se escriben en Bash y se ejecutan explícitamente con `bash`; no dependen del shell interactivo del usuario.
-- `install.sh` es la única interfaz pública y el único orquestador de perfiles, argumentos, plan, confirmación, actualización y orden de componentes.
+- `install.sh` es la interfaz de instalación desde el checkout y el único orquestador de perfiles, argumentos, plan, confirmación, actualización y orden de componentes.
 - Cada componente tiene un único script de ciclo de vida. No habrá scripts distintos para instalar, configurar y desinstalar el mismo componente: sus comprobaciones y estado deben permanecer juntos.
 - El código compartido vivirá en `core/`, no en `lib/`. Es una dependencia interna, no una biblioteca pública ni un framework de automatización.
 - Hay un contrato común y cuatro esquemas ligeros. Una operación entra en el core solo si la usan al menos dos consumidores o si garantiza seguridad, idempotencia o el registro de recursos gestionados.
@@ -115,7 +115,7 @@ Un script de `scripts/components/` implementa `install`, `configure`, `verify` y
 | Orquestador | `install.sh` | CLI pública, perfiles, dependencias, plan, confirmación y fallo con componente | Instalar o configurar detalles de componentes |
 | Componente gestionado | `scripts/components/<nombre>.sh` | Acciones y verificaciones específicas; declarar recursos que cambia | Elegir perfiles, interpretar la CLI pública o ejecutar otros componentes |
 | Validación | `.docker/` y `scripts/validation/<nombre>.sh` cuando aplique | Preparar comprobación aislada y verificar resultados mediante `install.sh` | Registrar estado, pedir `sudo` o modificar la máquina objetivo, salvo entorno efímero documentado |
-| Bootstrap | `bootstrap/install.sh` | Descargar release identificado, verificar SHA-256 y clonar/arrancar el repositorio | Importar `core/`, inexistente antes del clon |
+| Bootstrap | `bootstrap.sh` | Preparar Git, clonar una release fijada y arrancar el instalador mediante HTTPS | Importar `core/`, inexistente antes del clon |
 
 Un script que solo enlaza o adapta un dotfile sigue siendo un componente gestionado; no requiere otro esquema. Instalación y configuración se separan solo si pertenecen a componentes distintos y se pueden seleccionar, verificar y desinstalar independientemente.
 

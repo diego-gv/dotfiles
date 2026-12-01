@@ -76,7 +76,6 @@ decidir salvo donde se indica lo contrario.
 | CMake | Si un proyecto o dependencia lo exige. |
 | Node.js | Si un componente o proyecto lo necesita; gestor por decidir. |
 | NVM | Dependencia potencial; no se migra por defecto y su uso está por decidir. |
-| `ca-certificates` | Comprobar presencia antes de depender de ellos; gestión explícita por decidir. |
 | `unzip`, `zip` | Comprobar presencia antes de depender de ellos; no gestionarlos explícitamente por ahora. |
 | `python3` | Comprobar presencia antes de depender de él; no gestionarlo explícitamente por ahora. |
 | Azure CLI, AWS CLI | Sin perfil asignado; su inclusión y método están por decidir. |
@@ -100,3 +99,10 @@ Los componentes se definen en [profiles.sh](../profiles.sh).
 Starship usa la release oficial 1.27.0 para Linux amd64 musl, con SHA-256 fijado
 y verificado antes de extraer. Se instala en /usr/local/bin; una versión distinta
 o un destino ocupado bloquean con código 5, sin sobrescribirlos.
+
+## Preparación fuera de perfiles
+
+[bootstrap.sh](../bootstrap.sh) instala git y ca-certificates mediante APT de
+Ubuntu si faltan. Los descargadores curl/wget siguen siendo requisitos previos.
+APT puede resolver dependencias adicionales; sus registros muestran lo instalado.
+El bootstrap rechaza destinos existentes y se ejecuta siempre con el usuario.

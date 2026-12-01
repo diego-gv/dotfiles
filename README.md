@@ -9,7 +9,18 @@ Los perfiles system, developer, desktop y agents todavía no tienen componentes.
 Ejecutar con el usuario propietario del entorno. El instalador comprueba Git y
 APT/dpkg, permite seleccionar perfiles y pide confirmar el plan antes de instalar.
 
-### Desde un checkout
+### Opción 1: instalación rápida (one-liner)
+
+```bash
+bash <(wget -qO- https://github.com/diego-gv/dotfiles/releases/download/v0.1.0/bootstrap.sh)
+# O con curl:
+bash <(curl -fsSL https://github.com/diego-gv/dotfiles/releases/download/v0.1.0/bootstrap.sh)
+```
+
+El bootstrap prepara Git y certificados si faltan y obtiene el clon. Rechaza
+cualquier destino existente. Confía en HTTPS, sin autoverificación SHA del script.
+
+### Opción 2: clonar y ejecutar manualmente
 
 ```bash
 git clone https://github.com/diego-gv/dotfiles.git ~/.dotfiles
