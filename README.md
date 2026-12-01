@@ -1,58 +1,40 @@
 # dotfiles
 
-Automatización de los dotfiles para Ubuntu 26.04 amd64. El único punto de
-entrada implementado es `install.sh`.
+Automatización del entorno personal para Ubuntu 26.04 amd64.
+El perfil terminal instala Zsh y Starship sin configurarlos.
+Los perfiles system, developer, desktop y agents todavía no tienen componentes.
 
-## Perfil base
+## Instalación
 
-El perfil `base` actualiza los índices de APT e instala únicamente `curl`, `wget` y
-`git` cuando falten. No configura estas herramientas ni modifica archivos de
-usuario.
+Ejecutar con el usuario propietario del entorno. El instalador comprueba Git y
+APT/dpkg, permite seleccionar perfiles y pide confirmar el plan antes de instalar.
 
-Ejecutar la instalación:
+### Desde un checkout
 
 ```bash
-bash install.sh --non-interactive --profile base --yes
+git clone https://github.com/diego-gv/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+bash install.sh
 ```
 
-Requiere Ubuntu 26.04 amd64 y privilegios de administrador para actualizar los
-índices de APT e instalar paquetes. Se ejecuta como root o mediante `sudo -n`:
-si sudo necesita contraseña, muestra su diagnóstico y termina sin preguntar.
-Actualmente el instalador devuelve código `1` ante ese fallo.
-El menú, otros perfiles,
-desinstalación y actualización del clon están planificados.
+Sin interacción, indicar perfiles y confirmación explícitos:
 
-Un perfil no soportado devuelve código `2` antes de instalar. Actualmente solo
-se admite `base`; repetirlo no duplica su ejecución.
+```bash
+bash install.sh --non-interactive --profile terminal --yes
+```
 
 ## Validación
 
-El desarrollo requiere `make`. Para probar el instalador en Docker, con el
-checkout montado en solo lectura, ejecuta:
+- `make lint`: análisis estático y sintaxis local.
+- `make test`: instalación e idempotencia en Docker.
+- `make shell`: diagnóstico manual en Docker.
 
-```bash
-make test
-```
+## Documentación
 
-Para ejecutar de forma independiente el análisis estático y sintáctico local,
-con ShellCheck instalado:
+- [Visión general](docs/OVERVIEW.md).
+- [Componentes](docs/CURATED-SYSTEM-BASELINE.md).
+- [Desarrollo](docs/DEVELOPMENT.md).
 
-```bash
-make lint
-```
+## Licencia
 
-Para abrir una terminal manual en el mismo entorno Docker:
-
-```bash
-make shell
-```
-
-Dentro del contenedor, ejecutar:
-
-```bash
-bash /root/.dotfiles/install.sh --non-interactive --profile base --yes
-```
-
-Para preparar el entorno de desarrollo y conocer las dependencias y límites de
-estas pruebas, consulta [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Los perfiles
-y componentes previstos están en [docs/CURATED-SYSTEM-BASELINE.md](docs/CURATED-SYSTEM-BASELINE.md).
+[MIT](LICENSE).

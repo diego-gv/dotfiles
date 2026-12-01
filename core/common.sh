@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Shared diagnostics and command checks. Import only; no traps or shell options.
+# Shared diagnostics and value/command checks. Import only; no traps or shell options.
 # Callers set CORE_SCRIPT_NAME to identify their errors.
+# Requires core/ui.sh for message presentation.
 
 exit_with_error() {
   local exit_code="$1"
   local message="$2"
 
-  printf '%s: %s\n' "${CORE_SCRIPT_NAME:-dotfiles}" "$message" >&2
+  print_message error "${CORE_SCRIPT_NAME:-dotfiles}: $message"
   exit "$exit_code"
 }
 
@@ -24,4 +25,18 @@ require_commands() {
       exit_with_error 4 "required command is unavailable: $command_name"
     fi
   done
+}
+
+contains_value() {
+  local expected="$1"
+  local value
+  shift
+
+  for value in "$@"; do
+    if [[ "$value" == "$expected" ]]; then
+      return 0
+    fi
+  done
+
+  return 1
 }

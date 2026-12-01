@@ -24,109 +24,47 @@ describe el uso actual.
 
 ## Instalación
 
-**Actual:** `install.sh` es el único punto de entrada público. Su primer
-contrato implementado es `--non-interactive --profile base --yes`: actualiza
-los índices de APT e instala `curl`, `wget` y `git` cuando falten. El perfil no crea
-ficheros de usuario ni configura esas herramientas.
+### Uso y perfiles
 
-Cada valor de `--profile` se valida al leer los argumentos. Un perfil no
-soportado devuelve código `2` antes de instalar, aunque haya otros perfiles
-válidos en la selección. Repetir `--profile base` es válido y ejecuta el perfil
-una sola vez por invocación.
+`install.sh` ofrece selección interactiva en la misma terminal, sin dependencias
+adicionales para el menú. Flechas para moverse, espacio para marcar y Enter para
+continuar. Esc, q o fin de entrada cancelan con código 3; una selección vacía
+falla con código 2. Se necesita una terminal ANSI; TERM vacío o dumb devuelve 4.
 
-El perfil `base` ejecuta las operaciones privilegiadas como root o con
-`sudo -n`. Si sudo requiere contraseña, muestra su diagnóstico y termina sin
-solicitarla. Actualmente el instalador devuelve código `1` ante ese fallo;
-también conserva los diagnósticos de otros errores de sudo o del comando.
+Los perfiles son `system`, `terminal`, `developer`, `desktop` y `agents`.
+Solo `terminal` tiene componentes: Zsh y Starship, sin configuración.
+Los demás se omiten con un aviso y no solicitan privilegios.
+El perfil `base` se ha eliminado; Git es ahora una precondición del instalador.
 
-**Planificado:** menú interactivo, perfiles adicionales, `--all`,
-desinstalación, actualización del clon y el resto del contrato de línea de
-comandos.
+- `--profile NOMBRE`: selección explícita; repetible, sin duplicados.
+- `--all`: selecciona todos los perfiles, incluidos los vacíos.
+- `--non-interactive`: requiere selección explícita y `--yes`.
+- `--yes`: confirma el plan.
+- `--help` y `--version`: no exigen plataforma ni otras opciones.
 
-El modo mediante clon es la vía auditable de instalación:
+Los perfiles desconocidos se rechazan con código 2 antes de instalar nada.
+El instalador conserva el código del componente que falle y lo identifica.
+Los códigos comunes son 0 (correcto), 1 (error operativo), 2 (uso),
+3 (cancelación), 4 (precondición) y 5 (bloqueo de seguridad).
 
-```bash
-git clone https://github.com/diego-gv/dotfiles.git ~/.dotfiles
-cd ~/.dotfiles
-bash install.sh --non-interactive --profile base --yes
-```
+El instalador pide autorización al ejecutar el primer perfil con componentes,
+después de confirmar el plan. El modo no interactivo exige autorización previa
+o root. Los componentes usan sudo -n. La autorización se renueva cada 30 segundos;
+se mantiene una sola tarea por proceso y se detiene al terminar.
+La política local puede impedir reutilizar sudo sin volver a preguntar.
 
-También se proporcionará un *one-liner* para sistemas nuevos, antes de disponer de Git. Descargará un bootstrap de release versionado y verificado mediante SHA-256, que clonará el repositorio oficial en `~/.dotfiles`. El clon conservará `origin` y seguirá la rama `main`, protegida contra reescritura. La verificación del bootstrap protege la descarga inicial; las actualizaciones posteriores confían en el repositorio oficial y en la protección de su rama. **Por decidir:** cómo obtiene el bootstrap Git antes de clonar.
+No se crean logs persistentes, configuraciones de usuario ni alias.
+La desinstalación y --repo-dir en el instalador no están implementados.
 
-Al iniciarse, el instalador ofrecerá un menú de perfiles y una opción de instalación completa. Su interfaz no sustituye los argumentos no interactivos que se definirán para automatización y pruebas.
+### Actualización del clon
 
-### Perfiles de instalación
-
-**Planificado:** el menú no preseleccionará perfiles. El catálogo de perfiles,
-su responsabilidad y los componentes asignados se mantienen exclusivamente en
-[CURATED-SYSTEM-BASELINE.md](CURATED-SYSTEM-BASELINE.md). Los perfiles `system`,
-`terminal`, `developer`, `desktop` y `agents` dependerán de `base`. `--all`
-seleccionará todos los perfiles disponibles y sus dependencias.
-
-### Contrato de línea de comandos
-
-**Planificado**, salvo el contrato `base` descrito arriba y `--help` y
-`--version`, que ya están disponibles.
-
-La primera versión no incluirá `--dry-run`. Para un instalador que gestiona paquetes, Git, permisos, enlaces y configuraciones de escritorio, una simulación incompleta sería más engañosa que útil. La idempotencia y las pruebas aisladas en Docker e Incus son el mecanismo de validación inicial.
-
-```text
-install.sh
-    Abre el menú interactivo.
-
-install.sh --profile <nombre> [--profile <nombre>...]
-    Selecciona los perfiles indicados, muestra el plan y solicita confirmación.
-
-install.sh --all
-    Selecciona todos los perfiles, muestra el plan y solicita confirmación.
-
-install.sh --non-interactive --profile <nombre> [--profile <nombre>...] --yes
-install.sh --non-interactive --all --yes
-    Ejecuta sin menú ni preguntas. En modo no interactivo se requiere una selección
-    explícita y --yes; --non-interactive por sí solo es un error de uso.
-
-install.sh --uninstall
-    Abre el flujo interactivo de desinstalación.
-
-install.sh --uninstall --profile <nombre> --non-interactive --yes
-install.sh --uninstall --all --non-interactive --yes
-    Desinstala los recursos registrados como gestionados por el proyecto.
-
-install.sh --update
-    Actualiza de forma segura el clon de dotfiles existente.
-```
-
-`--repo-dir <ruta>` sustituye `~/.dotfiles` como ubicación del clon. Permite utilizar una instalación alternativa y ejecutar pruebas aisladas en directorios temporales. `--help` y `--version` deben estar disponibles sin requerir ninguna otra opción.
-
-Los códigos de salida son comunes al instalador, desinstalador y scripts de componentes:
-
-| Código | Significado |
-| ---: | --- |
-| `0` | Operación terminada correctamente, incluidos recursos que ya estaban conformes. |
-| `1` | Error operativo durante una acción. |
-| `2` | Argumentos inválidos o combinación de opciones incompatible. |
-| `3` | Operación cancelada por el usuario. |
-| `4` | Precondición no cumplida, como plataforma no soportada, dependencia ausente o permiso insuficiente. |
-| `5` | Operación bloqueada por seguridad, como un estado Git no seguro, un conflicto o un recurso no gestionado. |
-
-Los scripts internos deben devolver estos códigos cuando puedan clasificarlos. **Planificado:** `install.sh` propagará el código y señalará el componente que falló. **Actual:** un fallo del componente se convierte en código `1` por el manejador del instalador.
-
-La instalación mostrará progreso y la salida reciente de los comandos en la consola. No guardará logs persistentes ni registrará secretos, credenciales, contenido de plantillas locales o argumentos sensibles.
-
-### Política de actualización
-
-**Planificado:** esta operación aún no está implementada.
-
-`install.sh --update` es la interfaz pública de actualización. Solo opera sobre un repositorio Git en `main`, que siga `origin/main`, y cuyo remoto `origin` sea una de las direcciones oficiales equivalentes: `https://github.com/diego-gv/dotfiles.git` o `git@github.com:diego-gv/dotfiles.git`.
-
-Antes de modificar el clon, obtiene el estado del remoto y aborta con código `5` si hay cambios sin confirmar, commits locales que divergen de `origin/main`, una rama distinta, un remoto no reconocido o una actualización que no sea *fast-forward*. No crea merges, no hace rebase, no descarta cambios ni ejecuta `reset`.
-
-Si la actualización es posible, aplica únicamente el avance rápido y muestra los ficheros añadidos, modificados, eliminados o renombrados. Si detecta scripts de instalación nuevos o modificados, los muestra como recomendación: nunca ejecuta instalaciones nuevas automáticamente. Cuando existan cambios o commits locales pendientes, los informa junto con la acción manual recomendada —revisar, confirmar y subir, o descartarlos— antes de volver a actualizar.
+**Planificado:** --update y las actualizaciones entre releases todavía no están implementados.
 
 ## Capacidades
 
-**Planificado:** las siguientes capacidades aún no están implementadas, salvo
-la instalación y validación del perfil `base` descritas arriba.
+La lista recoge el alcance objetivo. El comportamiento implementado se
+describe arriba; el registro de recursos, configuración y desinstalación siguen
+pendientes.
 
 - Clonar el repositorio en `~/.dotfiles` cuando no exista.
 - Detectar que una instalación existente pertenece al proyecto y actualizarla de forma segura, sin volver a clonar.
@@ -173,14 +111,7 @@ Las validaciones se ejecutarán mediante objetivos de `make`.
 - Docker validará scripts, instalación de paquetes y configuraciones no gráficas de forma no interactiva y repetible.
 - Incus validará aplicaciones de escritorio, configuraciones de interfaz y otros comportamientos que requieran un entorno de sistema más completo.
 
-**Actual:** `make lint` ejecuta ShellCheck y `bash -n` localmente sobre todos
-los archivos `.sh` del checkout, excepto `.git/`. `make test`
-construye la imagen `dotfiles-test` definida en `.docker/Dockerfile.ubuntu` y
-prueba la instalación de forma independiente del lint. El contenedor monta el
-checkout en solo lectura y `.docker/entrypoint.sh` ejecuta el perfil `base` dos
-veces: comprueba `curl`, `wget` y `git` tras la primera instalación y verifica
-que la segunda no modifica el registro de dpkg. `make shell`
-abre una terminal en esa imagen. Los requisitos se detallan en
+La validación actual de instalación e idempotencia se mantiene en
 [DEVELOPMENT.md](DEVELOPMENT.md).
 
 **Planificado:** se ampliará esta primera validación al resto de
@@ -206,7 +137,6 @@ agents/
   shared/
 scripts/
   components/
-    base.sh
     chrome.sh
     brave-origin.sh
     vscode.sh
@@ -233,7 +163,7 @@ templates/
 
 Los archivos específicos de cada herramienta de agentes vivirán bajo su directorio. Las definiciones portables, como las skills compartidas, vivirán bajo `agents/shared/` y se enlazarán o adaptarán únicamente cuando la herramienta destino lo admita.
 
-Una capa interna pequeña en `core/` podrá incorporar la lógica repetida de detección de plataforma, privilegios, logs, enlaces, respaldos y manifiesto de instalación cuando se hayan cerrado sus contratos. No se añadirá una capa común antes de que sea necesaria. La estructura, los límites de responsabilidad y los contratos de los scripts se definen en [SCRIPT-CONVENTIONS.md](SCRIPT-CONVENTIONS.md).
+La capa interna de `core/` comparte plataforma, privilegios y diagnósticos. Podrá incorporar la lógica repetida de detección de plataforma, privilegios, logs, enlaces, respaldos y manifiesto de instalación cuando se hayan cerrado sus contratos. No se añadirá una capa común antes de que sea necesaria. La estructura, los límites de responsabilidad y los contratos de los scripts se definen en [SCRIPT-CONVENTIONS.md](SCRIPT-CONVENTIONS.md).
 
 ## Guía de estilo
 

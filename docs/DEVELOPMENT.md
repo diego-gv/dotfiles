@@ -1,43 +1,33 @@
 # Desarrollo y validación
 
-Esta guía describe cómo preparar y ejecutar las comprobaciones del repositorio.
-Las herramientas de desarrollo de este proyecto no se seleccionan mediante sus
-perfiles de instalación. El [catálogo](CURATED-SYSTEM-BASELINE.md) distingue el
-software que el instalador gestionará para el usuario.
+## Requisitos
 
-## Requisitos actuales
+- Bash y make.
+- ShellCheck local para el análisis estático.
+- Docker operativo y acceso a Ubuntu, APT y releases oficiales de Starship.
 
-El desarrollo requiere un checkout, Bash y `make` instalados localmente. Para
-`make lint` también se necesita ShellCheck. En Ubuntu, ShellCheck está disponible como paquete `shellcheck` de
-APT. Para `make test` y `make shell` también se necesita Docker operativo,
-con acceso al daemon, a la imagen oficial `ubuntu:26.04` y a los repositorios APT
-de Ubuntu. Estas herramientas se preparan fuera del instalador; el perfil
-`developer` no es un requisito y aún no está implementado.
+La imagen prepara Git, ca-certificates y curl como dependencias de pruebas;
+no son instalaciones realizadas en el anfitrión ni un perfil del usuario.
 
-## Comprobaciones actuales
+## Comprobaciones
 
-Desde la raíz del checkout:
+- `make lint`: ShellCheck y bash -n sobre los .sh, salvo .git.
+- `make test`: instala terminal dos veces y comprueba su idempotencia.
+- `make shell`: abre Bash en la imagen para diagnóstico manual.
 
-```bash
-make lint
-make test
-```
+Los contenedores son efímeros y montan el checkout en /workspace en solo lectura.
+El contexto de construcción se limita a .docker/. Los componentes verifican su
+resultado. La segunda instalación compara el log de dpkg y el listado con fechas
+de /usr/local/bin para detectar reinstalaciones o reescrituras de binarios.
 
-`make lint` ejecuta ShellCheck y `bash -n` localmente sobre todos los archivos
-`.sh` del checkout, incluidos los directorios ocultos como `.docker/`, excepto
-`.git/`. También comprueba archivos que todavía no estén versionados.
-`make test` construye una imagen Ubuntu y ejecuta el instalador dos veces en un
-contenedor efímero, de forma independiente de `make lint`. El checkout se
-monta en solo lectura. El script `.docker/entrypoint.sh`, copiado a
-`/usr/local/bin/entrypoint`, ejecuta el perfil `base` y comprueba `curl`, `wget` y
-`git` explícitamente tras la primera instalación. Copia `/var/log/dpkg.log`
-a `/tmp/dpkg-before-base.log` antes de la segunda instalación. En esta segunda
-ejecución, la comprobación del entrypoint se limita a verificar que el registro
-no cambia, para detectar instalaciones o reinstalaciones.
-La copia permanece únicamente en el contenedor efímero.
-`make shell` abre una terminal en esa imagen. Los objetivos comprueban que ShellCheck o Docker
-estén disponibles según corresponda; Docker también requiere un daemon accesible.
+## Revisión manual
 
-Incus, QEMU y Virt Viewer son dependencias previstas para validaciones de sistema
-y escritorio; su instalación, configuración y comandos aún no están definidos ni
-implementados. Se documentarán y validarán al implementar ese flujo.
+El menú no tiene automatización de terminal. El bootstrap y la actualización
+requieren una máquina o contenedor desechable y releases publicadas.
+No se simulan servidores Git/HTTPS. Los casos de argumentos inválidos,
+perfiles vacíos, conflictos y sudo no forman parte del entrypoint de Docker.
+
+## Pendiente
+
+Incus, QEMU y Virt Viewer requieren definir sus comandos y flujo de validación
+para sistema y escritorio antes de utilizarlos.

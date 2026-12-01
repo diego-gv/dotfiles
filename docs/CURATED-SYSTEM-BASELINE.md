@@ -8,13 +8,12 @@ se deben verificar en Ubuntu 26.04 antes de automatizarlos.
 
 ## Perfiles
 
-Solo `base` está implementado. Los demás perfiles y sus dependencias de `base`
-están planificados. Las asignaciones siguientes no implican que todos sus
-métodos o configuraciones estén decididos.
+Todos los perfiles pueden seleccionarse. Solo terminal instala componentes;
+los demás se omiten sin solicitar sudo. La configuración de herramientas no está
+implementada. Las entradas sin marca siguen planificadas.
 
 | Perfil | Responsabilidad |
 | --- | --- |
-| `base` | Preparación técnica común y mantenimiento de los dotfiles. |
 | `system` | Administración y protección del sistema. |
 | `terminal` | Shell, prompt y herramientas de consola de uso general. |
 | `developer` | Herramientas de desarrollo. |
@@ -30,13 +29,10 @@ parte del componente, no son componentes separados.
 
 | Perfil | Componente | Método previsto | Descripción | Estado | Pendiente |
 | --- | --- | --- | --- | :---: | --- |
-| `base` | Git | APT de Ubuntu | Control de versiones y mantenimiento del clon. | ✅ | Configuración de desarrollo y perfil de esa configuración. |
-| `base` | curl | APT de Ubuntu | Descarga de recursos. | ✅ | Revisar si debe instalarse siempre. |
-| `base` | wget | APT de Ubuntu | Descarga de recursos. | ✅ | Revisar si es necesario junto con curl. |
 | `system` | Timeshift | APT de Ubuntu | Snapshots del sistema. | | Definir comportamiento de actualización sin Timeshift. |
-| `terminal` | Zsh | APT de Ubuntu | Shell interactiva. | | Configuración mediante dotfiles. |
+| `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | APT de Ubuntu | Shell interactiva; se instala si falta. | ✅ | Cambio de shell predeterminada y configuración mediante dotfiles aún no implementados. |
 | `terminal` | Oh My Zsh | Instalador oficial con versión fijada | Marco de configuración de Zsh. | | Configuración mediante dotfiles. |
-| `terminal` | Starship | Instalador oficial con versión fijada | Prompt de terminal. | | Configuración mediante dotfiles. |
+| `terminal` | [Starship](../scripts/components/starship.sh) | Binario de release oficial, versión y SHA-256 fijados | Prompt de terminal; instalación sin activación. | ✅ | Integración con la shell y configuración pendientes. |
 | `terminal` | Vim | APT de Ubuntu | Editor de consola. | | |
 | `terminal` | fzf | APT de Ubuntu | Búsqueda interactiva. | | Configuración mediante dotfiles. |
 | `terminal` | bat | APT de Ubuntu | Visualización de archivos. | | Configuración mediante dotfiles. |
@@ -95,3 +91,12 @@ No versionar claves SSH o GPG, tokens, contraseñas, cookies, sesiones, perfiles
 VPN, certificados privados, archivos `.env`, credenciales cloud ni datos de
 usuario. Las plantillas sensibles no contienen valores reales; el usuario crea
 y mantiene manualmente los archivos reales fuera del clon.
+
+## Requisitos técnicos
+
+Git, Bash, APT/dpkg, sudo cuando no se ejecuta como root y uno de curl o wget
+son precondiciones de los flujos que los necesitan; no son perfiles.
+Los componentes se definen en [profiles.sh](../profiles.sh).
+Starship usa la release oficial 1.27.0 para Linux amd64 musl, con SHA-256 fijado
+y verificado antes de extraer. Se instala en /usr/local/bin; una versión distinta
+o un destino ocupado bloquean con código 5, sin sobrescribirlos.

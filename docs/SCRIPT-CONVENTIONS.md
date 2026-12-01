@@ -2,10 +2,10 @@
 
 Este documento define el contrato de los scripts que instalan, configuran, validan o retiran recursos gestionados por el repositorio. Complementa [`OVERVIEW.md`](OVERVIEW.md): no altera el contrato público de `install.sh` ni sus códigos de salida.
 
-Estas convenciones describen el **contrato objetivo**. El componente base
-instala y verifica paquetes, pero todavía no registra recursos gestionados.
-El instalador conserva su interfaz no interactiva y sus códigos de salida.
-El core comparte los diagnósticos, comandos, plataforma y privilegios.
+Estas convenciones describen el **contrato objetivo**. Los componentes actuales
+instalan y verifican herramientas; el registro de recursos gestionados sigue
+pendiente. El core comparte diagnósticos, plataforma, privilegios y mensajes.
+El instalador conserva el código de error del componente que falle.
 
 La [gobernanza de la documentación](DOCUMENTATION-GOVERNANCE.md) define cómo
 mantener este contrato alineado con la implementación y sus validaciones.
@@ -92,7 +92,7 @@ necesite.
 El entrypoint de Docker es una excepción a la organización en funciones: se
 ejecuta directamente, con una secuencia lineal que instala un perfil y comprueba
 su resultado antes de pasar al siguiente bloque. No se importa. Actualmente
-comprueba las herramientas tras instalar `base` y repite la instalación para
+comprueba las herramientas tras instalar `terminal` y repite la instalación para
 verificar que no modifica el registro de dpkg.
 
 ## Secuencia de un componente gestionado

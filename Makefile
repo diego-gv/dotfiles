@@ -3,7 +3,7 @@
 
 # Configuration
 TEST_IMAGE := dotfiles-test
-CHECKOUT_MOUNT := --mount type=bind,src="$(CURDIR)",dst=/root/.dotfiles,readonly
+CHECKOUT_MOUNT := --mount type=bind,src="$(CURDIR)",dst=/workspace,readonly
 
 # Requirements
 check-shellcheck:

@@ -1,5 +1,9 @@
-# Ubuntu 26.04 image for isolated installer validation.
+# Bootstrap supplies Git in production; prepare it here for installer checks.
 FROM ubuntu:26.04
+
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY entrypoint.sh /usr/local/bin/entrypoint
 ENTRYPOINT ["bash", "/usr/local/bin/entrypoint"]

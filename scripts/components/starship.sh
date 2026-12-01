@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+# Install a pinned official Starship release for Ubuntu 26.04 amd64.
+# Requires curl or wget, tar, sha256sum, coreutils and authorized sudo or root.
+# Verifies SHA-256 before extraction; writes only /usr/local/bin/starship.
+# Does not activate the prompt or modify any shell/user configuration.
+# Internal interface: starship.sh install|verify.
+# shellcheck source-path=SCRIPTDIR
+set -Eeuo pipefail
+
+REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+readonly REPO_DIR
+
+# shellcheck source=../../core/ui.sh
+source "$REPO_DIR/core/ui.sh"
+# shellcheck source=../../core/common.sh
+source "$REPO_DIR/core/common.sh"
+# shellcheck source=../../core/system.sh
+source "$REPO_DIR/core/system.sh"
+
+CORE_SCRIPT_NAME='starship'
+readonly STARSHIP_VERSION='1.27.0'
+readonly STARSHIP_URL="https://github.com/starship/starship/releases/download/v$STARSHIP_VERSION/starship-x86_64-unknown-linux-musl.tar.gz"
+readonly STARSHIP_SHA256='10c8eb4cb3b761d9bf59ea828444c2dab36c900b7d69a69e08814b286969df89'
+readonly STARSHIP_DESTINATION='/usr/local/bin/starship'
+STARSHIP_TEMP_DIR=''
+
+cleanup() {
+  if [[ -n "$STARSHIP_TEMP_DIR" ]]; then
+    rm -rf -- "$STARSHIP_TEMP_DIR"
+  fi
+}
+
+verify() {
+  local version
+
+  require_commands starship
+  version="$(starship --version)"
+  if [[ "${version%%$'\n'*}" != "starship $STARSHIP_VERSION" ]]; then
+    exit_with_error 5 "expected Starship $STARSHIP_VERSION; the existing executable was preserved"
+  fi
+
+  print_message success "Version $STARSHIP_VERSION verified" 2
+}
+
+install_starship() {
+  local archive
+
+  if command -v starship >/dev/null; then
+    print_message info 'Already available; checking version…' 2
+    verify
+    return
+  fi
+
+  if [[ -e "$STARSHIP_DESTINATION" || -L "$STARSHIP_DESTINATION" ]]; then
+    exit_with_error 5 "destination already exists: $STARSHIP_DESTINATION"
+  fi
+
+  case ":$PATH:" in
+    *:/usr/local/bin:*)
+      ;;
+    *)
+      exit_with_error 4 '/usr/local/bin must be in PATH'
+      ;;
+  esac
+
+  require_commands mktemp sha256sum tar gzip install rm
+  STARSHIP_TEMP_DIR="$(mktemp -d)"
+  archive="$STARSHIP_TEMP_DIR/starship.tar.gz"
+
+  print_message info "Downloading version $STARSHIP_VERSION…" 2
+  if command -v curl >/dev/null; then
+    curl --proto '=https' --proto-redir '=https' -fsSL "$STARSHIP_URL" -o "$archive"
+  elif command -v wget >/dev/null; then
+    wget --https-only -qO "$archive" "$STARSHIP_URL"
+  else
+    exit_with_error 4 'curl or wget is required to download Starship'
+  fi
+
+  # Pin the archive hash, not a mutable remote installer script.
+  print_message info 'Verifying SHA-256…' 2
+  if ! printf '%s  %s\n' "$STARSHIP_SHA256" "$archive" | sha256sum --check --status; then
+    exit_with_error 5 'Starship archive checksum does not match; nothing was installed'
+  fi
+
+  tar -xzf "$archive" -C "$STARSHIP_TEMP_DIR" starship
+  print_message info 'Installing binary…' 2
+  run_as_root install -m 755 -T "$STARSHIP_TEMP_DIR/starship" "$STARSHIP_DESTINATION"
+  verify
+}
+
+main() {
+  if (( $# != 1 )) || ! contains_value "$1" install verify; then
+    exit_with_error 2 'usage: starship.sh install|verify'
+  fi
+
+  require_supported_platform
+
+  case "$1" in
+    install)
+      install_starship
+      ;;
+    verify)
+      verify
+      ;;
+  esac
+}
+
+trap 'report_error "$LINENO"' ERR
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+main "$@"

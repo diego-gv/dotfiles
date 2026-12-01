@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Shared platform checks and privileged command execution. Import only.
-# Requires core/common.sh; does not change shell options or traps.
+# Platform and privilege operations shared by the installer and components.
+# Requires core/common.sh. Importing does not authorize sudo or install traps.
+
+CORE_SUDO_KEEPER_PID=''
 
 require_supported_platform() {
   local ID VERSION_ID
@@ -27,9 +29,53 @@ require_supported_platform() {
 run_as_root() {
   if (( EUID == 0 )); then
     "$@"
-  elif command -v sudo >/dev/null 2>&1; then
-    sudo -n -- "$@"
   else
-    exit_with_error 4 'administrator privileges are required'
+    require_commands sudo
+    sudo -n -- "$@"
   fi
+}
+
+authorize_sudo() {
+  local non_interactive="$1"
+
+  if (( EUID == 0 )); then
+    return
+  fi
+
+  require_commands sudo
+
+  if "$non_interactive"; then
+    if ! sudo -n -v; then
+      exit_with_error 4 'sudo must already be authorized'
+    fi
+  elif ! sudo -n -v 2>/dev/null; then
+    if ! sudo -v; then
+      exit_with_error 4 'administrator authorization failed'
+    fi
+  fi
+
+  if [[ -n "$CORE_SUDO_KEEPER_PID" ]] && kill -0 "$CORE_SUDO_KEEPER_PID" 2>/dev/null; then
+    return
+  fi
+
+  # Refresh authorization during long installations; never prompt in this task.
+  (
+    while sleep 30; do
+      if ! sudo -n -v; then
+        exit
+      fi
+    done
+  ) &
+  CORE_SUDO_KEEPER_PID=$!
+}
+
+stop_sudo_keepalive() {
+  if [[ -z "$CORE_SUDO_KEEPER_PID" ]]; then
+    return 0
+  fi
+
+  # The task may already have stopped after authorization expired.
+  kill "$CORE_SUDO_KEEPER_PID" 2>/dev/null || :
+  wait "$CORE_SUDO_KEEPER_PID" 2>/dev/null || :
+  CORE_SUDO_KEEPER_PID=''
 }
