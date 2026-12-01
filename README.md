@@ -50,6 +50,7 @@ bloquea conflictos y divergencias. No instala componentes automáticamente.
 - `make lint`: análisis estático y sintaxis local.
 - `make test`: instalación e idempotencia en Docker.
 - `make shell`: diagnóstico manual en Docker.
+- `make run`: instalador interactivo en Docker.
 
 ## Documentación
 

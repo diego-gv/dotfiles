@@ -14,6 +14,9 @@ no son instalaciones realizadas en el anfitrión ni un perfil del usuario.
 - `make lint`: ShellCheck y bash -n sobre los .sh, salvo .git.
 - `make test`: instala terminal dos veces y comprueba su idempotencia.
 - `make shell`: abre Bash en la imagen para diagnóstico manual.
+- `make run`: abre el instalador sin argumentos con terminal interactiva.
+
+Las pruebas usan una terminal virtual para mostrar los colores.
 
 Los contenedores son efímeros y montan el checkout en /workspace en solo lectura.
 El contexto de construcción se limita a .docker/. Los componentes verifican su
