@@ -7,8 +7,8 @@ Fuente del contrato funcional de los puntos de entrada. Consultar el
 ## Descarga inicial
 
 Los comandos de arranque y la disponibilidad de esta vía se mantienen en el
-[README](../README.md#opción-1-instalación-rápida-one-liner). La descarga corresponde al
-archivo `bootstrap.sh` de una release estable; el procedimiento de publicación
+[README](../README.md#opción-1-instalación-rápida-en-una-línea). La descarga corresponde al
+archivo `bootstrap.sh` de una versión publicada estable; el procedimiento de publicación
 está en [Desarrollo](DEVELOPMENT.md#publicación).
 
 - Se confía en HTTPS y en el origen oficial; no hay verificación SHA-256 previa
@@ -22,10 +22,10 @@ está en [Desarrollo](DEVELOPMENT.md#publicación).
 
 Ejecutar el bootstrap con el usuario propietario del entorno, sin `sudo`.
 
-1. Comprueba plataforma y destino; rechaza root y cualquier destino existente,
+1. Comprueba plataforma y destino; rechaza la ejecución como administrador y cualquier destino existente,
    incluidos archivos, carpetas y enlaces colgantes.
 2. Autoriza sudo y prepara Git y `ca-certificates` desde APT si faltan.
-3. Clona la release fijada en `BOOTSTRAP_RELEASE`, conserva el origen oficial y
+3. Clona la versión publicada fijada en `BOOTSTRAP_RELEASE`, conserva el origen oficial y
    crea `main` en ese commit.
 4. Abre el instalador interactivo desde el clon.
 
@@ -40,39 +40,39 @@ segunda ejecución no lo reutiliza ni sobrescribe.
 
 Los perfiles y las opciones de automatización pertenecen al instalador.
 
-## Instalación desde el checkout
+## Instalación desde la copia de trabajo
 
-El [inicio rápido del README](../README.md#opción-2-clonar-y-ejecutar-manualmente) muestra cómo obtener el
-checkout y ejecutar el instalador. Esta sección define sus requisitos y opciones.
+El [inicio rápido del README](../README.md#opción-2-clonar-y-ejecutar-manualmente) muestra cómo obtener la
+copia de trabajo y ejecutar el instalador. Esta sección define sus requisitos y opciones.
 
 El instalador comprueba la plataforma y la disponibilidad de Git y APT/dpkg.
 Estas precondiciones son obligatorias, no un perfil seleccionable.
 
-La instalación muestra un logo ASCII inspirado en el del README.
+La instalación muestra un logotipo ASCII inspirado en el del README.
 Usa color solo en terminal; definir `NO_COLOR` lo desactiva.
 Los títulos usan azul y negrita; los subtítulos, negrita; la información, cian;
 los éxitos, verde; los avisos, amarillo; y los errores, rojo y negrita.
 La sangría organiza los mensajes y los símbolos distinguen información (`›`),
 éxito (`✓`), aviso (`!`) y error (`✗`), también sin color.
-Avisos y errores se emiten por stderr; los demás mensajes, por stdout.
+Avisos y errores se emiten por la salida de errores; los demás mensajes, por la salida estándar.
 La salida de los comandos se muestra con intensidad tenue, incluidos sus diagnósticos.
 El color no modifica el resultado de los comandos ni oculta su salida.
-Los separadores distinguen las secciones `Profiles` (selección y plan),
-`Installation` y `Configuration`. Cada perfil agrupa sus componentes con un contador `[actual/total]`,
+Los separadores distinguen las secciones de perfiles (selección y plan),
+instalación y configuración. Cada perfil agrupa sus componentes con un contador `[actual/total]`,
 calculado desde su lista de componentes y reiniciado en cada perfil.
 Los errores conservan el nombre del script como contexto. La sección de
-configuración muestra el aviso «Nothing to configure yet.»; sus acciones siguen
+configuración avisa de que aún no hay nada que configurar; sus acciones siguen
 pendientes. Los perfiles sin componentes también usan el formato de aviso en el plan.
 
-Sin selección explícita, dibuja las casillas debajo del logo en la misma terminal,
+Sin selección explícita, dibuja las casillas debajo del logotipo en la misma terminal,
 sin cambiar de pantalla ni borrar la salida anterior. No hay preselecciones ni
 paquetes adicionales para el menú. Aparecen los perfiles del
 [catálogo](COMPONENTS.md#perfiles), incluidos los que aún no tienen componentes.
 
 - Flechas arriba/abajo: mover el indicador entre opciones.
 - Espacio: marcar o desmarcar.
-- Enter: continuar al plan y su confirmación.
-- Esc, `q` o fin de entrada: cancelar.
+- Intro: continuar al plan y su confirmación.
+- Escape, `q` o fin de entrada: cancelar.
 
 Requiere una terminal compatible con ANSI, con espacio para mostrar las opciones
 sin que se partan las líneas. `TERM` vacío o `dumb` devuelve `4`; se puede evitar
@@ -101,15 +101,15 @@ bash install.sh --non-interactive --all --yes
 El plan distingue los perfiles con acciones de los que no tienen componentes.
 Estos últimos se omiten con un mensaje; seleccionarlos no instala nada.
 Cancelar devuelve `3`; aceptar el menú sin seleccionar devuelve `2`.
-La salida muestra el progreso en consola y no crea logs persistentes propios.
+La salida muestra el progreso en consola y no crea registros persistentes propios.
 
 ### Privilegios
 
 - El bootstrap autoriza sudo antes de preparar Git.
 - El instalador lo autoriza al ejecutar un perfil con instalaciones implementadas,
   después de confirmar el plan. Seleccionar solo perfiles vacíos no solicita sudo.
-- En modo no interactivo se requiere autorización previa o ejecución como root.
-  El bootstrap, a diferencia del instalador, siempre rechaza root.
+- En modo no interactivo se requiere autorización previa o ejecución como administrador.
+  El bootstrap, a diferencia del instalador, siempre rechaza la ejecución como administrador.
 - Los comandos privilegiados usan `sudo -n`; nunca preguntan desde un componente.
 - Se renueva la autorización cada 30 segundos y se detiene esa tarea al terminar.
   El bootstrap detiene su renovación antes de abrir el instalador; este mantiene
@@ -130,19 +130,20 @@ Opera sobre el clon que contiene al script, sin sudo. Requiere:
   `git@github.com:diego-gv/dotfiles.git`.
 - curl o wget para consultar la redirección HTTPS de GitHub `releases/latest`.
 
-No necesita seguir `origin/main`: avanza solo hasta releases estables con tags
-`vMAJOR.MINOR.PATCH`, sin prereleases ni commits posteriores sin publicar.
-Obtiene el tag explícitamente desde el remoto. Los tags publicados no se reescriben.
+No necesita seguir `origin/main`: avanza solo hasta versiones publicadas estables con etiquetas
+`vMAJOR.MINOR.PATCH`, sin versiones preliminares ni commits posteriores sin publicar.
+Obtiene la etiqueta explícitamente desde el remoto. Las etiquetas publicadas no se reescriben.
 
 - Lista y conserva los cambios locales.
-- Solo admite avance rápido. Las releases sucesivas deben mantener ascendencia.
+- Solo admite avance rápido. Las versiones publicadas sucesivas deben mantener ascendencia.
 - Bloquea con `5` ante divergencia o archivos que se sobrescribirían, incluidos
-  los ignorados. Los diagnósticos identifican archivos o commits implicados.
-- No hace stash, rebase, merges con commit, reset, descartes ni PR automáticas.
+  los ignorados. Los diagnósticos identifican archivos o commits afectados.
+- No hace `stash`, `rebase`, fusiones con commit, `reset`, descartes ni solicitudes
+  de integración automáticas.
 - Muestra los archivos cambiados y recomienda revisar los scripts antes de
   volver a instalar. Nunca ejecuta componentes durante la actualización.
 
-Conservar cambios locales puede producir una configuración distinta de la release;
+Conservar cambios locales puede producir una configuración distinta de la versión publicada;
 un avance rápido no garantiza su compatibilidad funcional.
 
 ## Códigos de salida
@@ -153,7 +154,7 @@ un avance rápido no garantiza su compatibilidad funcional.
 | `1` | Error operativo, de red o fallo no clasificado. |
 | `2` | Argumentos o selección inválidos. |
 | `3` | Cancelación del usuario. |
-| `4` | Precondición incumplida, dependencia ausente o release con formato no admitido. |
+| `4` | Precondición incumplida, dependencia ausente o versión publicada con formato no admitido. |
 | `5` | Bloqueo de seguridad, destino existente, divergencia o conflicto. |
 
 El instalador conserva el código del componente e identifica cuál falló.

@@ -1,6 +1,6 @@
 # Visión general
 
-Repositorio de dotfiles y automatización del entorno personal.
+Repositorio de archivos de configuración y automatización del entorno personal.
 Origen oficial: <https://github.com/diego-gv/dotfiles>.
 
 ## Documentación
@@ -38,9 +38,9 @@ este documento mantiene el diseño y las políticas generales.
 | [core/ui.sh](../core/ui.sh) | Presentación en terminal. | Sin operaciones de instalación ni dependencias externas. |
 | [scripts/update.sh](../scripts/update.sh) | Actualizar el clon. | Separado de la instalación de componentes. |
 
-El orquestador importa módulos de core y ejecuta componentes con `bash` en
+El orquestador importa módulos de `core/` y ejecuta componentes con `bash` en
 procesos separados. Pasa solo los datos que necesitan, sin exportar su estado
-interno. Las opciones, variables y traps quedan aislados por proceso.
+interno. Las opciones, variables y manejadores de señales y errores quedan aislados por proceso.
 
 Un componente reúne su ciclo de vida en un único script. Implementa solo acciones
 aplicables: instalación, configuración, verificación o desinstalación. El
@@ -74,8 +74,8 @@ No se crean directorios o módulos vacíos para completar una estructura futura.
   La excepción actual para el bootstrap se explica en la
   [guía de instalación](INSTALLATION.md#descarga-inicial).
 - Elevar privilegios solo para los comandos que los necesitan.
-- No versionar claves, tokens, contraseñas, sesiones, perfiles VPN, credenciales
-  cloud, certificados privados, archivos `.env` ni datos personales.
+- No versionar claves, credenciales de acceso, contraseñas, sesiones, perfiles VPN, credenciales
+  en la nube, certificados privados, archivos `.env` ni datos personales.
 - No registrar secretos, contenido de plantillas locales ni argumentos sensibles.
 
 ## Diseño planificado
@@ -108,7 +108,7 @@ si existe. No se creará ese archivo si no hace falta ni se inventarán variante
 ### Ampliaciones
 
 - Directorios de trabajo y proyectos requeridos por los componentes seleccionados.
-- Dotfiles, aplicaciones de escritorio y configuración de agentes.
+- Archivos de configuración, aplicaciones de escritorio y configuración de agentes.
 - Archivos específicos de agentes bajo su directorio y definiciones portables
   compartidas bajo `agents/shared/`, adaptadas solo cuando el destino lo admita.
 - Instalación de herramientas adicionales y desinstalación mediante la

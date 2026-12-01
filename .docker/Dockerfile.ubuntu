@@ -1,4 +1,4 @@
-# Bootstrap supplies Git in production; prepare it here for installer checks.
+# El bootstrap proporciona Git en producción; aquí se prepara para comprobar el instalador.
 FROM ubuntu:26.04
 
 RUN apt-get update \

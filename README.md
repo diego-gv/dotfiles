@@ -19,7 +19,7 @@ Aquí dejo por escrito qué herramientas uso y cómo las instalo, para no tener
 que reconstruir el entorno de memoria cada vez que cambio de máquina.
 
 La instalación se organiza por perfiles y muestra un plan antes de empezar.
-El clon puede actualizarse entre releases, conservando los cambios locales
+El clon puede actualizarse entre versiones publicadas, conservando los cambios locales
 compatibles.
 
 El proyecto está en continuo desarrollo.
@@ -39,15 +39,15 @@ El proyecto está en continuo desarrollo.
 
 - 🐧 **Ubuntu 26.04 amd64** (x64/x86_64).
 - Otras distribuciones y arquitecturas todavía no están soportadas.
-- 🐳 Docker se utiliza para las pruebas; no es necesario para instalar los dotfiles.
+- 🐳 Docker se utiliza para las pruebas; no es necesario para instalar los archivos de configuración.
 
 Consulta los [requisitos de instalación](docs/INSTALLATION.md) antes de empezar.
 
 ## ✨ Dotfiles: qué son y por qué usarlos
 
-Los **dotfiles** son archivos de configuración que definen cómo se comportan
-tus herramientas: la shell, el editor o Git, entre otras. Su nombre viene del
-punto inicial que suele ocultarlos en Linux, como `.zshrc` o `.gitconfig`.
+Los **archivos de configuración ocultos** (o _dotfiles_) definen cómo se comportan
+tus herramientas: la shell, el editor o Git, entre otras.
+El punto inicial de su nombre suele ocultarlos en Linux, como `.zshrc` o `.gitconfig`.
 
 Mantenerlos en Git permite conservar tus ajustes, consultar su historial y
 reproducir tu entorno al cambiar de equipo o reinstalar el sistema.
@@ -57,7 +57,7 @@ reproducir tu entorno al cambiar de equipo o reinstalar el sistema.
 El proceso consiste en:
 
 - Comprobar que el equipo utiliza Ubuntu 26.04 amd64.
-- Preparar Git y los certificados necesarios si faltan y clonar una release en
+- Preparar Git y los certificados necesarios si faltan y clonar una versión publicada en
   `~/.dotfiles`, mediante el bootstrap de la instalación rápida.
 - Elegir los perfiles desde el menú de la terminal y confirmar el plan.
 - Instalar y verificar los componentes seleccionados.
@@ -91,7 +91,8 @@ bash install.sh
 ### 🖥️ Ejemplo de instalación
 
 Ejemplo simplificado en Ubuntu 26.04 con los perfiles `system` y `terminal`.
-La salida de APT y Git es representativa y depende del equipo.
+El texto del ejemplo está traducido al español; la salida real depende del
+equipo y del idioma de cada herramienta.
 
 ![Simulación del bootstrap, selección de perfiles, instalación de Zsh y Starship y aviso de configuración pendiente](docs/assets/install-preview.svg)
 
@@ -111,7 +112,7 @@ bash install.sh --help
 bash install.sh --update
 ```
 
-La actualización del clon avanza entre releases estables y conserva los cambios
+La actualización del clon avanza entre versiones publicadas estables y conserva los cambios
 locales compatibles. Consulta sus [condiciones](docs/INSTALLATION.md#actualización).
 La instalación no añade alias ni funciones a tu shell.
 
@@ -130,7 +131,7 @@ comprobaciones en la [guía de desarrollo](docs/DEVELOPMENT.md).
 - [Visión general](docs/OVERVIEW.md): alcance, arquitectura y organización.
 - [Instalación](docs/INSTALLATION.md): requisitos, argumentos y actualización.
 - [Componentes](docs/COMPONENTS.md): perfiles, herramientas y estado de implementación.
-- [Desarrollo](docs/DEVELOPMENT.md): pruebas y publicación de releases.
+- [Desarrollo](docs/DEVELOPMENT.md): pruebas y publicación de versiones.
 - [Convenciones](docs/CONVENTIONS.md): nombres y estilo de programación.
 - [Documentación](docs/DOCUMENTATION.md): responsabilidades y mantenimiento documental.
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Install Zsh from Ubuntu APT and verify the package and executable.
-# Requires Ubuntu 26.04 amd64, APT/dpkg and root or previously authorized sudo.
-# Does not change the default shell or create user configuration files.
-# Internal interface: zsh.sh install|verify.
+# Instala Zsh desde APT de Ubuntu y verifica el paquete y el ejecutable.
+# Requiere Ubuntu 26.04 amd64, APT/dpkg y el usuario administrador o sudo autorizado previamente.
+# No cambia la shell predeterminada ni crea archivos de configuración de usuario.
+# Interfaz interna: zsh.sh install|verify.
 # shellcheck source-path=SCRIPTDIR
 set -Eeuo pipefail
 
@@ -22,6 +22,7 @@ trap 'report_error "$LINENO"' ERR
 package_is_installed() {
   local status
 
+  # La ausencia de paquetes es normal; dpkg también puede conservar registros tras desinstalarlos.
   if ! status="$(dpkg-query --show --showformat='${db:Status-Status}' zsh 2>/dev/null)"; then
     return 1
   fi

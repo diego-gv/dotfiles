@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Profile names and ordered component lists. Import only; no installation here.
-# profile_components sets PROFILE_COMPONENTS for the requested profile.
+# Nombres de perfiles y listas ordenadas de componentes. Solo para importar; no instala nada.
+# profile_components asigna a PROFILE_COMPONENTS los componentes del perfil solicitado.
+# Llamar directamente: la sustitución de comandos perdería el array en una subshell.
 
-# Public data consumed by the installer. Bash arrays cannot be exported.
+# Datos públicos que consume el instalador. Los arrays de Bash no se pueden exportar.
 # shellcheck disable=SC2034
 readonly PROFILE_NAMES=(system terminal developer desktop agents)
 PROFILE_COMPONENTS=()
@@ -12,7 +13,7 @@ profile_components() {
 
   case "$1" in
     terminal)
-      # Output array consumed by the installer.
+      # Array de salida que consume el instalador.
       # shellcheck disable=SC2034
       PROFILE_COMPONENTS=(zsh starship)
       ;;

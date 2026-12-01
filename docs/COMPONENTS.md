@@ -61,24 +61,24 @@ parte del componente, no son componentes separados.
 
 | Perfil | Componente | Método previsto | Descripción | Estado | Pendiente |
 | --- | --- | --- | --- | :---: | --- |
-| `system` | Timeshift | APT de Ubuntu | Snapshots del sistema. | | Definir comportamiento de actualización sin Timeshift. |
-| `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | APT de Ubuntu | Shell interactiva; se instala si falta. | ✅ | Cambio de shell predeterminada y configuración mediante dotfiles aún no implementados. |
-| `terminal` | Oh My Zsh | Instalador oficial con versión fijada | Marco de configuración de Zsh. | | Configuración mediante dotfiles. |
-| `terminal` | [Starship](../scripts/components/starship.sh) | Binario de release oficial, versión y SHA-256 fijados | Prompt de terminal; instalación sin activación. | ✅ | Integración con la shell y configuración pendientes. |
+| `system` | Timeshift | APT de Ubuntu | Instantáneas del sistema. | | Definir comportamiento de actualización sin Timeshift. |
+| `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | APT de Ubuntu | Shell interactiva; se instala si falta. | ✅ | Cambio de shell predeterminada y archivos de configuración compartidos aún no implementados. |
+| `terminal` | Oh My Zsh | Instalador oficial con versión fijada | Marco de configuración de Zsh. | | Archivos de configuración compartidos. |
+| `terminal` | [Starship](../scripts/components/starship.sh) | Binario oficial con versión y SHA-256 fijados | Prompt de terminal; instalación sin activación. | ✅ | Integración con la shell y configuración pendientes. |
 | `terminal` | Vim | APT de Ubuntu | Editor de consola. | | |
-| `terminal` | fzf | APT de Ubuntu | Búsqueda interactiva. | | Configuración mediante dotfiles. |
-| `terminal` | bat | APT de Ubuntu | Visualización de archivos. | | Configuración mediante dotfiles. |
+| `terminal` | fzf | APT de Ubuntu | Búsqueda interactiva. | | Archivos de configuración compartidos. |
+| `terminal` | bat | APT de Ubuntu | Visualización de archivos. | | Archivos de configuración compartidos. |
 | `terminal` | btop | APT de Ubuntu | Monitor de recursos. | | |
 | `terminal` | fastfetch | Fuente oficial por confirmar | Resumen de información del sistema. | | Confirmar fuente compatible con Ubuntu 26.04. |
-| `terminal` | MesloLGS Nerd Font | Release de Nerd Fonts | Fuente para terminal y prompt. | | Configuración de la fuente. |
+| `terminal` | MesloLGS Nerd Font | Versión publicada de Nerd Fonts | Fuente para terminal y prompt. | | Configuración de la fuente. |
 | `developer` | Docker Engine (`docker-ce`) | Repositorio oficial de Docker | Motor de contenedores. | | |
 | `developer` | Docker CLI (`docker-ce-cli`) | Repositorio oficial de Docker | Cliente de Docker. | | |
-| `developer` | Docker Compose plugin | Repositorio oficial de Docker | Orquestación de contenedores. | | |
+| `developer` | Complemento de Docker Compose | Repositorio oficial de Docker | Orquestación de contenedores. | | |
 | `developer` | VS Code (`code`) | Repositorio oficial de Microsoft | Editor de código. | | Ajustes y extensiones manuales. |
 | `developer` | Postman | Por decidir | Herramienta para trabajar con APIs. | | Confirmar método oficial. |
 | `developer` | Mise | Por decidir | Gestor de versiones y herramientas. | | Decidir adopción y método. |
-| `developer` | Fira Code iScript | Release del repositorio upstream | Fuente para código. | | |
-| `developer` | Monaspace | Release del repositorio upstream | Fuentes para desarrollo. | | |
+| `developer` | Fira Code iScript | Versión publicada del repositorio original | Fuente para código. | | |
+| `developer` | Monaspace | Versión publicada del repositorio original | Fuentes para desarrollo. | | |
 | `desktop` | Google Chrome | Repositorio oficial de Google | Navegador web. | | Perfil, extensiones y sesión manuales. |
 | `desktop` | Brave Origin (`brave-origin`) | Repositorio oficial de Brave | Navegador web; no instalar `brave-browser`. | | Perfil, extensiones y sesión manuales. |
 | `desktop` | Flameshot | APT de Ubuntu | Captura y anotación de pantalla. | | Configuración si se definen atajos. |
@@ -89,7 +89,7 @@ parte del componente, no son componentes separados.
 | `agents` | Copilot | Por decidir | Herramienta de agentes. | | Decidir instalación; configuración no sensible planificada. |
 
 La configuración de GNOME pertenece a `desktop`; sus ajustes concretos están
-por decidir. La configuración compartida y las skills de agentes pertenecen a
+por decidir. La configuración compartida y las habilidades de agentes pertenecen a
 `agents`. Las fuentes externas deben utilizar versiones identificadas y
 verificación conforme a la documentación oficial, sin ejecutar instaladores
 remotos sin trazabilidad.
@@ -130,7 +130,7 @@ explica su estado y métodos; no se interpreta como configuración ejecutable.
 ## Decisiones de componentes
 
 **Actual — Starship:** binario `x86_64-unknown-linux-musl` de las
-[releases oficiales](https://github.com/starship/starship/releases), como el que
+[versiones publicadas oficiales](https://github.com/starship/starship/releases), como el que
 selecciona el [instalador oficial](https://starship.rs/install.sh) para Linux amd64.
 
 - Versión y SHA-256 fijados en su script; se verifica el archivo antes de extraerlo.
@@ -141,13 +141,13 @@ selecciona el [instalador oficial](https://starship.rs/install.sh) para Linux am
 - No activa el prompt ni modifica `.zshrc`, `starship.toml` o la shell predeterminada.
 
 
-**Planificado — Timeshift:** retención inicial de 7 snapshots diarios,
-4 semanales y 2 mensuales. Se prevé una snapshot antes de una actualización
+**Planificado — Timeshift:** retención inicial de 7 instantáneas diarias,
+4 semanales y 2 mensuales. Se prevé una instantánea antes de una actualización
 gestionada del sistema; la restauración será manual y explícita.
 
 **Por decidir:** permitir o bloquear esa actualización sin Timeshift.
-Sus snapshots no sustituyen respaldos de datos fuera de su alcance.
-La actualización del clon descrita en la guía de instalación no crea snapshots.
+Sus instantáneas no sustituyen respaldos de datos fuera de su alcance.
+La actualización del clon descrita en la guía de instalación no crea instantáneas.
 
 Para fuentes oficiales y tratamiento de secretos, aplicar las
 [políticas generales](OVERVIEW.md#seguridad).

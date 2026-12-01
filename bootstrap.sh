@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Standalone entry point for Ubuntu 26.04 amd64. Download and run as your user.
-# Requires Bash, APT/dpkg, sudo and an HTTPS downloader for the initial download.
-# Installs missing Git/certificates, clones a release and opens the installer.
-# Options: --repo-dir PATH, --help. Existing destinations are refused.
+# Punto de entrada autónomo para Ubuntu 26.04 amd64. Descargar y ejecutar con tu usuario.
+# Requiere Bash, APT/dpkg, sudo y un descargador HTTPS para la descarga inicial.
+# Instala Git y certificados si faltan, clona una versión publicada y abre el instalador.
+# Opciones: --repo-dir RUTA, --help. Rechaza destinos existentes.
 set -Eeuo pipefail
 
 readonly BOOTSTRAP_RELEASE='v0.1.0'
@@ -11,7 +11,7 @@ readonly BOOTSTRAP_REPOSITORY='https://github.com/diego-gv/dotfiles.git'
 BOOTSTRAP_DESTINATION="$HOME/.dotfiles"
 BOOTSTRAP_KEEPER_PID=''
 
-# This script cannot import core/: it must work before the clone exists.
+# Este script no puede importar core/: debe funcionar antes de que exista el clon.
 fail() {
   printf 'bootstrap: %s\n' "$2" >&2
   exit "$1"
@@ -65,7 +65,7 @@ check_preconditions() {
     fail 4 'cannot identify the platform'
   fi
 
-  # The operating system supplies this file, not the downloaded repository.
+  # Este archivo lo proporciona el sistema operativo, no el repositorio descargado.
   # shellcheck disable=SC1091
   source /etc/os-release
 
@@ -87,7 +87,7 @@ authorize_sudo() {
     fail 4 'administrator authorization failed'
   fi
 
-  # Refresh authorization during the download without asking again.
+  # Renueva la autorización durante la descarga sin volver a preguntar.
   (
     while sleep 30; do
       if ! sudo -n -v; then
@@ -103,7 +103,7 @@ stop_sudo_keepalive() {
     return 0
   fi
 
-  # The task may already have stopped after authorization expired.
+  # La tarea puede haberse detenido ya al caducar la autorización.
   kill "$BOOTSTRAP_KEEPER_PID" 2>/dev/null || :
   wait "$BOOTSTRAP_KEEPER_PID" 2>/dev/null || :
   BOOTSTRAP_KEEPER_PID=''
@@ -115,7 +115,7 @@ prepare_git() {
   local missing_packages=()
 
   for package in git ca-certificates; do
-    # An absent package is expected on a clean machine, not a fatal query error.
+    # La ausencia de un paquete es normal en un equipo nuevo; no es un error fatal de consulta.
     if ! status="$(dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null)"; then
       status=''
     fi
@@ -137,13 +137,15 @@ prepare_git() {
 }
 
 clone_release() {
-  # Claim a new directory first. Never reuse a destination another process made.
+  # Crea primero un directorio nuevo. No reutiliza un destino creado por otro proceso.
   if ! mkdir -- "$BOOTSTRAP_DESTINATION"; then
     fail 5 "cannot create destination: $BOOTSTRAP_DESTINATION"
   fi
 
+  # Conserva el clon parcial para inspeccionarlo si falla; aquí nunca se eliminan datos del usuario.
   git clone --branch "$BOOTSTRAP_RELEASE" --single-branch \
     -- "$BOOTSTRAP_REPOSITORY" "$BOOTSTRAP_DESTINATION"
+  # Clonar una etiqueta deja HEAD separado; las actualizaciones requieren main en esa versión.
   git -C "$BOOTSTRAP_DESTINATION" switch -c main
 }
 
@@ -155,7 +157,7 @@ main() {
   prepare_git
   clone_release
 
-  # The installer manages its own authorization after the plan is confirmed.
+  # El instalador gestiona su propia autorización tras confirmar el plan.
   stop_sudo_keepalive
   bash "$BOOTSTRAP_DESTINATION/install.sh" || fail "$?" 'installer failed'
 }

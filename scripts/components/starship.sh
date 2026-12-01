@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Install a pinned official Starship release for Ubuntu 26.04 amd64.
-# Requires curl or wget, tar, sha256sum, coreutils and authorized sudo or root.
-# Verifies SHA-256 before extraction; writes only /usr/local/bin/starship.
-# Does not activate the prompt or modify any shell/user configuration.
-# Internal interface: starship.sh install|verify.
+# Instala una versión oficial fijada de Starship para Ubuntu 26.04 amd64.
+# Requiere curl o wget, tar, sha256sum, coreutils y sudo autorizado o el usuario administrador.
+# Verifica SHA-256 antes de extraer; solo instala /usr/local/bin/starship.
+# Descarga y extrae en un directorio temporal que se elimina al salir.
+# No activa el prompt ni modifica la configuración de la shell o del usuario.
+# Interfaz interna: starship.sh install|verify.
 # shellcheck source-path=SCRIPTDIR
 set -Eeuo pipefail
 
@@ -35,6 +36,7 @@ verify() {
 
   require_commands starship
   version="$(starship --version)"
+  # Compara la línea de versión sin exigir una coincidencia exacta de la salida adicional.
   if [[ "${version%%$'\n'*}" != "starship $STARSHIP_VERSION" ]]; then
     exit_with_error 5 "expected Starship $STARSHIP_VERSION; the existing executable was preserved"
   fi
@@ -51,6 +53,7 @@ install_starship() {
     return
   fi
 
+  # -e no detecta enlaces simbólicos colgantes, que también deben bloquear la instalación.
   if [[ -e "$STARSHIP_DESTINATION" || -L "$STARSHIP_DESTINATION" ]]; then
     exit_with_error 5 "destination already exists: $STARSHIP_DESTINATION"
   fi
@@ -76,7 +79,7 @@ install_starship() {
     exit_with_error 4 'curl or wget is required to download Starship'
   fi
 
-  # Pin the archive hash, not a mutable remote installer script.
+  # Fija la suma de comprobación del archivo para verificarlo sin ejecutar un instalador remoto mutable.
   print_message info 'Verifying SHA-256…' 3
   if ! printf '%s  %s\n' "$STARSHIP_SHA256" "$archive" | sha256sum --check --status; then
     exit_with_error 5 'Starship archive checksum does not match; nothing was installed'

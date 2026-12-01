@@ -8,6 +8,8 @@ Solo se modifica cuando cambia una convención.
 
 ## Lenguaje y nombres
 
+- Escribir los comentarios y la documentación en español, aplicando las
+  [excepciones de idioma](DOCUMENTATION.md#idioma-y-excepciones).
 - Escribir scripts en Bash y ejecutarlos explícitamente con `bash`.
 - Usar nombres de archivos descriptivos en minúsculas, separados por guiones.
 - Nombrar funciones por su acción y responsabilidad, con `snake_case`.
@@ -27,7 +29,7 @@ interfaz. Terminan con `main "$@"`.
 
 El `main` permite leer las fases del proceso. Separar detalles en funciones con
 una responsabilidad concreta; no crear envoltorios que solo oculten una línea
-sin aportar significado. Los entrypoints de pruebas pueden ser secuencias
+sin aportar significado. Los puntos de entrada de pruebas pueden ser secuencias
 lineales cuando eso resulte más claro.
 
 Usar dos espacios de indentación, líneas en blanco entre funciones y entre
@@ -44,20 +46,20 @@ de Bash; no repiten sintaxis evidente.
 - Calcular rutas desde `BASH_SOURCE`, no desde el directorio de trabajo.
 - Pasar argumentos entre comillas y usar arrays para listas de argumentos.
   No construir comandos para `eval`.
-- Representar fallos esperados con `if` o `case`, sin depender del trap de error.
+- Representar fallos esperados con `if` o `case`, sin depender del manejador de errores.
   No silenciar fallos salvo que se explique por qué son inocuos.
-- Emitir diagnósticos breves por stderr, sin secretos ni argumentos sensibles.
+- Emitir diagnósticos breves por la salida de errores, sin secretos ni argumentos sensibles.
 - Evitar cambios globales de directorio; usar una subshell o restaurarlo.
 
 ## Módulos importables
 
 Los módulos importables definen funciones, constantes y el estado que necesitan.
 No llaman a `main`, autorizan privilegios, cambian opciones de shell ni registran
-traps al cargarse. El ejecutable configura explícitamente su entorno y limpieza.
+manejadores de señales y errores al cargarse. El ejecutable configura explícitamente su entorno y limpieza.
 
 Usar `source` para importar definiciones; ejecutar otros componentes como procesos
-separados. Añadir las directivas de ShellCheck necesarias para resolver imports
-relativos, sin desactivar advertencias de forma general.
+separados. Añadir las directivas de ShellCheck necesarias para resolver importaciones
+relativas, sin desactivar advertencias de forma general.
 
 ## Acciones y verificación
 

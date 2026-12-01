@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Platform and privilege operations shared by the installer and components.
-# Requires core/common.sh. Importing does not authorize sudo or install traps.
+# Operaciones de plataforma y privilegios compartidas por el instalador y los componentes.
+# Requiere core/common.sh. Importarlo no autoriza sudo ni registra manejadores.
 
 CORE_SUDO_KEEPER_PID=''
 
@@ -13,7 +13,7 @@ require_supported_platform() {
     exit_with_error 4 'cannot identify the operating system'
   fi
 
-  # This file is supplied by the target operating system.
+  # Este archivo lo proporciona el sistema operativo de destino.
   # shellcheck disable=SC1091
   source /etc/os-release
 
@@ -54,11 +54,12 @@ authorize_sudo() {
     fi
   fi
 
+  # Varios perfiles pueden solicitar autorización; comparten una única tarea de renovación activa.
   if [[ -n "$CORE_SUDO_KEEPER_PID" ]] && kill -0 "$CORE_SUDO_KEEPER_PID" 2>/dev/null; then
     return
   fi
 
-  # Refresh authorization during long installations; never prompt in this task.
+  # Renueva la autorización durante instalaciones largas; esta tarea nunca pregunta.
   (
     while sleep 30; do
       if ! sudo -n -v; then
@@ -74,7 +75,7 @@ stop_sudo_keepalive() {
     return 0
   fi
 
-  # The task may already have stopped after authorization expired.
+  # La tarea puede haberse detenido ya al caducar la autorización.
   kill "$CORE_SUDO_KEEPER_PID" 2>/dev/null || :
   wait "$CORE_SUDO_KEEPER_PID" 2>/dev/null || :
   CORE_SUDO_KEEPER_PID=''

@@ -22,18 +22,18 @@ make test
 
 | Comando | Comprobación |
 | --- | --- |
-| `make lint` | ShellCheck y `bash -n` sobre los `.sh` del checkout, incluidos ocultos y no versionados, excepto `.git/`. |
-| `make test` | Construye la imagen y ejecuta el entrypoint en un contenedor efímero con terminal virtual para mostrar colores. |
+| `make lint` | ShellCheck y `bash -n` sobre los `.sh` de la copia de trabajo, incluidos ocultos y no versionados, excepto `.git/`. |
+| `make test` | Construye la imagen y ejecuta el punto de entrada en un contenedor efímero con terminal virtual para mostrar colores. |
 | `make run` | Abre el instalador sin argumentos en un contenedor efímero con terminal interactiva. |
-| `make shell` | Abre Bash en la imagen para diagnóstico manual, sin ejecutar el entrypoint. |
+| `make shell` | Abre Bash en la imagen para diagnóstico manual, sin ejecutar el punto de entrada. |
 
 El [Makefile](../Makefile) mantiene los comandos concretos.
-El checkout se monta en `/workspace` en solo lectura y el contexto de construcción
+La copia de trabajo se monta en `/workspace` en solo lectura y el contexto de construcción
 se limita a `.docker/` para reutilizar las capas de dependencias.
 
-El [entrypoint](../.docker/entrypoint.sh) hace únicamente dos instalaciones del
+El [punto de entrada](../.docker/entrypoint.sh) hace únicamente dos instalaciones del
 perfil `terminal`. Cada componente verifica su resultado. Entre ejecuciones,
-compara el log de dpkg y el listado con fechas de `/usr/local/bin` para detectar
+compara el registro de dpkg y el listado con fechas de `/usr/local/bin` para detectar
 reinstalaciones o reescrituras de binarios.
 
 Las instalaciones y comprobaciones se realizan dentro del contenedor. Se elimina al terminar, incluso si falla. No se ejecutan instalaciones
@@ -42,19 +42,19 @@ en el sistema anfitrión.
 ## Revisión manual
 
 Para revisar menús, mensajes y confirmación, ejecutar `make run` o el
-[instalador](INSTALLATION.md#instalación-desde-el-checkout) en un entorno soportado.
+[instalador](INSTALLATION.md#instalación-desde-la-copia-de-trabajo) en un entorno soportado.
 Cancelar antes de confirmar el plan si solo se quiere revisar la interfaz.
 No se automatiza la interacción con la terminal.
 
 Los argumentos inválidos, los perfiles vacíos, la importación de módulos y los
-conflictos con instalaciones preexistentes tampoco se prueban en el entrypoint.
+conflictos con instalaciones preexistentes tampoco se prueban en el punto de entrada.
 
-La descarga inicial del bootstrap y la actualización del clon requieren una
-máquina o contenedor desechable y una release publicada. Revisar los escenarios de su
+La descarga del bootstrap y la actualización del clon requieren una
+máquina o contenedor desechable y una versión publicada. Revisar los escenarios de su
 [contrato funcional](INSTALLATION.md):
 
 - Primera instalación y rechazo de destinos existentes.
-- Avance entre releases sin incorporar cambios sin publicar.
+- Avance entre versiones publicadas sin incorporar cambios sin publicar.
 - Conservación de modificaciones compatibles y bloqueo ante conflictos o divergencia.
 - Autorización y renovación de sudo bajo la política del equipo.
 
@@ -65,10 +65,10 @@ pruebas, cambios locales de DNS o certificados, ni automatización de terminal.
 
 1. Fijar `BOOTSTRAP_RELEASE` y la versión del instalador antes de etiquetar.
 2. Ejecutar las comprobaciones y la revisión manual aplicables.
-3. Etiquetar ese commit y publicar una release estable.
+3. Etiquetar ese commit y publicar una versión estable.
 4. Adjuntar su `bootstrap.sh` para habilitar la descarga descrita en la guía.
 
-Las pruebas no publican nada. No reescribir tags ya publicados.
+Las pruebas no publican nada. No reescribir etiquetas ya publicadas.
 
 ## Pendiente
 

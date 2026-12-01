@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Shared diagnostics and value/command checks. Import only; no traps or shell options.
-# Callers set CORE_SCRIPT_NAME to identify their errors.
-# Requires core/ui.sh for message presentation.
+# Diagnósticos y comprobaciones de valores y comandos compartidos. Solo para importar; sin manejadores ni opciones de Bash.
+# Quien importa el módulo define CORE_SCRIPT_NAME para identificar sus errores.
+# Requiere core/ui.sh para presentar los mensajes.
 
 exit_with_error() {
   local exit_code="$1"

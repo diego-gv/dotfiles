@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Terminal presentation. Import only; no dependencies, traps or shell options.
+# Presentación en terminal. Solo para importar; sin dependencias, manejadores de señales ni opciones de Bash.
 
 CORE_SELECTED_OPTIONS=()
 
-# print_message TYPE MESSAGE [INDENT]; each indentation level adds two spaces.
+# print_message TIPO MENSAJE [SANGRÍA]; cada nivel de sangría añade dos espacios.
 print_message() {
   local type="$1"
   local message="$2"
@@ -45,6 +45,7 @@ print_message() {
       ;;
   esac
 
+  # NO_COLOR desactiva el formato incluso vacía; se comprueba su presencia, no su valor.
   if [[ -t "$output_fd" && -z "${NO_COLOR+x}" ]]; then
     color=$'\033['"${style}m"
     reset=$'\033[0m'
@@ -67,8 +68,9 @@ run_command() {
     return
   fi
 
-  # Keep the command attached to the terminal; no pipes or output buffering.
+  # Mantiene el comando conectado a la terminal, sin tuberías ni almacenamiento intermedio de salida.
   printf '\033[2m'
+  # Captura el fallo para restablecer el formato antes de devolver el código del comando.
   "$@" || exit_code=$?
   printf '\033[0m'
 
@@ -100,8 +102,8 @@ print_header() {
   printf '  +--------------------------------------+\n\n'
 }
 
-# Receives labels and returns their selected indices in CORE_SELECTED_OPTIONS.
-# Only redraws the option rows, without clearing the screen or hiding the cursor.
+# Recibe etiquetas y devuelve los índices seleccionados en CORE_SELECTED_OPTIONS.
+# Solo redibuja las filas de opciones, sin borrar la pantalla ni ocultar el cursor.
 select_options() {
   local options=("$@")
   local selected=()
@@ -138,12 +140,13 @@ select_options() {
       printf '  %s [%s] %s\n' "$pointer" "$checkbox" "${options[index]}"
     done
 
-    # read restores terminal settings itself; no raw mode or cleanup trap needed.
+    # read restaura la terminal; no necesita modo de entrada sin procesar ni un manejador de limpieza.
     if ! IFS= read -rsn1 key; then
       return 3
     fi
 
-    # Arrow keys send ESC followed by [A/[B (or OA/OB in application mode).
+    # Las flechas envían ESC seguido de [A/[B (u OA/OB en modo de aplicación).
+    # El tiempo límite permite cancelar con Escape sin esperar más caracteres.
     if [[ "$key" == $'\033' ]]; then
       if ! IFS= read -rsn2 -t 0.1 sequence; then
         return 3
@@ -166,6 +169,7 @@ select_options() {
         fi
         ;;
       '')
+        # read consume el salto de línea de Intro como delimitador y deja key vacía.
         break
         ;;
       q|Q)
@@ -173,7 +177,7 @@ select_options() {
         ;;
     esac
 
-    # Move back over the rows just printed. The next frame overwrites them.
+    # Retrocede sobre las filas recién impresas; el siguiente dibujo las sobrescribe.
     printf '\033[%dA\r' "${#options[@]}"
   done
 

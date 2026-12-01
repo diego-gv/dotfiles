@@ -12,7 +12,7 @@ Se aplica a la documentación de la raíz y de `docs/`.
 | [INSTALLATION.md](INSTALLATION.md) | Contrato funcional de instalación, CLI y actualización. | Cambia el comportamiento público de esos flujos. |
 | [COMPONENTS.md](COMPONENTS.md) | Todo el software instalado, sus condiciones, perfiles y componentes planificados. | Cambia cualquier instalación, incluso una dependencia fuera de perfiles. |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Entorno de desarrollo, comandos de validación, cobertura y publicación. | Cambian los procesos, sus requisitos o sus límites. |
-| [CONVENTIONS.md](CONVENTIONS.md) | Nombres, estilo y reglas de programación de scripts. | Cambia una convención de programación. |
+| [CONVENTIONS.md](CONVENTIONS.md) | Nombres, estilo y reglas de programación. | Cambia una convención de programación. |
 | [AGENTS.md](../AGENTS.md) | Protocolo de trabajo y lectura para agentes. | Cambia el protocolo, no una funcionalidad. |
 | [DOCUMENTATION.md](DOCUMENTATION.md) | Responsabilidades y mantenimiento documental. | Cambia la política documental. |
 
@@ -22,12 +22,33 @@ sin presentar intenciones como funcionalidades existentes.
 
 ## Nombres y presentación
 
-- Archivos documentales en inglés y mayúsculas, con extensión `.md`.
+- Conservar los nombres de archivo documentales como identificadores técnicos
+  en inglés y mayúsculas, con extensión `.md`.
 - Preferir nombres cortos que describan la responsabilidad; usar guiones si
   necesitan varias palabras. Mantener `README.md` y `AGENTS.md` en la raíz.
-- Títulos y explicaciones en español.
+- Escribir en español los títulos, explicaciones, comentarios y textos de los
+  recursos visuales, con las [excepciones de idioma](#idioma-y-excepciones).
 - En la tabla de responsabilidades, usar el nombre exacto del archivo como enlace.
 - Guardar los recursos visuales de las guías en `docs/assets/`.
+
+## Idioma y excepciones
+
+El español es el idioma de la documentación y los comentarios. Se permite inglés
+en los siguientes casos:
+
+- Términos consolidados en ingeniería informática, como shell, prompt, software
+  o bootstrap, cuando resulten más claros o concisos que su traducción. No forzar
+  traducciones ni sustituir expresiones españolas que ya sean claras.
+- Nombres de funciones y variables: al citarlos, conservar su escritura exacta
+  tal como aparecen en el código.
+  Si el significado no es evidente, la traducción resulta ambigua o el nombre
+  requiere inglés avanzado, mantener el identificador y explicar su significado
+  en español.
+- Textos de uso y ayuda (`usage` o `help`), que pueden escribirse en inglés.
+- Rutas, comandos, nombres propios y directivas técnicas, que conservan su
+  sintaxis original.
+- El archivo `LICENSE`, que conserva el texto legal original de la licencia MIT
+  en inglés.
 
 ## Enlaces en lugar de copias
 
@@ -47,7 +68,7 @@ suficiente para encontrar el detalle vigente.
 
 ## Inventario de software
 
-Todo programa o paquete que los scripts instalen explícitamente debe figurar en
+Todo programa o paquete que el proyecto instale explícitamente debe figurar en
 [COMPONENTS.md](COMPONENTS.md), incluidos el arranque, el menú y las dependencias
 técnicas sin perfil. Indicar nombre del paquete, origen, responsable y condición.
 

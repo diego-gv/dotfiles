@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Advance a project clone to GitHub's latest stable release, preserving local work.
-# Requires Git and curl or wget. Fetches tags and modifies the checkout only when
-# a fast-forward is possible. Never installs components or requests sudo.
-# Internal interface: update.sh REPO_DIR.
+# Actualiza un clon del proyecto a la última versión estable de GitHub, conservando el trabajo local.
+# Requiere Git y curl o wget. Descarga etiquetas y modifica la copia de trabajo solo si
+# es posible avanzar sin fusionar historiales. No instala componentes ni solicita sudo.
+# Interfaz interna: update.sh REPO_DIR.
 # shellcheck source-path=SCRIPTDIR
 set -Eeuo pipefail
 
@@ -55,6 +55,7 @@ check_checkout() {
   esac
 
   for state in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD rebase-merge rebase-apply; do
+    # Resuelve las rutas de Git para admitir árboles de trabajo donde .git es un archivo.
     state_path="$(git -C "$repo" rev-parse --path-format=absolute --git-path "$state")"
     if [[ -e "$state_path" ]]; then
       exit_with_error 5 "unfinished Git operation: $state"
@@ -77,7 +78,7 @@ find_latest_release() {
       exit_with_error 1 'could not discover the latest release'
     fi
 
-    # wget reports redirects on stderr. The final Location identifies the release.
+    # wget informa de las redirecciones por la salida de errores; el último Location identifica la versión.
     url="$(printf '%s\n' "$headers" | sed -n 's/^  Location: \([^ ]*\).*$/\1/p' | tail -n 1)"
   else
     exit_with_error 4 'curl or wget is required to discover releases'
@@ -96,7 +97,9 @@ apply_release() {
   local target
   local previous
 
+  # Descarga solo la etiqueta de la versión; sin forzar, se rechaza reemplazar una etiqueta local distinta.
   run_command git -C "$repo" fetch --no-tags origin "refs/tags/$tag:refs/tags/$tag"
+  # Resuelve tanto las etiquetas anotadas como las ligeras hasta su commit.
   target="$(git -C "$repo" rev-parse "refs/tags/$tag^{commit}")"
   previous="$(git -C "$repo" rev-parse HEAD)"
 
@@ -111,8 +114,8 @@ apply_release() {
     exit_with_error 5 'release is not a fast-forward; local commits are preserved'
   fi
 
-  # Let Git reject interfering edits, including ignored files. Do not stash or
-  # run hooks: the update must preserve local work without running installations.
+  # Deja que Git rechace cambios incompatibles, incluidos los archivos ignorados. No guarda cambios
+  # aparte ni ejecuta hooks: la actualización debe conservar el trabajo local sin instalar nada.
   if ! run_command git -C "$repo" -c core.hooksPath=/dev/null merge \
     --ff-only --no-autostash --no-overwrite-ignore "$target"; then
     exit_with_error 5 'update blocked; see Git diagnostics above for the affected files'

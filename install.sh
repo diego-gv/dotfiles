@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Select profiles, confirm the plan and run components from this checkout.
-# Requires Bash and Git; the inline menu needs an ANSI-compatible terminal.
-# Installs the selected profile or updates the clone.
-# Run --help for the supported interface.
+# Selecciona perfiles, confirma el plan y ejecuta los componentes de esta copia de trabajo.
+# Requiere Bash y Git; el menú integrado necesita una terminal compatible con ANSI.
+# Instala el perfil seleccionado o actualiza el clon.
+# Consulta la interfaz admitida con --help.
 set -Eeuo pipefail
 
 REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -201,7 +201,7 @@ install_selected_profiles() {
     for index in "${!PROFILE_COMPONENTS[@]}"; do
       component="${PROFILE_COMPONENTS[index]}"
       print_message subtitle "[$((index + 1))/$component_count] ${component^}" 2
-      # Each component owns its installation and verification details.
+      # Cada componente gestiona los detalles de su instalación y verificación.
       bash "$REPO_DIR/scripts/components/$component.sh" install ||
         exit_with_error "$?" "component $component failed"
     done
