@@ -71,7 +71,32 @@ La desinstalación y --repo-dir en el instalador no están implementados.
 
 ### Actualización del clon
 
-**Planificado:** --update y las actualizaciones entre releases todavía no están implementados.
+```bash
+bash ~/.dotfiles/install.sh --update
+```
+
+Opera sobre el clon que contiene al script, sin sudo. Requiere:
+
+- Raíz de un repositorio Git, rama `main` y ninguna operación Git inconclusa.
+- `origin` igual a `https://github.com/diego-gv/dotfiles.git` o
+  `git@github.com:diego-gv/dotfiles.git`.
+- curl o wget para consultar la redirección HTTPS de GitHub `releases/latest`.
+
+No necesita seguir `origin/main`: avanza solo hasta releases estables con tags
+`vMAJOR.MINOR.PATCH`, sin prereleases ni commits posteriores sin publicar.
+Obtiene el tag explícitamente desde el remoto. Los tags publicados no se reescriben.
+
+- Lista y conserva los cambios locales.
+- Solo admite avance rápido. Las releases sucesivas deben mantener ascendencia.
+- Bloquea con `5` ante divergencia o archivos que se sobrescribirían, incluidos
+  los ignorados. Los diagnósticos identifican archivos o commits implicados.
+- No hace stash, rebase, merges con commit, reset, descartes ni PR automáticas.
+- Muestra los archivos cambiados y recomienda revisar los scripts antes de
+  volver a instalar. Nunca ejecuta componentes durante la actualización.
+
+Conservar cambios locales puede producir una configuración distinta de la release;
+un avance rápido no garantiza su compatibilidad funcional.
+
 
 ## Capacidades
 
@@ -79,7 +104,6 @@ La lista recoge el alcance objetivo. El comportamiento implementado se
 describe arriba; el registro de recursos, configuración y desinstalación siguen
 pendientes.
 
-- Detectar que una instalación existente pertenece al proyecto y actualizarla de forma segura, sin volver a clonar.
 - Crear los directorios de trabajo, proyectos personales y demás rutas necesarias para los componentes seleccionados.
 - Instalar herramientas de línea de comandos, fuentes, shell, prompt, aplicaciones de escritorio y configuraciones de interfaz seleccionadas.
 - Gestionar configuraciones de herramientas de agentes (Claude, Codex y Copilot) sin incluir datos sensibles.

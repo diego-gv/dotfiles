@@ -34,6 +34,15 @@ Sin interacción, indicar perfiles y confirmación explícitos:
 bash install.sh --non-interactive --profile terminal --yes
 ```
 
+## Actualización
+
+```bash
+bash ~/.dotfiles/install.sh --update
+```
+
+Avanza solo entre releases estables, preservando cambios locales compatibles;
+bloquea conflictos y divergencias. No instala componentes automáticamente.
+
 ## Validación
 
 - `make lint`: análisis estático y sintaxis local.

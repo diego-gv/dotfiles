@@ -22,6 +22,7 @@ CORE_SCRIPT_NAME='install'
 INSTALLER_SELECTED_PROFILES=()
 INSTALLER_NON_INTERACTIVE=false
 INSTALLER_CONFIRMED=false
+INSTALLER_UPDATE=false
 
 trap 'report_error "$LINENO"' ERR
 trap stop_sudo_keepalive EXIT
@@ -36,6 +37,7 @@ Usage: bash install.sh [options]
   --all                Select all available profiles, including empty ones.
   --non-interactive    Require explicit selection and --yes; never prompt.
   --yes                Accept the installation plan.
+  --update             Update to the latest stable release; no installation.
   --help               Show this help.
   --version            Show the installer version.
 HELP
@@ -72,6 +74,9 @@ parse_arguments() {
       --yes)
         INSTALLER_CONFIRMED=true
         ;;
+      --update)
+        INSTALLER_UPDATE=true
+        ;;
       --help)
         usage
         exit 0
@@ -89,6 +94,13 @@ parse_arguments() {
 }
 
 validate_options() {
+  if "$INSTALLER_UPDATE"; then
+    if (( ${#INSTALLER_SELECTED_PROFILES[@]} > 0 )) || "$INSTALLER_CONFIRMED" || "$INSTALLER_NON_INTERACTIVE"; then
+      exit_with_error 2 '--update cannot be combined with installation options'
+    fi
+    return
+  fi
+
   if "$INSTALLER_NON_INTERACTIVE"; then
     if (( ${#INSTALLER_SELECTED_PROFILES[@]} == 0 )) || ! "$INSTALLER_CONFIRMED"; then
       exit_with_error 2 'non-interactive installation requires a selection and --yes'
@@ -198,6 +210,11 @@ install_selected_profiles() {
 main() {
   parse_arguments "$@"
   validate_options
+
+  if "$INSTALLER_UPDATE"; then
+    bash "$REPO_DIR/scripts/update.sh" "$REPO_DIR" || exit_with_error "$?" 'release update failed'
+    return
+  fi
 
   require_supported_platform
   require_commands git apt-get dpkg-query
