@@ -39,14 +39,14 @@ verify() {
     exit_with_error 5 "expected Starship $STARSHIP_VERSION; the existing executable was preserved"
   fi
 
-  print_message success "Version $STARSHIP_VERSION verified" 2
+  print_message success "Version $STARSHIP_VERSION verified" 3
 }
 
 install_starship() {
   local archive
 
   if command -v starship >/dev/null; then
-    print_message info 'Already available; checking version…' 2
+    print_message info 'Already available; checking version…' 3
     verify
     return
   fi
@@ -67,23 +67,23 @@ install_starship() {
   STARSHIP_TEMP_DIR="$(mktemp -d)"
   archive="$STARSHIP_TEMP_DIR/starship.tar.gz"
 
-  print_message info "Downloading version $STARSHIP_VERSION…" 2
+  print_message info "Downloading version $STARSHIP_VERSION…" 3
   if command -v curl >/dev/null; then
-    curl --proto '=https' --proto-redir '=https' -fsSL "$STARSHIP_URL" -o "$archive"
+    run_command curl --proto '=https' --proto-redir '=https' -fsSL "$STARSHIP_URL" -o "$archive"
   elif command -v wget >/dev/null; then
-    wget --https-only -qO "$archive" "$STARSHIP_URL"
+    run_command wget --https-only -qO "$archive" "$STARSHIP_URL"
   else
     exit_with_error 4 'curl or wget is required to download Starship'
   fi
 
   # Pin the archive hash, not a mutable remote installer script.
-  print_message info 'Verifying SHA-256…' 2
+  print_message info 'Verifying SHA-256…' 3
   if ! printf '%s  %s\n' "$STARSHIP_SHA256" "$archive" | sha256sum --check --status; then
     exit_with_error 5 'Starship archive checksum does not match; nothing was installed'
   fi
 
-  tar -xzf "$archive" -C "$STARSHIP_TEMP_DIR" starship
-  print_message info 'Installing binary…' 2
+  run_command tar -xzf "$archive" -C "$STARSHIP_TEMP_DIR" starship
+  print_message info 'Installing binary…' 3
   run_as_root install -m 755 -T "$STARSHIP_TEMP_DIR/starship" "$STARSHIP_DESTINATION"
   verify
 }

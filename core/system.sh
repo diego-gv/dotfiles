@@ -28,10 +28,10 @@ require_supported_platform() {
 
 run_as_root() {
   if (( EUID == 0 )); then
-    "$@"
+    run_command "$@"
   else
     require_commands sudo
-    sudo -n -- "$@"
+    run_command sudo -n -- "$@"
   fi
 }
 

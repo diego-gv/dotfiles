@@ -183,6 +183,7 @@ confirm_installation() {
 install_selected_profiles() {
   local profile
   local component
+  local index
   local component_count
 
   for profile in "${INSTALLER_SELECTED_PROFILES[@]}"; do
@@ -197,8 +198,9 @@ install_selected_profiles() {
 
     authorize_sudo "$INSTALLER_NON_INTERACTIVE"
 
-    for component in "${PROFILE_COMPONENTS[@]}"; do
-      print_message subtitle "${component^}" 2
+    for index in "${!PROFILE_COMPONENTS[@]}"; do
+      component="${PROFILE_COMPONENTS[index]}"
+      print_message subtitle "[$((index + 1))/$component_count] ${component^}" 2
       # Each component owns its installation and verification details.
       bash "$REPO_DIR/scripts/components/$component.sh" install ||
         exit_with_error "$?" "component $component failed"
@@ -218,14 +220,20 @@ main() {
 
   require_supported_platform
   require_commands git apt-get dpkg-query
+  print_header
+  print_section 'Profiles'
 
   if (( ${#INSTALLER_SELECTED_PROFILES[@]} == 0 )); then
     select_profiles
   fi
 
   confirm_installation
+  print_section 'Installation'
   install_selected_profiles
   print_message success 'Installation complete.'
+
+  print_section 'Configuration'
+  print_message warning 'Nothing to configure yet.' 1
 }
 
 main "$@"

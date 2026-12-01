@@ -35,22 +35,22 @@ verify() {
   fi
 
   require_commands zsh
-  zsh --version
+  run_command zsh --version
 }
 
 install() {
   if package_is_installed; then
-    print_message info 'Already installed' 2
+    print_message info 'Already installed' 3
   else
     require_commands apt-get
-    print_message info 'Installing from APT…' 2
+    print_message info 'Installing from APT…' 3
     run_as_root apt-get update
     run_as_root env DEBIAN_FRONTEND=noninteractive \
       apt-get install -y --no-install-recommends zsh
   fi
 
   verify
-  print_message success 'Ready' 2
+  print_message success 'Ready' 3
 }
 
 main() {

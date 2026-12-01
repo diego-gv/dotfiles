@@ -1,23 +1,107 @@
 #!/usr/bin/env bash
-# Inline terminal selection and basic messages. Import only.
+# Terminal presentation. Import only; no dependencies, traps or shell options.
 
 CORE_SELECTED_OPTIONS=()
 
+# print_message TYPE MESSAGE [INDENT]; each indentation level adds two spaces.
 print_message() {
   local type="$1"
   local message="$2"
   local indent="${3:-0}"
+  local style
+  local prefix=''
+  local output_fd=1
+  local color=''
+  local reset=''
 
   case "$type" in
-    warning|error)
-      printf '%*s%s\n' "$((indent * 2))" '' "$message" >&2
+    title)
+      style='1;34'
+      ;;
+    subtitle)
+      style='1'
+      ;;
+    info)
+      style='36'
+      prefix='› '
+      ;;
+    success)
+      style='32'
+      prefix='✓ '
+      ;;
+    warning)
+      style='33'
+      prefix='! '
+      output_fd=2
+      ;;
+    error)
+      style='1;31'
+      prefix='✗ '
+      output_fd=2
       ;;
     *)
-      printf '%*s%s\n' "$((indent * 2))" '' "$message"
+      printf 'Unknown log type: %s\n' "$type" >&2
+      return 2
       ;;
   esac
+
+  if [[ -t "$output_fd" && -z "${NO_COLOR+x}" ]]; then
+    color=$'\033['"${style}m"
+    reset=$'\033[0m'
+  fi
+
+  printf '%*s%s%s%s%s\n' "$((indent * 2))" '' "$color" "$prefix" "$message" "$reset" >&"$output_fd"
 }
 
+print_section() {
+  printf '\n'
+  print_message title "── $1 ────────────────────────────"
+  printf '\n'
+}
+
+run_command() {
+  local exit_code=0
+
+  if [[ ! -t 1 || -n "${NO_COLOR+x}" ]]; then
+    "$@"
+    return
+  fi
+
+  # Keep the command attached to the terminal; no pipes or output buffering.
+  printf '\033[2m'
+  "$@" || exit_code=$?
+  printf '\033[0m'
+
+  return "$exit_code"
+}
+
+print_header() {
+  local red=''
+  local yellow=''
+  local green=''
+  local cyan=''
+  local white=''
+  local reset=''
+
+  if [[ -t 1 && -z "${NO_COLOR+x}" ]]; then
+    red=$'\033[31m'
+    yellow=$'\033[33m'
+    green=$'\033[32m'
+    cyan=$'\033[36m'
+    white=$'\033[1;37m'
+    reset=$'\033[0m'
+  fi
+
+  printf '\n  +--------------------------------------+\n'
+  printf '  | %so%s %so%s %so%s%32s|\n' "$red" "$reset" "$yellow" "$reset" "$green" "$reset" ''
+  printf '  |                                      |\n'
+  printf '  | %s>_%s %sdotfiles%s%26s|\n' "$cyan" "$reset" "$white" "$reset" ''
+  printf '  |                                      |\n'
+  printf '  +--------------------------------------+\n\n'
+}
+
+# Receives labels and returns their selected indices in CORE_SELECTED_OPTIONS.
+# Only redraws the option rows, without clearing the screen or hiding the cursor.
 select_options() {
   local options=("$@")
   local selected=()

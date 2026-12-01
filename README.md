@@ -1,3 +1,5 @@
+![dotfiles](docs/assets/logo.svg)
+
 # dotfiles
 
 Automatización del entorno personal para Ubuntu 26.04 amd64.

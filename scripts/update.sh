@@ -96,7 +96,7 @@ apply_release() {
   local target
   local previous
 
-  git -C "$repo" fetch --no-tags origin "refs/tags/$tag:refs/tags/$tag"
+  run_command git -C "$repo" fetch --no-tags origin "refs/tags/$tag:refs/tags/$tag"
   target="$(git -C "$repo" rev-parse "refs/tags/$tag^{commit}")"
   previous="$(git -C "$repo" rev-parse HEAD)"
 
@@ -107,19 +107,19 @@ apply_release() {
 
   if ! git -C "$repo" merge-base --is-ancestor "$previous" "$target"; then
     print_message warning 'Commits present locally but absent from the target release:'
-    git -C "$repo" log --oneline "$target..HEAD"
+    run_command git -C "$repo" log --oneline "$target..HEAD"
     exit_with_error 5 'release is not a fast-forward; local commits are preserved'
   fi
 
   # Let Git reject interfering edits, including ignored files. Do not stash or
   # run hooks: the update must preserve local work without running installations.
-  if ! git -C "$repo" -c core.hooksPath=/dev/null merge \
+  if ! run_command git -C "$repo" -c core.hooksPath=/dev/null merge \
     --ff-only --no-autostash --no-overwrite-ignore "$target"; then
     exit_with_error 5 'update blocked; see Git diagnostics above for the affected files'
   fi
 
   print_message success "Updated to $tag. Release changes:"
-  git -C "$repo" diff --name-status "$previous" "$target"
+  run_command git -C "$repo" diff --name-status "$previous" "$target"
   print_message warning 'Review changed installation scripts before rerunning install.sh; nothing was installed automatically.'
 }
 
@@ -135,7 +135,7 @@ main() {
   check_checkout "$repo"
 
   print_message subtitle 'Local changes (preserved):'
-  git -C "$repo" status --short --untracked-files=all
+  run_command git -C "$repo" status --short --untracked-files=all
 
   tag="$(find_latest_release)" || exit "$?"
   apply_release "$repo" "$tag"

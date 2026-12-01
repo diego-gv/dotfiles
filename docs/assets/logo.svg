@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="112" viewBox="0 0 420 112" role="img" aria-labelledby="title description">
+  <title id="title">dotfiles</title>
+  <desc id="description">Una terminal con el símbolo de prompt y el nombre del proyecto.</desc>
+  <rect width="420" height="112" rx="16" fill="#111827"/>
+  <circle cx="24" cy="22" r="5" fill="#f87171"/>
+  <circle cx="42" cy="22" r="5" fill="#fbbf24"/>
+  <circle cx="60" cy="22" r="5" fill="#34d399"/>
+  <text x="24" y="80" font-family="monospace" font-size="36" fill="#5eead4">&gt;_</text>
+  <text x="100" y="80" font-family="monospace" font-size="36" font-weight="bold" fill="#f9fafb">dotfiles</text>
+</svg>

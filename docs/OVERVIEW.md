@@ -69,6 +69,14 @@ La política local puede impedir reutilizar sudo sin volver a preguntar.
 No se crean logs persistentes, configuraciones de usuario ni alias.
 La desinstalación y --repo-dir en el instalador no están implementados.
 
+### Presentación
+
+El logo ASCII abre las secciones Profiles, Installation y Configuration.
+Los componentes se numeran dinámicamente por perfil. Los mensajes distinguen
+títulos, información, éxitos, avisos y errores; los comandos usan salida tenue.
+NO_COLOR o la salida redirigida desactivan los colores. Avisos y errores
+se emiten por stderr. Configuration solo avisa que no hay acciones configuradas.
+
 ### Actualización del clon
 
 ```bash
