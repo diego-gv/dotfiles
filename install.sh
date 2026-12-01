@@ -15,8 +15,8 @@ source "$REPO_DIR/core/ui.sh"
 source "$REPO_DIR/core/common.sh"
 # shellcheck source=core/system.sh
 source "$REPO_DIR/core/system.sh"
-# shellcheck source=profiles.sh
-source "$REPO_DIR/profiles.sh"
+# shellcheck source=scripts/profiles.sh
+source "$REPO_DIR/scripts/profiles.sh"
 
 CORE_SCRIPT_NAME='install'
 INSTALLER_SELECTED_PROFILES=()

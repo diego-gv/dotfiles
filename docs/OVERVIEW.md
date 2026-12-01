@@ -30,7 +30,7 @@ este documento mantiene el diseño y las políticas generales.
 | Parte | Responsabilidad | Límite |
 | --- | --- | --- |
 | [bootstrap.sh](../bootstrap.sh) | Preparar el clon y arrancar la instalación. | Autónomo: no puede importar archivos que todavía no se han descargado. |
-| [profiles.sh](../profiles.sh) | Nombres de perfiles y componentes ordenados. | Una única definición para menú, plan y ejecución. |
+| [scripts/profiles.sh](../scripts/profiles.sh) | Nombres de perfiles y componentes ordenados. | Una única definición para menú, plan y ejecución. |
 | [install.sh](../install.sh) | Interpretar la CLI, seleccionar perfiles y orquestar acciones. | No contiene los detalles de instalación de cada herramienta. |
 | [Componentes](../scripts/components/) | Instalar y verificar cada herramienta. | No interpretan el menú ni seleccionan perfiles. |
 | [core/common.sh](../core/common.sh) | Diagnósticos y comprobación de comandos. | Sin reglas específicas de herramientas. |
@@ -55,8 +55,8 @@ o necesarios para seguridad e idempotencia; no es un framework de instalación.
 ```text
 bootstrap.sh          entrada autónoma
 install.sh            orquestación pública
-profiles.sh           definición de perfiles y componentes
 core/                 mecanismos compartidos
+scripts/profiles.sh   definición de perfiles y componentes
 scripts/components/   ciclo de vida por herramienta
 scripts/update.sh     actualización interna
 .docker/              entorno y comprobaciones aisladas

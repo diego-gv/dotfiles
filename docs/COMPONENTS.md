@@ -122,7 +122,8 @@ Las herramientas para desarrollar y probar el repositorio se documentan en
 
 ## Definición ejecutable de perfiles
 
-[profiles.sh](../profiles.sh) mantiene el orden de los componentes de cada perfil.
+[scripts/profiles.sh](../scripts/profiles.sh) mantiene el orden de los componentes
+de cada perfil.
 El instalador usa esa lista para el menú, el plan y la ejecución. El catálogo
 explica su estado y métodos; no se interpreta como configuración ejecutable.
 
