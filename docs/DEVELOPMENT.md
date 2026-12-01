@@ -12,6 +12,8 @@ Las herramientas de desarrollo no son componentes de los perfiles del usuario.
 
 La imagen y sus dependencias se definen en el
 [Dockerfile](../.docker/Dockerfile.ubuntu). No se preparan mediante el instalador.
+La imagen usa `LANG=C.UTF-8` para que Zsh interprete correctamente los caracteres
+Unicode y su ancho en el prompt, también durante las revisiones interactivas.
 
 ## Comprobaciones automáticas
 

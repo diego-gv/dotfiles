@@ -1,6 +1,9 @@
 # El bootstrap proporciona Git en producción; aquí se prepara para comprobar el instalador.
 FROM ubuntu:26.04
 
+# Zsh necesita UTF-8 para calcular el ancho de los símbolos del prompt.
+ENV LANG=C.UTF-8
+
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
