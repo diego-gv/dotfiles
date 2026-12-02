@@ -91,11 +91,11 @@ bash install.sh
 
 ### 🖥️ Ejemplo de instalación
 
-Ejemplo simplificado en Ubuntu 26.04 con los perfiles `system` y `terminal`.
-El texto del ejemplo está traducido al español; la salida real depende del
-equipo y del idioma de cada herramienta.
+Ejemplo abreviado desde el bootstrap en Ubuntu 26.04, con los perfiles `system`
+y `terminal`.
+La salida real depende del equipo y del idioma de cada herramienta.
 
-![Simulación del bootstrap, selección de perfiles, instalación y configuración](docs/assets/install-preview.svg)
+![Vista previa de la instalación, desde el bootstrap hasta la apertura de Zsh](docs/assets/install-preview.svg)
 
 ## 🛠️ Configuración local
 

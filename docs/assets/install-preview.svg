@@ -1,114 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="848" height="2526" viewBox="0 0 848 2526" role="img" aria-labelledby="title description">
-  <title id="title">Simulación de instalación de dotfiles</title>
-  <desc id="description">Muestra abreviada y traducida al español del bootstrap y del instalador, con selección de perfiles, instalación y configuración.</desc>
-  <rect width="848" height="2526" rx="8" fill="#300a24" />
-  <g font-family="DejaVu Sans Mono, monospace" font-size="14" xml:space="preserve">
-    <text x="24.0" y="34" font-family="DejaVu Sans Mono" font-size="14" fill="#8ae234" font-weight="700" xml:space="preserve" textLength="112" lengthAdjust="spacingAndGlyphs">usuario@ubuntu</text>
-    <text x="136.0" y="34" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="8" lengthAdjust="spacingAndGlyphs">:</text>
-    <text x="144.0" y="34" font-family="DejaVu Sans Mono" font-size="14" fill="#729fcf" font-weight="700" xml:space="preserve" textLength="8" lengthAdjust="spacingAndGlyphs">~</text>
-    <text x="152.0" y="34" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="672" lengthAdjust="spacingAndGlyphs">$ bash &lt;(wget -qO- https://github.com/diego-gv/dotfiles/releases/download/v0.1.0/boo</text>
-    <text x="24.0" y="55" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="80" lengthAdjust="spacingAndGlyphs">tstrap.sh)</text>
-    <text x="24.0" y="76" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="248" lengthAdjust="spacingAndGlyphs">[sudo] contraseña para usuario:</text>
-    <text x="24.0" y="118" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="456" lengthAdjust="spacingAndGlyphs">Obj:1 http://archive.ubuntu.com/ubuntu resolute InRelease</text>
-    <text x="24.0" y="139" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="520" lengthAdjust="spacingAndGlyphs">Obj:2 http://archive.ubuntu.com/ubuntu resolute-updates InRelease</text>
-    <text x="24.0" y="160" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="536" lengthAdjust="spacingAndGlyphs">Obj:3 http://archive.ubuntu.com/ubuntu resolute-backports InRelease</text>
-    <text x="24.0" y="181" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="536" lengthAdjust="spacingAndGlyphs">Obj:4 http://security.ubuntu.com/ubuntu resolute-security InRelease</text>
-    <text x="24.0" y="202" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="280" lengthAdjust="spacingAndGlyphs">Leyendo listas de paquetes... Hecho</text>
-    <text x="24.0" y="223" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="280" lengthAdjust="spacingAndGlyphs">Leyendo listas de paquetes... Hecho</text>
-    <text x="24.0" y="244" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="304" lengthAdjust="spacingAndGlyphs">Creando árbol de dependencias... Hecho</text>
-    <text x="24.0" y="265" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="304" lengthAdjust="spacingAndGlyphs">Leyendo información de estado... Hecho</text>
-    <text x="24.0" y="286" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="400" lengthAdjust="spacingAndGlyphs">Se instalarán los siguientes paquetes adicionales:</text>
-    <text x="40.0" y="307" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="168" lengthAdjust="spacingAndGlyphs">git-man liberror-perl</text>
-    <text x="24.0" y="328" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="360" lengthAdjust="spacingAndGlyphs">Se instalarán los siguientes paquetes NUEVOS:</text>
-    <text x="40.0" y="349" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="200" lengthAdjust="spacingAndGlyphs">git git-man liberror-perl</text>
-    <text x="24.0" y="370" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="536" lengthAdjust="spacingAndGlyphs">Seleccionando el paquete liberror-perl no seleccionado previamente.</text>
-    <text x="24.0" y="391" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="256" lengthAdjust="spacingAndGlyphs">Desempaquetando liberror-perl...</text>
-    <text x="24.0" y="412" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="488" lengthAdjust="spacingAndGlyphs">Seleccionando el paquete git-man no seleccionado previamente.</text>
-    <text x="24.0" y="433" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="208" lengthAdjust="spacingAndGlyphs">Desempaquetando git-man...</text>
-    <text x="24.0" y="454" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="456" lengthAdjust="spacingAndGlyphs">Seleccionando el paquete git no seleccionado previamente.</text>
-    <text x="24.0" y="475" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="176" lengthAdjust="spacingAndGlyphs">Desempaquetando git...</text>
-    <text x="24.0" y="496" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="232" lengthAdjust="spacingAndGlyphs">Configurando liberror-perl...</text>
-    <text x="24.0" y="517" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="184" lengthAdjust="spacingAndGlyphs">Configurando git-man...</text>
-    <text x="24.0" y="538" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="152" lengthAdjust="spacingAndGlyphs">Configurando git...</text>
-    <text x="24.0" y="559" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="296" lengthAdjust="spacingAndGlyphs">Procesando activadores para man-db...</text>
-    <text x="24.0" y="601" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="320" lengthAdjust="spacingAndGlyphs">Clonando en '/home/usuario/.dotfiles'...</text>
-    <text x="24.0" y="622" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="296" lengthAdjust="spacingAndGlyphs">remoto: Enumerando objetos: …, hecho.</text>
-    <text x="24.0" y="643" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="304" lengthAdjust="spacingAndGlyphs">remoto: Contando objetos: 100%, hecho.</text>
-    <text x="24.0" y="664" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="336" lengthAdjust="spacingAndGlyphs">remoto: Comprimiendo objetos: 100%, hecho.</text>
-    <text x="24.0" y="685" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="256" lengthAdjust="spacingAndGlyphs">Recibiendo objetos: 100%, hecho.</text>
-    <text x="24.0" y="706" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="296" lengthAdjust="spacingAndGlyphs">Resolviendo diferencias: 100%, hecho.</text>
-    <text x="24.0" y="727" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="216" lengthAdjust="spacingAndGlyphs">Nota: cambiando a 'v0.1.0'.</text>
-    <text x="24.0" y="748" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="496" lengthAdjust="spacingAndGlyphs">HEAD está separado de una rama. Puedes explorar, hacer cambios</text>
-    <text x="24.0" y="769" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="528" lengthAdjust="spacingAndGlyphs">experimentales y confirmarlos, o descartarlos volviendo a una rama</text>
-    <text x="24.0" y="790" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="240" lengthAdjust="spacingAndGlyphs">sin afectar a las demás ramas.</text>
-    <text x="24.0" y="811" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="248" lengthAdjust="spacingAndGlyphs">Cambiado a la nueva rama 'main'</text>
-    <text x="40.0" y="853" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="320" lengthAdjust="spacingAndGlyphs">+--------------------------------------+</text>
-    <text x="40.0" y="874" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="8" lengthAdjust="spacingAndGlyphs">|</text>
-    <text x="56.0" y="874" font-family="DejaVu Sans Mono" font-size="14" fill="#ef2929" font-weight="400" xml:space="preserve" textLength="8" lengthAdjust="spacingAndGlyphs">o</text>
-    <text x="72.0" y="874" font-family="DejaVu Sans Mono" font-size="14" fill="#fce94f" font-weight="400" xml:space="preserve" textLength="8" lengthAdjust="spacingAndGlyphs">o</text>
-    <text x="88.0" y="874" font-family="DejaVu Sans Mono" font-size="14" fill="#8ae234" font-weight="400" xml:space="preserve" textLength="8" lengthAdjust="spacingAndGlyphs">o</text>
-    <text x="352.0" y="874" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="8" lengthAdjust="spacingAndGlyphs">|</text>
-    <text x="40.0" y="895" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="320" lengthAdjust="spacingAndGlyphs">|                                      |</text>
-    <text x="40.0" y="916" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="8" lengthAdjust="spacingAndGlyphs">|</text>
-    <text x="56.0" y="916" font-family="DejaVu Sans Mono" font-size="14" fill="#34e2e2" font-weight="400" xml:space="preserve" textLength="16" lengthAdjust="spacingAndGlyphs">&gt;_</text>
-    <text x="80.0" y="916" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="700" xml:space="preserve" textLength="64" lengthAdjust="spacingAndGlyphs">dotfiles</text>
-    <text x="352.0" y="916" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="8" lengthAdjust="spacingAndGlyphs">|</text>
-    <text x="40.0" y="937" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="320" lengthAdjust="spacingAndGlyphs">|                                      |</text>
-    <text x="40.0" y="958" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="320" lengthAdjust="spacingAndGlyphs">+--------------------------------------+</text>
-    <text x="24.0" y="1021" font-family="DejaVu Sans Mono" font-size="14" fill="#729fcf" font-weight="700" xml:space="preserve" textLength="320" lengthAdjust="spacingAndGlyphs">── Perfiles ────────────────────────────</text>
-    <text x="24.0" y="1063" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="488" lengthAdjust="spacingAndGlyphs">↑/↓: mover | Espacio: marcar | ↵: continuar | Esc/q: cancelar</text>
-    <text x="56.0" y="1105" font-family="DejaVu Sans Mono" font-size="14" fill="#ad7fa8" font-weight="400" xml:space="preserve" textLength="512" lengthAdjust="spacingAndGlyphs">[x] system (sin pasos) - Administración y protección del sistema</text>
-    <text x="40" y="1126" font-family="DejaVu Sans Mono" font-size="14" fill="#ad7fa8" font-weight="400" xml:space="preserve" textLength="448" lengthAdjust="spacingAndGlyphs">&gt; [x] terminal - Shell, prompt y herramientas de consola</text>
-    <text x="56" y="1147" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="432" lengthAdjust="spacingAndGlyphs">[ ] developer (sin pasos) - Herramientas de desarrollo</text>
-    <text x="56" y="1168" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="496" lengthAdjust="spacingAndGlyphs">[ ] desktop (sin pasos) - Aplicaciones y configuración gráfica</text>
-    <text x="56" y="1189" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="512" lengthAdjust="spacingAndGlyphs">[ ] agents (sin pasos) - Herramientas y configuración de agentes</text>
-    <text x="24.0" y="1231" font-family="DejaVu Sans Mono" font-size="14" fill="#ff8700" font-weight="400" xml:space="preserve" textLength="544" lengthAdjust="spacingAndGlyphs">› Se respaldan los archivos de configuración antes de reemplazarlos.</text>
-    <text x="24.0" y="1252" font-family="DejaVu Sans Mono" font-size="14" fill="#ff8700" font-weight="400" xml:space="preserve" textLength="560" lengthAdjust="spacingAndGlyphs">› Respaldos: /home/usuario/.local/state/dotfiles/v1/&lt;recurso&gt;/original</text>
-    <text x="24.0" y="1315" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="400" xml:space="preserve" textLength="152" lengthAdjust="spacingAndGlyphs">¿Continuar? [y/N] y</text>
-    <text x="24.0" y="1357" font-family="DejaVu Sans Mono" font-size="14" fill="#729fcf" font-weight="700" xml:space="preserve" textLength="344" lengthAdjust="spacingAndGlyphs">── Instalación ────────────────────────────</text>
-    <text x="40.0" y="1399" fill="#729fcf" font-weight="700">System</text>
-    <text x="40.0" y="1420" font-family="DejaVu Sans Mono" font-size="14" fill="#34e2e2" font-weight="400" xml:space="preserve" textLength="272" lengthAdjust="spacingAndGlyphs">› system: sin pasos implementados.</text>
-    <text x="40.0" y="1462" font-family="DejaVu Sans Mono" font-size="14" fill="#729fcf" font-weight="700" xml:space="preserve" textLength="64" lengthAdjust="spacingAndGlyphs">Terminal</text>
-    <text x="56.0" y="1483" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="700" xml:space="preserve" textLength="96" lengthAdjust="spacingAndGlyphs">Paquetes APT</text>
-    <text x="72.0" y="1504" font-family="DejaVu Sans Mono" font-size="14" fill="#34e2e2" font-weight="400" xml:space="preserve" textLength="216" lengthAdjust="spacingAndGlyphs">› Instalando desde APT: zsh</text>
-    <text x="72.0" y="1525" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="456" lengthAdjust="spacingAndGlyphs">Obj:1 http://archive.ubuntu.com/ubuntu resolute InRelease</text>
-    <text x="72.0" y="1546" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="520" lengthAdjust="spacingAndGlyphs">Obj:2 http://archive.ubuntu.com/ubuntu resolute-updates InRelease</text>
-    <text x="72.0" y="1567" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="536" lengthAdjust="spacingAndGlyphs">Obj:3 http://archive.ubuntu.com/ubuntu resolute-backports InRelease</text>
-    <text x="72.0" y="1588" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="536" lengthAdjust="spacingAndGlyphs">Obj:4 http://security.ubuntu.com/ubuntu resolute-security InRelease</text>
-    <text x="72.0" y="1609" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="280" lengthAdjust="spacingAndGlyphs">Leyendo listas de paquetes... Hecho</text>
-    <text x="72.0" y="1630" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="280" lengthAdjust="spacingAndGlyphs">Leyendo listas de paquetes... Hecho</text>
-    <text x="72.0" y="1651" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="304" lengthAdjust="spacingAndGlyphs">Creando árbol de dependencias... Hecho</text>
-    <text x="72.0" y="1672" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="304" lengthAdjust="spacingAndGlyphs">Leyendo información de estado... Hecho</text>
-    <text x="72.0" y="1693" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="400" lengthAdjust="spacingAndGlyphs">Se instalarán los siguientes paquetes adicionales:</text>
-    <text x="88.0" y="1714" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="144" lengthAdjust="spacingAndGlyphs">libcap2 zsh-common</text>
-    <text x="72.0" y="1735" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="360" lengthAdjust="spacingAndGlyphs">Se instalarán los siguientes paquetes NUEVOS:</text>
-    <text x="88.0" y="1756" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="176" lengthAdjust="spacingAndGlyphs">libcap2 zsh zsh-common</text>
-    <text x="72.0" y="1777" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="536" lengthAdjust="spacingAndGlyphs">Seleccionando el paquete libcap2:amd64 no seleccionado previamente.</text>
-    <text x="72.0" y="1798" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="256" lengthAdjust="spacingAndGlyphs">Desempaquetando libcap2:amd64...</text>
-    <text x="72.0" y="1819" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="512" lengthAdjust="spacingAndGlyphs">Seleccionando el paquete zsh-common no seleccionado previamente.</text>
-    <text x="72.0" y="1840" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="232" lengthAdjust="spacingAndGlyphs">Desempaquetando zsh-common...</text>
-    <text x="72.0" y="1861" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="456" lengthAdjust="spacingAndGlyphs">Seleccionando el paquete zsh no seleccionado previamente.</text>
-    <text x="72.0" y="1882" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="176" lengthAdjust="spacingAndGlyphs">Desempaquetando zsh...</text>
-    <text x="72.0" y="1903" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="208" lengthAdjust="spacingAndGlyphs">Configurando zsh-common...</text>
-    <text x="72.0" y="1924" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="232" lengthAdjust="spacingAndGlyphs">Configurando libcap2:amd64...</text>
-    <text x="72.0" y="1945" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="152" lengthAdjust="spacingAndGlyphs">Configurando zsh...</text>
-    <text x="72.0" y="1966" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="336" lengthAdjust="spacingAndGlyphs">Procesando activadores para debianutils...</text>
-    <text x="72.0" y="1987" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1" font-weight="400" xml:space="preserve" textLength="312" lengthAdjust="spacingAndGlyphs">Procesando activadores para libc-bin...</text>
-    <text x="72.0" y="2029" font-family="DejaVu Sans Mono" font-size="14" fill="#8ae234" font-weight="400" xml:space="preserve" textLength="56" lengthAdjust="spacingAndGlyphs">✓ Listo</text>
-    <text x="56.0" y="2050" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec" font-weight="700" xml:space="preserve" textLength="64" lengthAdjust="spacingAndGlyphs">Starship</text>
-    <text x="72.0" y="2071" font-family="DejaVu Sans Mono" font-size="14" fill="#8ae234" font-weight="400" xml:space="preserve" textLength="216" lengthAdjust="spacingAndGlyphs">✓ Versión 1.27.0 verificada</text>
-    <text x="56.0" y="2092" fill="#eeeeec" font-weight="700">Antidote</text>
-    <text x="72.0" y="2113" fill="#8ae234">✓ Antidote y los plugins de Zsh están listos</text>
-    <text x="24.0" y="2155" font-family="DejaVu Sans Mono" font-size="14" fill="#8ae234" font-weight="400" xml:space="preserve" textLength="200" lengthAdjust="spacingAndGlyphs">✓ Instalación completada.</text>
-    <text x="24.0" y="2218" font-family="DejaVu Sans Mono" font-size="14" fill="#729fcf" font-weight="700" xml:space="preserve" textLength="360" lengthAdjust="spacingAndGlyphs">── Configuración ────────────────────────────</text>
-    <text x="40.0" y="2260" fill="#729fcf" font-weight="700">Terminal</text>
-    <text x="56.0" y="2281" fill="#eeeeec" font-weight="700">Zsh</text>
-    <text x="72.0" y="2302" fill="#8ae234">✓ Zsh configurado</text>
-    <text x="56.0" y="2323" fill="#eeeeec" font-weight="700">Starship</text>
-    <text x="72.0" y="2344" fill="#8ae234">✓ Starship configurado</text>
-    <text x="24.0" y="2386" fill="#8ae234">✓ Configuración completada.</text>
-    <text x="24.0" y="2428" fill="#729fcf" font-weight="700">── Finalización ────────────────────────────</text>
-    <text x="24.0" y="2470" fill="#34e2e2">› Abriendo la sesión de Zsh. Escribe exit para volver.</text>
-    <text x="24.0" y="2491" fill="#8fa6bf">╰─ </text>
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="1422" viewBox="0 0 884 1422" role="img" aria-labelledby="title description">
+  <title id="title">Dotfiles installation preview</title>
+  <desc id="description">Abbreviated terminal output showing the bootstrap command, repository setup, profile selection, installation and the final Zsh prompt.</desc>
+  <rect width="884" height="1422" rx="8" fill="#300a24" />
+
+  <g aria-label="Bootstrap">
+    <text x="24" y="38" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#8ae234">usuario@ubuntu</text>
+    <text x="142" y="38" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec">:</text>
+    <text x="150" y="38" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">~</text>
+    <text x="159" y="38" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec">$ bash &lt;(wget -qO- https://github.com/diego-gv/dotfiles/releases/download/v0.1.0/</text>
+    <text x="24" y="56" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec">bootstrap.sh)</text>
+    <text x="24" y="74" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec">[sudo] password for usuario:</text>
+    <text x="24" y="110" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1">Reading package lists…</text>
+    <text x="24" y="128" font-family="DejaVu Sans Mono" font-size="14" fill="#b6a5b1">…</text>
+    <text x="24" y="146" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec">Cloning into '/home/usuario/.dotfiles'...</text>
+    <text x="24" y="164" font-family="DejaVu Sans Mono" font-size="14" fill="#eeeeec">Switched to a new branch 'main'</text>
+  </g>
+
+  <g transform="translate(0 180)" aria-label="Installer">
+
+    <rect x="41" y="24" width="320" height="96" fill="none" stroke="#b6a5b1" />
+    <g fill="none" stroke-width="1.25">
+      <circle cx="57" cy="44" r="3" stroke="#ef2929" />
+      <circle cx="73" cy="44" r="3" stroke="#fce94f" />
+      <circle cx="89" cy="44" r="3" stroke="#8ae234" />
+    </g>
+    <text x="54" y="88" font-family="DejaVu Sans Mono" font-size="14" fill="#34e2e2">&gt;_</text>
+    <text x="80" y="88" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#eeeeec">dotfiles</text>
+
+    <text x="24" y="161" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">── Profiles ────────────────────────────</text>
+    <text x="24" y="197" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#eeeeec">↑/↓: move | Space: toggle | ↵: continue | Esc/q: cancel</text>
+    <text x="56" y="233" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#ad7fa8">[x] system (no steps yet) - System administration and protection</text>
+    <text x="40" y="251" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#ad7fa8">&gt; [x] terminal - Shell, prompt and command-line tools</text>
+    <text x="56" y="269" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#eeeeec">[ ] developer (no steps yet) - Development tools</text>
+    <text x="56" y="287" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#eeeeec">[ ] desktop (no steps yet) - Desktop applications and configuration</text>
+    <text x="56" y="305" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#eeeeec">[ ] agents (no steps yet) - Agent tools and configuration</text>
+
+    <text x="24" y="341" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#ff8700">› Existing configuration files are backed up before replacement.</text>
+    <text x="24" y="359" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#ff8700">› Backup location: /home/usuario/.local/state/dotfiles/v1/&lt;resource&gt;/original</text>
+    <text x="24" y="395" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#eeeeec">Continue? [y/N] y</text>
+
+    <text x="24" y="431" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">── Installation ────────────────────────────</text>
+    <text x="40" y="467" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">System</text>
+    <text x="40" y="485" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#34e2e2">› system: no steps implemented.</text>
+
+    <text x="40" y="521" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">Terminal</text>
+    <text x="56" y="539" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#eeeeec">APT packages</text>
+    <text x="72" y="557" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#34e2e2">› Installing from APT: vim zsh</text>
+    <g>
+      <text x="72" y="575" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1">Get:1 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]</text>
+      <text x="72" y="593" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1">Get:2 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]</text>
+      <text x="72" y="611" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1">…</text>
+      <text x="72" y="629" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1">Reading package lists…</text>
+      <text x="72" y="647" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1">The following NEW packages will be installed:</text>
+      <text x="88" y="665" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1">… vim vim-common vim-runtime zsh zsh-common</text>
+      <text x="72" y="683" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1">…</text>
+    </g>
+    <text x="72" y="701" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#8ae234">✓ Ready</text>
+    <text x="56" y="719" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#eeeeec">Starship</text>
+    <text x="72" y="737" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#8ae234">✓ Version 1.27.0 verified</text>
+    <text x="56" y="755" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#eeeeec">Antidote</text>
+    <g>
+      <text x="72" y="773" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1">Note: switching to 'db7fc72fe4def06248893584f43857c0858a7a3e'.</text>
+      <text x="72" y="791" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1">…</text>
+      <text x="72" y="809" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1"># antidote cloning zsh-users/zsh-completions…</text>
+      <text x="72" y="827" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1"># antidote cloning zsh-users/zsh-autosuggestions…</text>
+      <text x="72" y="845" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1"># antidote cloning zsh-users/zsh-history-substring-search…</text>
+      <text x="72" y="863" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#b6a5b1"># antidote cloning zsh-users/zsh-syntax-highlighting…</text>
+    </g>
+    <text x="72" y="881" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#8ae234">✓ Antidote and Zsh plugins ready</text>
+
+    <text x="24" y="917" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#8ae234">✓ Installation complete.</text>
+    <text x="24" y="953" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">── Configuration ────────────────────────────</text>
+    <text x="40" y="989" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">Terminal</text>
+    <text x="56" y="1007" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#eeeeec">Zsh</text>
+    <text x="72" y="1025" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#8ae234">✓ Zsh configured</text>
+    <text x="56" y="1043" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#eeeeec">Starship</text>
+    <text x="72" y="1061" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#8ae234">✓ Starship configured</text>
+    <text x="24" y="1097" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#8ae234">✓ Configuration complete.</text>
+
+    <text x="24" y="1133" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">── Finalization ────────────────────────────</text>
+    <text x="24" y="1169" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#34e2e2">› Opening the configured Zsh environment. Use exit to return to the previous shell.</text>
+
+    <g aria-label="Starship prompt">
+      <path d="M24 1215v-11a4 4 0 0 1 4-4h822a4 4 0 0 1 4 4v4 M24 1215a4 4 0 0 0 4 4h7" fill="none" stroke="#8fa6bf" />
+      <path d="M45 1191h25v18H45a9 9 0 0 1 0-18Z" fill="#697a91" />
+      <path d="M61 1191h60l6 9-6 9H61l6-9Z" fill="#5279c7" />
+      <path d="M121 1191h6l6 9-6 9h-6l6-9Z" fill="#82c9a0" />
+      <circle cx="52" cy="1200" r="3" fill="none" stroke="#20242d" />
+      <path d="M76 1197h4l2 2h5v6H76Z" fill="#20242d" />
+      <text x="103" y="1205" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#15191f">~</text>
+      <path d="M839 1209h6l-6 9 6 9h-6l-6-9Z" fill="#f2cb6b" />
+      <path d="M845 1209h6l-6 9 6 9h-6l-6-9Z" fill="#5279c7" />
+      <path d="M851 1209h13a9 9 0 0 1 0 18h-13l-6-9Z" fill="#15191f" />
+      <path d="M853 1218l3 3 6-7" fill="none" stroke="#82c9a0" stroke-width="1.7" />
+      <rect x="46" y="1212" width="6" height="14" fill="none" stroke="#f2cb6b" />
+    </g>
   </g>
 </svg>
