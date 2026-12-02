@@ -13,6 +13,7 @@ main() {
       printf '%s\n' 'system (no steps yet) - System administration and protection'
       ;;
     install)
+      print_message title 'System' 1
       print_message info 'system: no steps implemented.' 1
       ;;
     configure|finish)

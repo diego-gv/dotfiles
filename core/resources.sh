@@ -10,8 +10,8 @@ resource_state_directory() {
 }
 
 print_backup_notice() {
-  print_message info 'Existing configuration files are backed up before replacement.'
-  print_message info "Backup location: $(resource_state_directory)/<resource>/$CORE_RESOURCE_BACKUP_NAME"
+  print_message notice 'Existing configuration files are backed up before replacement.'
+  print_message notice "Backup location: $(resource_state_directory)/<resource>/$CORE_RESOURCE_BACKUP_NAME"
 }
 
 initialize_resources() {

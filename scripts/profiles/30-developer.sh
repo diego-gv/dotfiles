@@ -13,6 +13,7 @@ main() {
       printf '%s\n' 'developer (no steps yet) - Development tools'
       ;;
     install)
+      print_message title 'Developer' 1
       print_message info 'developer: no steps implemented.' 1
       ;;
     configure|finish)

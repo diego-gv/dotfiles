@@ -51,7 +51,7 @@ install_antidote() {
     return
   fi
 
-  run_command env GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 --branch "$ANTIDOTE_RELEASE" \
+  run_command --indent env GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 --branch "$ANTIDOTE_RELEASE" \
     "$ANTIDOTE_URL" "$download"
   verify_checkout "$download"
   mv -T -- "$download" "$checkout"
@@ -66,9 +66,11 @@ generate_loader() {
   local candidate="$ANTIDOTE_TEMP_DIR/$list_name.zsh"
 
   # Antidote lee la lista por la entrada estándar y escribe el código de carga por la salida estándar.
-  ANTIDOTE_HOME="$data_dir/bundles" GIT_TERMINAL_PROMPT=0 \
-    zsh -dfc 'source "$1" && antidote bundle' antidote "$antidote_script" \
-    <"$plugin_list" >"$candidate"
+  # Los argumentos posicionales se expanden dentro de Zsh.
+  # shellcheck disable=SC2016
+  run_command --indent env ANTIDOTE_HOME="$data_dir/bundles" GIT_TERMINAL_PROMPT=0 \
+    zsh -dfc 'source "$1" && antidote bundle >"$2"' antidote "$antidote_script" "$candidate" \
+    <"$plugin_list"
 
   if [[ ! -s "$candidate" ]]; then
     exit_with_error 1 "Antidote generated an empty loader for $list_name.txt"

@@ -13,6 +13,7 @@ main() {
       printf '%s\n' 'agents (no steps yet) - Agent tools and configuration'
       ;;
     install)
+      print_message title 'Agents' 1
       print_message info 'agents: no steps implemented.' 1
       ;;
     configure|finish)

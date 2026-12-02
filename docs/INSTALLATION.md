@@ -58,10 +58,13 @@ los éxitos, verde; los avisos, amarillo; y los errores, rojo y negrita.
 La sangría organiza los mensajes y los símbolos distinguen información (`›`),
 éxito (`✓`), aviso (`!`) y error (`✗`), también sin color.
 Avisos y errores se emiten por la salida de errores; los demás mensajes, por la salida estándar.
-La salida de los comandos se muestra con intensidad tenue, incluidos sus diagnósticos.
-El color no modifica el resultado de los comandos ni oculta su salida.
-Los separadores distinguen las secciones de perfiles, instalación y configuración.
-Cada componente muestra sus mensajes en las fases que requieren su intervención.
+La salida de los comandos se muestra con intensidad tenue cuando hay color.
+Durante la instalación y la configuración, los comandos de los componentes
+muestran su salida y sus diagnósticos juntos, con la sangría del componente.
+Los separadores distinguen las secciones de perfiles, instalación, configuración
+y finalización. Cada perfil anuncia su nombre al instalarse, aunque aún no tenga
+pasos. Una línea en blanco separa los mensajes de cierre de instalación y
+configuración de la salida anterior.
 Los paquetes APT del perfil se instalan en conjunto: se actualizan los índices
 y se instalan los que falten. Cuando todos están instalados, se omiten ambos
 comandos APT.
@@ -74,8 +77,8 @@ paquetes adicionales para el menú. Aparecen los perfiles disponibles en el orde
 del [catálogo](COMPONENTS.md#perfiles). `--all` usa el mismo orden y las selecciones
 explícitas con `--profile` siguen el orden de los argumentos.
 Cada etiqueta describe el propósito del perfil y señala si aún no tiene pasos.
-El foco se resalta en cian y las opciones marcadas, en verde cuando pierden el
-foco. El puntero y las casillas también distinguen ambos estados sin color.
+El foco se resalta en cian y las opciones marcadas se muestran en magenta.
+El puntero y las casillas también distinguen ambos estados sin color.
 
 - Flechas arriba/abajo: mover el indicador entre opciones.
 - Espacio: marcar o desmarcar.
@@ -107,7 +110,7 @@ bash install.sh --non-interactive --all --yes
 ```
 
 Cancelar devuelve `3`; aceptar el menú sin seleccionar devuelve `2`.
-Antes de instalar, incluso con `--yes`, se indica que los archivos de
+Antes de instalar, incluso con `--yes`, un aviso naranja indica que los archivos de
 configuración que necesiten reemplazo se respaldan y se muestra la ruta
 `${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/v1/<recurso>/original`.
 Seleccionar solo perfiles sin pasos no solicita sudo ni modifica el sistema.
@@ -142,7 +145,7 @@ Al seleccionar `terminal`, la configuración del entorno interactivo realiza est
   disponibles. Abrir la shell no descarga plugins.
 - Establece Zsh como shell predeterminada del usuario mediante `chsh`, usando
   privilegios solo para ese comando. Conserva la shell anterior en el registro.
-- En modo interactivo abre Zsh al terminar. `exit` vuelve a la shell desde la que
+- En la sección de finalización, el modo interactivo abre Zsh. `exit` vuelve a la shell desde la que
   se lanzó el instalador; el proceso padre no puede sustituirse desde el instalador.
   En modo no interactivo no abre ninguna shell.
 

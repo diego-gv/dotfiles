@@ -46,13 +46,17 @@ main() {
   case "${1:-}" in
     info) printf '%s\n' 'terminal - Shell, prompt and command-line tools' ;;
     install|configure)
+      if [[ "$1" == configure ]]; then
+        printf '\n'
+      fi
       print_message title 'Terminal' 1
       run_terminal_phase "$1" "$non_interactive"
-      printf '\n'
       ;;
     verify) run_component starship verify ;;
     update|uninstall) exit_with_error 2 "action is not implemented: $1" ;;
     finish)
+      print_section 'Finalization'
+      printf '\n'
       if "$non_interactive"; then
         print_message info 'Open a new Zsh session to use the configured environment.'
       else

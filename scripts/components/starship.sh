@@ -69,9 +69,9 @@ install_starship() {
   archive="$STARSHIP_TEMP_DIR/starship.tar.gz"
 
   if command -v curl >/dev/null; then
-    run_command curl --proto '=https' --proto-redir '=https' -fsSL "$STARSHIP_URL" -o "$archive"
+    run_command --indent curl --proto '=https' --proto-redir '=https' -fsSL "$STARSHIP_URL" -o "$archive"
   elif command -v wget >/dev/null; then
-    run_command wget --https-only -qO "$archive" "$STARSHIP_URL"
+    run_command --indent wget --https-only -qO "$archive" "$STARSHIP_URL"
   else
     exit_with_error 4 'curl or wget is required to download Starship'
   fi
@@ -81,7 +81,7 @@ install_starship() {
     exit_with_error 5 'Starship archive checksum does not match; nothing was installed'
   fi
 
-  run_command tar -xzf "$archive" -C "$STARSHIP_TEMP_DIR" starship
+  run_command --indent tar -xzf "$archive" -C "$STARSHIP_TEMP_DIR" starship
   run_as_root install -m 755 -T "$STARSHIP_TEMP_DIR/starship" "$STARSHIP_DESTINATION"
 }
 

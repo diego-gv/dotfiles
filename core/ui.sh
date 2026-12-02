@@ -25,6 +25,10 @@ print_message() {
       style='36'
       prefix='› '
       ;;
+    notice)
+      style='38;5;208'
+      prefix='› '
+      ;;
     success)
       style='32'
       prefix='✓ '
@@ -57,23 +61,26 @@ print_message() {
 print_section() {
   printf '\n'
   print_message title "── $1 ────────────────────────────"
-  printf '\n'
 }
 
 run_command() {
   local exit_code=0
+  local reset=''
 
-  if [[ ! -t 1 || -n "${NO_COLOR+x}" ]]; then
-    "$@"
-    return
+  if [[ -t 1 && -z "${NO_COLOR+x}" ]]; then
+    printf '\033[2m'
+    reset=$'\033[0m'
   fi
 
-  # Mantiene el comando conectado a la terminal, sin tuberías ni almacenamiento intermedio de salida.
-  printf '\033[2m'
-  # Captura el fallo para restablecer el formato antes de devolver el código del comando.
-  "$@" || exit_code=$?
-  printf '\033[0m'
+  if [[ "$1" == --indent ]]; then
+    shift
+    # Los ejecutables activan pipefail para conservar el estado si falla el comando.
+    "$@" 2>&1 | sed -u 's/^/      /' || exit_code=$?
+  else
+    "$@" || exit_code=$?
+  fi
 
+  printf '%s' "$reset"
   return "$exit_code"
 }
 
@@ -126,7 +133,7 @@ select_options() {
 
   if [[ -z "${NO_COLOR+x}" ]]; then
     focus_color=$'\033[1;36m'
-    selected_color=$'\033[32m'
+    selected_color=$'\033[95m'
     reset=$'\033[0m'
   fi
 
@@ -146,13 +153,13 @@ select_options() {
       pointer=' '
       checkbox=' '
       color=''
-      if [[ "${selected[index]}" == true ]]; then
-        checkbox='x'
-        color="$selected_color"
-      fi
       if (( index == cursor )); then
         pointer='>'
         color="$focus_color"
+      fi
+      if [[ "${selected[index]}" == true ]]; then
+        checkbox='x'
+        color="$selected_color"
       fi
       label="${options[index]}"
       if (( ${#label} > max_label )); then

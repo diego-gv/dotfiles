@@ -13,6 +13,7 @@ main() {
       printf '%s\n' 'desktop (no steps yet) - Desktop applications and configuration'
       ;;
     install)
+      print_message title 'Desktop' 1
       print_message info 'desktop: no steps implemented.' 1
       ;;
     configure|finish)

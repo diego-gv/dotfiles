@@ -41,9 +41,9 @@ check_installation_environment() {
 
 run_as_root() {
   if (( EUID == 0 )); then
-    run_command "$@"
+    run_command --indent "$@"
   else
-    run_command sudo -n -- "$@"
+    run_command --indent sudo -n -- "$@"
   fi
 }
 

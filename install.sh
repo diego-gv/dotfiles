@@ -142,9 +142,7 @@ select_profiles() {
     options+=("$(run_profile "$profile" info)")
   done
 
-  print_message info 'Up/Down: move · Space: toggle'
-  print_message info 'Enter: continue · Esc/q: cancel'
-  printf '\n'
+  printf '↑/↓: move | Space: toggle | ↵: continue | Esc/q: cancel\n\n'
 
   select_options "${options[@]}" || status=$?
   case "$status" in
@@ -195,6 +193,9 @@ run_selected_profiles() {
   local profile
 
   for profile in "${INSTALLER_SELECTED_PROFILES[@]}"; do
+    if [[ "$action" == install ]]; then
+      printf '\n'
+    fi
     run_profile "$profile" "$action"
   done
 }
@@ -212,6 +213,7 @@ main() {
   check_installation_environment
   print_header
   print_section 'Profiles'
+  printf '\n'
 
   if (( ${#INSTALLER_SELECTED_PROFILES[@]} == 0 )); then
     select_profiles
@@ -220,10 +222,12 @@ main() {
   confirm_installation
   print_section 'Installation'
   run_selected_profiles install
+  printf '\n'
   print_message success 'Installation complete.'
 
   print_section 'Configuration'
   run_selected_profiles configure
+  printf '\n'
   print_message success 'Configuration complete.'
 
   run_selected_profiles finish
