@@ -23,8 +23,9 @@ y se omiten, sin instalar nada ni solicitar sudo por ellos.
 | `agents` | Herramientas y configuración de agentes. |
 
 La tabla de [software por perfil](#software-por-perfil) indica las herramientas,
-sus métodos y su estado de implementación. Seleccionar un perfil no implica
-instalar sus componentes planificados.
+sus métodos y su estado de implementación. Los complementos de esas herramientas
+figuran en [Plugins y extensiones](#plugins-y-extensiones). Seleccionar un perfil
+no implica instalar sus componentes planificados.
 
 ## Instalaciones fuera de perfiles
 
@@ -61,6 +62,7 @@ parte del componente, no son componentes separados.
 | --- | --- | --- | --- | :---: | --- |
 | `system` | Timeshift | APT de Ubuntu | Instantáneas del sistema. | | Definir comportamiento de actualización sin Timeshift. |
 | `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | APT de Ubuntu | Shell interactiva; configuración enlazada, con respaldo y cambio de shell predeterminada. | ✅ | |
+| `terminal` | [Antidote](../scripts/components/antidote.sh) | Git oficial, versión y commit fijados | Gestor de plugins de Zsh. Prepara la carga durante la instalación. | ✅ | |
 | `terminal` | Oh My Zsh | Instalador oficial con versión fijada | Marco de configuración de Zsh. | | Archivos de configuración compartidos. |
 | `terminal` | [Starship](../scripts/components/starship.sh) | [Binario oficial](https://github.com/starship/starship/releases) `x86_64-unknown-linux-musl`, con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Fuente Nerd Font, todavía no instalada. |
 | `terminal` | [Vim](../scripts/components/vim.sh) (`vim`) | APT de Ubuntu | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
@@ -71,7 +73,6 @@ parte del componente, no son componentes separados.
 | `terminal` | MesloLGS Nerd Font | Versión publicada de Nerd Fonts | Fuente para terminal y prompt. | | Configuración de la fuente. |
 | `developer` | Docker Engine (`docker-ce`) | Repositorio oficial de Docker | Motor de contenedores. | | |
 | `developer` | Docker CLI (`docker-ce-cli`) | Repositorio oficial de Docker | Cliente de Docker. | | |
-| `developer` | Complemento de Docker Compose | Repositorio oficial de Docker | Orquestación de contenedores. | | |
 | `developer` | VS Code (`code`) | Repositorio oficial de Microsoft | Editor de código. | | Ajustes y extensiones manuales. |
 | `developer` | Postman | Por decidir | Herramienta para trabajar con APIs. | | Confirmar método oficial. |
 | `developer` | Mise | Por decidir | Gestor de versiones y herramientas. | | Decidir adopción y método. |
@@ -91,6 +92,20 @@ por decidir. La configuración compartida y las habilidades de agentes pertenece
 `agents`. Las fuentes externas deben utilizar versiones identificadas y
 verificación conforme a la documentación oficial, sin ejecutar instaladores
 remotos sin trazabilidad.
+
+## Plugins y extensiones
+
+Cada complemento se asocia a su componente principal y al perfil de ese
+componente. La columna «Estado» sigue la misma convención que la tabla de
+[software por perfil](#software-por-perfil).
+
+| Componente principal | Plugin o extensión | Método previsto | Descripción | Estado |
+| --- | --- | --- | --- | :---: |
+| Zsh | [zsh-autosuggestions](../config/zsh/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Sugiere comandos del historial mientras se escribe. | ✅ |
+| Zsh | [zsh-syntax-highlighting](../config/zsh/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Resalta la sintaxis de los comandos al escribir. | ✅ |
+| Zsh | [zsh-history-substring-search](../config/zsh/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Busca fragmentos en el historial con las flechas arriba y abajo. | ✅ |
+| Zsh | [zsh-completions](../config/zsh/plugins-pre-compinit.txt) | Antidote, commit fijado del repositorio oficial | Amplía el completado con Tab a más herramientas. | ✅ |
+| Docker CLI | Complemento de Docker Compose | Repositorio oficial de Docker | Orquestación de contenedores. | |
 
 ## Dependencias y software sin perfil
 
@@ -128,8 +143,12 @@ explica su estado y métodos; no se interpreta como configuración ejecutable.
 
 ## Decisiones de componentes
 
-**Actual — Zsh:** [configuración básica](../config/zsh/zshrc) sin plugins
-ni Oh My Zsh. Activa Starship si está disponible. Define historial persistente de hasta
+**Actual — Zsh:** [configuración compartida](../config/zsh/zshrc) con carga de
+definiciones de completado antes de `compinit` y del resto de plugins después de
+inicializar el prompt, si existen los archivos generados por Antidote.
+El resaltado se carga justo antes de la búsqueda por
+fragmento, como requiere ese plugin. Los ajustes locales pueden cambiar los atajos.
+Activa Starship si está disponible. Define historial persistente de hasta
 10 000 entradas, sin duplicados ni comandos precedidos por un espacio;
 completado nativo y atajos Emacs; si Starship no está disponible, utiliza un
 prompt con usuario, equipo y directorio.
@@ -139,7 +158,7 @@ Permite cambiar de directorio escribiendo su ruta y conserva los directorios
 visitados en la pila de Zsh.
 
 Define Vim como `EDITOR` por defecto y respeta un valor previo.
-El archivo de Zsh reserva apartados para alias, funciones y plugins.
+El archivo de Zsh reserva apartados para alias y funciones.
 
 Carga `~/.secrets.local` si es legible y después `~/.zshrc.local`, que permite
 sobrescribir los valores compartidos. Ambos son archivos opcionales de código

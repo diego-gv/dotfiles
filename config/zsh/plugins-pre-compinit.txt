@@ -1,0 +1,2 @@
+# zsh-completions 0.36.0. Añade definiciones a fpath antes de compinit.
+zsh-users/zsh-completions pin:28c5bdcaf81bb89e56d0df8267d822c3b8aed9e0 kind:fpath path:src

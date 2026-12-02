@@ -74,9 +74,10 @@ técnicas sin perfil. Indicar nombre del paquete, origen, responsable y condici�
 
 Las tablas del catálogo son la fuente documental de las herramientas de cada
 perfil, sus métodos y su estado. La tabla de perfiles describe únicamente sus
-responsabilidades. Los demás apartados y guías enlazan las tablas sin repetir
-el inventario; el texto adicional se reserva para contratos, condiciones y
-decisiones que no estén ya recogidos en ellas.
+responsabilidades. Los plugins y extensiones figuran en una tabla propia que
+indica el componente al que pertenecen. Los demás apartados y guías enlazan
+las tablas sin repetir el inventario; el texto adicional se reserva para
+contratos, condiciones y decisiones que no estén ya recogidos en ellas.
 
 - No retirar una entrada por mover su instalación a otro script o fuera de un perfil.
 - Diferenciar instalado, requerido previamente y planificado.

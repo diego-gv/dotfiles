@@ -1,4 +1,4 @@
-# Configuración interactiva de Zsh sin plugins, con Starship si está instalado.
+# Configuración interactiva de Zsh con carga opcional de plugins y Starship.
 # vim: set filetype=zsh foldmethod=marker:
 
 # Entorno {{{1
@@ -42,6 +42,11 @@ if [[ -n "${LS_COLORS:-}" ]]; then
   zstyle ':completion:*' list-colors "${(@s.:.)LS_COLORS}"
 fi
 
+# Antidote añade las definiciones a fpath antes de que compinit las registre.
+if [[ -r "${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/antidote/plugins-pre-compinit.zsh" ]]; then
+  source "${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/antidote/plugins-pre-compinit.zsh"
+fi
+
 # Prepara la carga de compinit: -U evita expandir alias y -z usa el estilo de carga Zsh.
 autoload -Uz compinit
 # Inicializa el completado y crea o reutiliza ~/.zcompdump para acelerar otros arranques.
@@ -53,9 +58,6 @@ compinit
 # Funciones {{{1
 # Reservado para funciones compartidas; las personales van en ~/.zshrc.local.
 
-# Plugins {{{1
-# No se carga ningún plugin por ahora; su carga irá después de compinit.
-
 # Prompt {{{1
 # Permite usar la shell incluso cuando Starship no está instalado.
 PROMPT='%n@%m %~ %# '
@@ -63,6 +65,20 @@ PROMPT='%n@%m %~ %# '
 if command -v starship >/dev/null 2>&1; then
   export STARSHIP_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/starship/starship.toml"
   eval "$(starship init zsh)"
+fi
+
+# Plugins {{{1
+# El instalador genera este archivo con Antidote; abrir Zsh no requiere red.
+if [[ -r "${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/antidote/plugins-post-compinit.zsh" ]]; then
+  source "${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/antidote/plugins-post-compinit.zsh"
+fi
+
+# Las flechas pueden enviar secuencias distintas según el modo del emulador.
+if (( $+widgets[history-substring-search-up] && $+widgets[history-substring-search-down] )); then
+  bindkey '^[[A' history-substring-search-up
+  bindkey '^[[B' history-substring-search-down
+  bindkey '^[OA' history-substring-search-up
+  bindkey '^[OB' history-substring-search-down
 fi
 
 # Secretos {{{1

@@ -127,6 +127,9 @@ Al seleccionar `terminal`, la configuración del entorno interactivo realiza est
 - Enlaza `~/.zshrc` con `config/zsh/zshrc` del clon.
 - Enlaza `${XDG_CONFIG_HOME:-$HOME/.config}/starship/starship.toml` con la
   configuración versionada de Starship. La configuración de Zsh activa el prompt.
+- Prepara los plugins de Zsh en `${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/antidote`.
+  Zsh carga `plugins-pre-compinit.zsh` y `plugins-post-compinit.zsh` cuando están
+  disponibles. Abrir la shell no descarga plugins.
 - Establece Zsh como shell predeterminada del usuario mediante `chsh`, usando
   privilegios solo para ese comando. Conserva la shell anterior en el registro.
 - En modo interactivo abre Zsh al terminar. `exit` vuelve a la shell desde la que
@@ -180,6 +183,13 @@ las acciones completadas, los respaldos y los metadatos para inspección.
 La desinstalación y restauración automáticas siguen pendientes. Los directorios
 contenedores creados no se registran para su eliminación; tampoco se eliminan
 directorios existentes. No se permite usar el propio archivo versionado como destino.
+
+Para actualizar un plugin compartido, se revisa el cambio de commit en la
+[lista anterior a `compinit`](../config/zsh/plugins-pre-compinit.txt) o en la
+[lista posterior a `compinit`](../config/zsh/plugins-post-compinit.txt). Para actualizar Antidote, se cambia
+la versión y el commit fijados en su [componente](../scripts/components/antidote.sh).
+Tras actualizar el clon, vuelve a ejecutar `bash install.sh --profile terminal`
+para aplicar esas referencias. Las copias del gestor de versiones anteriores se conservan.
 
 ## Revisión manual de Zsh
 

@@ -84,8 +84,15 @@ para preparar cada escenario dentro de un contenedor desechable y ejecutar
   propio archivo fuente como destino; no deben sobrescribirse.
 - Bloqueo concurrente y recuperación de una configuración interrumpida después
   de respaldar el original, según el [contrato](INSTALLATION.md#configuración-y-entrada-en-zsh).
-- Arranque de Zsh con Starship sin plugins, completado, atajos, persistencia del
-  historial y navegación; Vim como editor por defecto, respetando un `EDITOR` previo.
+- Arranque de Zsh con Starship, completado, atajos, persistencia del historial y
+  navegación; Vim como editor por defecto, respetando un `EDITOR` previo.
+- Sugerencias de `zsh-autosuggestions` al escribir el comienzo de un comando del
+  historial. Comprobar que aparecen también al abrir otra shell sin red.
+- Resaltado al escribir un comando inexistente y búsqueda con arriba y abajo al
+  escribir un fragmento que aparezca en varios comandos del historial.
+- Completado de opciones con Tab para una herramienta cubierta por `zsh-completions`.
+  Por ejemplo, con `pre-commit` disponible, escribir `pre-commit run --show-d` y
+  pulsar Tab para completar `--show-diff-on-failure`.
 - Carga opcional de `~/.secrets.local` y después de `~/.zshrc.local`, usando
   valores de prueba sin credenciales reales.
 

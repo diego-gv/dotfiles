@@ -17,7 +17,7 @@ profile_components() {
     terminal)
       # Solo los componentes con configuración propia participan en esa fase.
       # shellcheck disable=SC2034
-      PROFILE_COMPONENTS=(vim zsh starship)
+      PROFILE_COMPONENTS=(vim zsh starship antidote)
       # shellcheck disable=SC2034
       PROFILE_CONFIGURATION_COMPONENTS=(zsh starship)
       ;;
