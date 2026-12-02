@@ -8,5 +8,11 @@ RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
 
+ENV HISTFILE=/root/.bash_history \
+    HISTSIZE=1000 \
+    HISTFILESIZE=2000
+
+RUN /bin/bash -c "set -o history && history -s 'bash /workspace/install.sh --yes' && history -a"
+
 COPY entrypoint.sh /usr/local/bin/entrypoint
 ENTRYPOINT ["bash", "/usr/local/bin/entrypoint"]

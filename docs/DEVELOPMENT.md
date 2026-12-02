@@ -39,6 +39,8 @@ make test
 | `make shell` | Abre Bash en la imagen para diagnóstico manual, sin ejecutar el punto de entrada. |
 
 El [Makefile](../Makefile) mantiene los comandos concretos.
+En la shell de Docker, la flecha arriba recupera del historial el comando
+`bash /workspace/install.sh --yes` para probar el instalador.
 La copia de trabajo se monta en `/workspace` en solo lectura y el contexto de construcción
 se limita a `.docker/` para reutilizar las capas de dependencias.
 
