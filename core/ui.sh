@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Presentación en terminal. Solo para importar; sin dependencias, manejadores de señales ni opciones de Bash.
+# Presentación en terminal. Solo para importar; sin manejadores de señales ni opciones de Bash.
 
 CORE_SELECTED_OPTIONS=()
 
@@ -112,7 +112,8 @@ select_options() {
   local pointer
   local checkbox
   local key
-  local sequence
+  local size columns=80 max_label label
+  local color focus_color='' selected_color='' reset=''
 
   CORE_SELECTED_OPTIONS=()
 
@@ -123,6 +124,19 @@ select_options() {
     return 2
   fi
 
+  if [[ -z "${NO_COLOR+x}" ]]; then
+    focus_color=$'\033[1;36m'
+    selected_color=$'\033[32m'
+    reset=$'\033[0m'
+  fi
+
+  size="$(stty size 2>/dev/null)" || size=''
+  if [[ "${size#* }" =~ ^[1-9][0-9]+$ ]] && (( ${size#* } > 12 )); then
+    columns="${size#* }"
+  fi
+  # Reservamos ocho columnas para el cursor y la casilla y una para evitar saltos de línea.
+  max_label=$((columns - 9))
+
   for index in "${!options[@]}"; do
     selected[index]=false
   done
@@ -131,13 +145,20 @@ select_options() {
     for index in "${!options[@]}"; do
       pointer=' '
       checkbox=' '
-      if (( index == cursor )); then
-        pointer='>'
-      fi
+      color=''
       if [[ "${selected[index]}" == true ]]; then
         checkbox='x'
+        color="$selected_color"
       fi
-      printf '  %s [%s] %s\n' "$pointer" "$checkbox" "${options[index]}"
+      if (( index == cursor )); then
+        pointer='>'
+        color="$focus_color"
+      fi
+      label="${options[index]}"
+      if (( ${#label} > max_label )); then
+        label="${label:0:max_label-3}..."
+      fi
+      printf '\033[2K%s  %s [%s] %s%s\n' "$color" "$pointer" "$checkbox" "$label" "${color:+$reset}"
     done
 
     # read restaura la terminal; no necesita modo de entrada sin procesar ni un manejador de limpieza.
@@ -148,10 +169,9 @@ select_options() {
     # Las flechas envían ESC seguido de [A/[B (u OA/OB en modo de aplicación).
     # El tiempo límite permite cancelar con Escape sin esperar más caracteres.
     if [[ "$key" == $'\033' ]]; then
-      if ! IFS= read -rsn2 -t 0.1 sequence; then
+      if ! IFS= read -rsn2 -t 0.1 key; then
         return 3
       fi
-      key="$sequence"
     fi
 
     case "$key" in

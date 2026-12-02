@@ -12,9 +12,7 @@ exit_with_error() {
 }
 
 report_error() {
-  local line_number="$1"
-
-  exit_with_error 1 "operation failed at line $line_number"
+  exit_with_error 1 "operation failed at line $1"
 }
 
 require_commands() {

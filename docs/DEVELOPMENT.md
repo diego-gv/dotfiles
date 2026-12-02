@@ -72,12 +72,12 @@ los recursos del sistema ni de otros métodos de instalación.
 
 ## Revisión manual
 
-Para revisar menús, mensajes y confirmación, ejecutar `make run` o el
+Para revisar el menú, el aviso de respaldo y la confirmación, ejecutar `make run` o el
 [instalador](INSTALLATION.md#instalación-desde-la-copia-de-trabajo) en un entorno soportado.
-Cancelar antes de confirmar el plan si solo se quiere revisar la interfaz.
+Cancelar antes de confirmar la instalación si solo se quiere revisar la interfaz.
 No se automatiza la interacción con la terminal.
 
-Los argumentos inválidos, los perfiles vacíos, la importación de módulos y los
+Los argumentos inválidos, los perfiles sin pasos, la importación de módulos y los
 conflictos con binarios preexistentes tampoco se prueban en el punto de entrada.
 La apertura interactiva final de Zsh se revisa manualmente con `make run`;
 `make test` usa el modo no interactivo para poder terminar.

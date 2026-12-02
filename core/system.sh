@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Operaciones de plataforma y privilegios compartidas por el instalador y los componentes.
+# Operaciones de plataforma, privilegios e instalación de paquetes APT.
 # Requiere core/common.sh. Importarlo no autoriza sudo ni registra manejadores.
 
 CORE_SUDO_KEEPER_PID=''
@@ -26,13 +26,62 @@ require_supported_platform() {
   fi
 }
 
+check_installation_environment() {
+  local name
+
+  require_supported_platform
+  require_commands git
+  for name in XDG_CONFIG_HOME XDG_DATA_HOME XDG_STATE_HOME; do
+    case "${!name:-}" in
+      ''|/*) ;;
+      *) exit_with_error 4 "$name must be absolute" ;;
+    esac
+  done
+}
+
 run_as_root() {
   if (( EUID == 0 )); then
     run_command "$@"
   else
-    require_commands sudo
     run_command sudo -n -- "$@"
   fi
+}
+
+apt_package_is_installed() {
+  local status
+
+  # dpkg puede conservar registros de paquetes desinstalados.
+  if ! status="$(dpkg-query --show --showformat='${db:Status-Status}' -- "$1" 2>/dev/null)"; then
+    return 1
+  fi
+  [[ "$status" == installed ]]
+}
+
+install_apt_packages() {
+  local package
+  local missing=()
+
+  for package in "$@"; do
+    if ! apt_package_is_installed "$package"; then
+      missing+=("$package")
+    fi
+  done
+
+  if (( ${#missing[@]} == 0 )); then
+    print_message info 'All APT packages are already installed' 3
+    return
+  fi
+
+  print_message info "Installing from APT: ${missing[*]}" 3
+  run_as_root apt-get update
+  run_as_root env DEBIAN_FRONTEND=noninteractive \
+    apt-get install -y --no-install-recommends -- "${missing[@]}"
+
+  for package in "${missing[@]}"; do
+    if ! apt_package_is_installed "$package"; then
+      exit_with_error 1 "APT package verification failed: $package"
+    fi
+  done
 }
 
 authorize_sudo() {
@@ -54,12 +103,7 @@ authorize_sudo() {
     fi
   fi
 
-  # Varios perfiles pueden solicitar autorización; comparten una única tarea de renovación activa.
-  if [[ -n "$CORE_SUDO_KEEPER_PID" ]] && kill -0 "$CORE_SUDO_KEEPER_PID" 2>/dev/null; then
-    return
-  fi
-
-  # Renueva la autorización durante instalaciones largas; esta tarea nunca pregunta.
+  # El perfil inicia una renovación por fase; la tarea nunca pregunta.
   (
     while sleep 30; do
       if ! sudo -n -v; then

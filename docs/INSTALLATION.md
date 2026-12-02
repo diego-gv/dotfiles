@@ -45,8 +45,11 @@ Los perfiles y las opciones de automatización pertenecen al instalador.
 El [inicio rápido del README](../README.md#opción-2-clonar-y-ejecutar-manualmente) muestra cómo obtener la
 copia de trabajo y ejecutar el instalador. Esta sección define sus requisitos y opciones.
 
-El instalador comprueba la plataforma y la disponibilidad de Git y APT/dpkg.
-Estas precondiciones son obligatorias, no un perfil seleccionable.
+El instalador comprueba una vez la plataforma mediante `dpkg`, la disponibilidad
+de Git y las rutas `XDG_CONFIG_HOME`, `XDG_DATA_HOME` y `XDG_STATE_HOME` antes
+de ejecutar perfiles. Los valores XDG no vacíos deben ser absolutos. Cuando
+faltan o están vacíos, se usan las rutas predeterminadas del usuario. Los pasos
+que usan APT comprueban `apt-get` y `dpkg-query` al ejecutarse.
 
 La instalación muestra un logotipo ASCII inspirado en el del README.
 Usa color solo en terminal; definir `NO_COLOR` lo desactiva.
@@ -57,40 +60,45 @@ La sangría organiza los mensajes y los símbolos distinguen información (`›`
 Avisos y errores se emiten por la salida de errores; los demás mensajes, por la salida estándar.
 La salida de los comandos se muestra con intensidad tenue, incluidos sus diagnósticos.
 El color no modifica el resultado de los comandos ni oculta su salida.
-Los separadores distinguen las secciones de perfiles (selección y plan),
-instalación y configuración. Cada perfil agrupa sus componentes con un contador `[actual/total]`,
-calculado desde su lista de componentes y reiniciado en cada perfil.
+Los separadores distinguen las secciones de perfiles, instalación y configuración.
+Cada componente muestra sus mensajes en las fases que requieren su intervención.
+Los paquetes APT del perfil se instalan en conjunto: se actualizan los índices
+y se instalan los que falten. Cuando todos están instalados, se omiten ambos
+comandos APT.
 Los errores conservan el nombre del script como contexto. Tras instalar todos los
-componentes seleccionados, ejecuta sus acciones de configuración.
-Los perfiles sin componentes también usan el formato de aviso en el plan.
+perfiles seleccionados, el instalador les pide que apliquen su configuración.
 
 Sin selección explícita, dibuja las casillas debajo del logotipo en la misma terminal,
 sin cambiar de pantalla ni borrar la salida anterior. No hay preselecciones ni
-paquetes adicionales para el menú. Aparecen los perfiles del
-[catálogo](COMPONENTS.md#perfiles), incluidos los que aún no tienen componentes.
+paquetes adicionales para el menú. Aparecen los perfiles disponibles en el orden
+del [catálogo](COMPONENTS.md#perfiles). `--all` usa el mismo orden y las selecciones
+explícitas con `--profile` siguen el orden de los argumentos.
+Cada etiqueta describe el propósito del perfil y señala si aún no tiene pasos.
+El foco se resalta en cian y las opciones marcadas, en verde cuando pierden el
+foco. El puntero y las casillas también distinguen ambos estados sin color.
 
 - Flechas arriba/abajo: mover el indicador entre opciones.
 - Espacio: marcar o desmarcar.
-- Intro: continuar al plan y su confirmación.
+- Intro: continuar a la confirmación.
 - Escape, `q` o fin de entrada: cancelar.
 
-Requiere una terminal compatible con ANSI, con espacio para mostrar las opciones
-sin que se partan las líneas. `TERM` vacío o `dumb` devuelve `4`; se puede evitar
-el selector mediante los argumentos de selección explícita.
+Requiere una terminal compatible con ANSI. El menú acorta las etiquetas que no
+caben en una fila. `TERM` vacío o `dumb` devuelve `4`; se puede evitar el selector
+mediante los argumentos de selección explícita.
 
 ### Argumentos del instalador
 
 | Opción | Efecto |
 | --- | --- |
 | `--profile NOMBRE` | Selecciona un perfil sin menú. Se puede repetir para combinar perfiles; los duplicados se ejecutan una sola vez. |
-| `--all` | Selecciona todos los perfiles disponibles, incluidos los vacíos. |
+| `--all` | Selecciona todos los perfiles disponibles. |
 | `--non-interactive` | No pregunta; exige selección explícita y `--yes`. |
-| `--yes` | Acepta el plan. |
+| `--yes` | Confirma la instalación sin preguntar. |
 | `--update` | Actualiza el clon sin instalar componentes. No admite otras opciones. |
 | `--help` / `--version` | Muestra ayuda o versión sin requisitos adicionales. |
 
-Un perfil desconocido falla con `2` antes de instalar, incluso si se indicó
-antes otro válido. El antiguo nombre `base` ya no se admite.
+Un perfil desconocido falla con `2` antes de instalar, incluso si se indicó antes
+otro válido. El antiguo nombre `base` ya no se admite.
 
 Ejemplo sin menú ni preguntas:
 
@@ -98,23 +106,25 @@ Ejemplo sin menú ni preguntas:
 bash install.sh --non-interactive --all --yes
 ```
 
-El plan distingue los perfiles con acciones de los que no tienen componentes.
-Estos últimos se omiten con un mensaje; seleccionarlos no instala nada.
 Cancelar devuelve `3`; aceptar el menú sin seleccionar devuelve `2`.
+Antes de instalar, incluso con `--yes`, se indica que los archivos de
+configuración que necesiten reemplazo se respaldan y se muestra la ruta
+`${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/v1/<recurso>/original`.
+Seleccionar solo perfiles sin pasos no solicita sudo ni modifica el sistema.
 La salida muestra el progreso en consola. El registro privado de recursos descrito
 abajo conserva los respaldos y metadatos de configuración; no es un log de ejecución.
 
 ### Privilegios
 
 - El bootstrap autoriza sudo antes de preparar Git.
-- El instalador lo autoriza al ejecutar un perfil con instalaciones implementadas,
-  después de confirmar el plan. Seleccionar solo perfiles vacíos no solicita sudo.
+- Después de confirmar la instalación, cada perfil autoriza sudo en las fases que lo
+  requieren. `terminal` lo hace al instalar paquetes y al configurar la shell.
 - En modo no interactivo se requiere autorización previa o ejecución como administrador.
   El bootstrap, a diferencia del instalador, siempre rechaza la ejecución como administrador.
 - Los comandos privilegiados usan `sudo -n`; nunca preguntan desde un componente.
-- Se renueva la autorización cada 30 segundos y se detiene esa tarea al terminar.
-  El bootstrap detiene su renovación antes de abrir el instalador; este mantiene
-  como máximo una tarea activa, aunque ejecute varios perfiles.
+- Se renueva la autorización cada 30 segundos durante la fase que la necesita.
+  El perfil detiene esa tarea al salir de la fase y el bootstrap detiene la suya
+  antes de abrir el instalador.
   La política local puede impedir reutilizarla: no se garantiza una sola pregunta
   con cualquier configuración de sudo.
 
@@ -141,8 +151,8 @@ de la cuenta. La ejecución directa como administrador configura la cuenta de
 administrador, como en las pruebas; ejecutar mediante `sudo` se rechaza al configurar.
 La configuración requiere `flock`, `getent`, `chsh` y utilidades básicas ya presentes
 en Ubuntu; no instala paquetes adicionales para obtenerlas.
-Los directorios XDG deben ser absolutos. No se admite un `ZDOTDIR` diferente de
-`HOME`, ni configuraciones previas de `zshenv` que redirijan los archivos de inicio.
+No se admite un `ZDOTDIR` diferente de `HOME`, ni configuraciones previas de
+`zshenv` que redirijan los archivos de inicio.
 
 Los archivos existentes y enlaces, incluidos los colgantes, se mueven a un respaldo
 antes de reemplazarlos. Un directorio en el destino bloquea con `5`.

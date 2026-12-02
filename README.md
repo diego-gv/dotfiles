@@ -18,7 +18,8 @@ Este repositorio reúne los scripts con los que preparo mis equipos Ubuntu.
 Aquí dejo por escrito qué herramientas uso y cómo las instalo, para no tener
 que reconstruir el entorno de memoria cada vez que cambio de máquina.
 
-La instalación se organiza por perfiles y muestra un plan antes de empezar.
+La instalación se organiza por perfiles. El menú describe para qué sirve cada
+uno y el instalador avisa dónde guarda los respaldos antes de empezar.
 El clon puede actualizarse entre versiones publicadas, conservando los cambios locales
 compatibles.
 
@@ -59,7 +60,7 @@ El proceso consiste en:
 - Comprobar que el equipo utiliza Ubuntu 26.04 amd64.
 - Preparar los requisitos si faltan y clonar una versión publicada en
   `~/.dotfiles`, mediante el bootstrap de la instalación rápida.
-- Elegir los perfiles desde el menú de la terminal y confirmar el plan.
+- Elegir los perfiles desde el menú de la terminal y confirmar la instalación.
 - Instalar y verificar los componentes seleccionados.
 
 Ejecuta los comandos con tu usuario; se solicitarán privilegios cuando hagan

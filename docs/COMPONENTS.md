@@ -10,17 +10,17 @@ se deben verificar en Ubuntu 26.04 antes de automatizarlos.
 
 ## Perfiles
 
-Todos los perfiles siguientes pueden seleccionarse, incluso combinados.
-Solo se ejecutan los componentes implementados. Los perfiles vacíos se anuncian
-y se omiten, sin instalar nada ni solicitar sudo por ellos.
+El instalador admite los scripts situados directamente en `scripts/profiles/`
+y permite combinarlos. Un perfil sin pasos puede seleccionarse y se omite sin
+modificar el equipo.
 
-| Perfil | Responsabilidad |
-| --- | --- |
-| `system` | Administración y protección del sistema. |
-| `terminal` | Shell, prompt y herramientas de consola. |
-| `developer` | Herramientas de desarrollo. |
-| `desktop` | Aplicaciones y configuración gráfica. |
-| `agents` | Herramientas y configuración de agentes. |
+| Perfil | Responsabilidad | Estado |
+| --- | --- | --- |
+| `system` | Administración y protección del sistema. | Disponible sin pasos |
+| `terminal` | Shell, prompt y herramientas de consola. | Disponible |
+| `developer` | Herramientas de desarrollo. | Disponible sin pasos |
+| `desktop` | Aplicaciones y configuración gráfica. | Disponible sin pasos |
+| `agents` | Herramientas y configuración de agentes. | Disponible sin pasos |
 
 La tabla de [software por perfil](#software-por-perfil) indica las herramientas,
 sus métodos y su estado de implementación. Los complementos de esas herramientas
@@ -61,11 +61,11 @@ parte del componente, no son componentes separados.
 | Perfil | Componente | Método previsto | Descripción | Estado | Pendiente |
 | --- | --- | --- | --- | :---: | --- |
 | `system` | Timeshift | APT de Ubuntu | Instantáneas del sistema. | | Definir comportamiento de actualización sin Timeshift. |
-| `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | APT de Ubuntu | Shell interactiva; configuración enlazada, con respaldo y cambio de shell predeterminada. | ✅ | |
+| `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | [Lote APT de terminal](../scripts/components/packages.sh) | Shell interactiva; configuración enlazada, con respaldo y cambio de shell predeterminada. | ✅ | |
 | `terminal` | [Antidote](../scripts/components/antidote.sh) | Git oficial, versión y commit fijados | Gestor de plugins de Zsh. Prepara la carga durante la instalación. | ✅ | |
 | `terminal` | Oh My Zsh | Instalador oficial con versión fijada | Marco de configuración de Zsh. | | Archivos de configuración compartidos. |
 | `terminal` | [Starship](../scripts/components/starship.sh) | [Binario oficial](https://github.com/starship/starship/releases) `x86_64-unknown-linux-musl`, con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Fuente Nerd Font, todavía no instalada. |
-| `terminal` | [Vim](../scripts/components/vim.sh) (`vim`) | APT de Ubuntu | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
+| `terminal` | Vim (`vim`) | [Lote APT de terminal](../scripts/components/packages.sh) | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
 | `terminal` | fzf | APT de Ubuntu | Búsqueda interactiva. | | Archivos de configuración compartidos. |
 | `terminal` | bat | APT de Ubuntu | Visualización de archivos. | | Archivos de configuración compartidos. |
 | `terminal` | btop | APT de Ubuntu | Monitor de recursos. | | |
@@ -135,11 +135,11 @@ Las herramientas para desarrollar y probar el repositorio se documentan en
 
 ## Definición ejecutable de perfiles
 
-[scripts/profiles.sh](../scripts/profiles.sh) mantiene las listas ordenadas de
-instalación y configuración de cada perfil. Solo los componentes con una acción
-de configuración propia participan en esa fase.
-El instalador usa esa lista para el menú, el plan y la ejecución. El catálogo
-explica su estado y métodos; no se interpreta como configuración ejecutable.
+Los [scripts de perfil](../scripts/profiles/) generan su etiqueta y
+ejecutan sus pasos. Un prefijo opcional de dos dígitos seguido de un guion ordena
+los perfiles. El nombre restante es el identificador, por ejemplo, `20-terminal.sh`
+se selecciona como `terminal`.
+El catálogo explica los métodos y el estado de cada herramienta.
 
 ## Decisiones de componentes
 

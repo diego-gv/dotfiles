@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Instala Antidote y genera los archivos de carga de Zsh en el directorio de datos del usuario.
-# Requiere Ubuntu 26.04 amd64, Git, Zsh, flock y acceso HTTPS a las fuentes oficiales.
+# El instalador comprueba la plataforma y Git. Requiere Zsh, flock y acceso HTTPS.
 # Interfaz interna: antidote.sh install.
 # shellcheck source-path=SCRIPTDIR
 set -Eeuo pipefail
@@ -51,7 +51,6 @@ install_antidote() {
     return
   fi
 
-  print_message info "Downloading Antidote $ANTIDOTE_RELEASE…" 3
   run_command env GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 --branch "$ANTIDOTE_RELEASE" \
     "$ANTIDOTE_URL" "$download"
   verify_checkout "$download"
@@ -80,20 +79,12 @@ generate_loader() {
   fi
 }
 
-main() {
+install_plugins() {
   local data_dir="${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/antidote"
   local checkout="$data_dir/$ANTIDOTE_RELEASE"
   local lock_fd
 
-  if (( $# != 1 )) || [[ "$1" != install ]]; then
-    exit_with_error 2 'usage: antidote.sh install'
-  fi
-
-  require_supported_platform
-  require_commands git zsh flock
-  if [[ "$data_dir" != /* ]]; then
-    exit_with_error 4 'XDG_DATA_HOME must be absolute'
-  fi
+  require_commands zsh flock
   if (( EUID == 0 )) && [[ -n "${SUDO_USER:-}" ]]; then
     exit_with_error 4 'run the installer as the owner of the environment, without sudo'
   fi
@@ -107,7 +98,24 @@ main() {
   install_antidote "$checkout"
   generate_loader "$data_dir" "$checkout" plugins-pre-compinit
   generate_loader "$data_dir" "$checkout" plugins-post-compinit
-  print_message success 'Antidote and Zsh plugins ready' 3
+}
+
+main() {
+  case "${1:-}" in
+    install)
+      print_message subtitle 'Antidote' 2
+      install_plugins
+      print_message success 'Antidote and Zsh plugins ready' 3
+      ;;
+    configure)
+      ;;
+    verify|update|uninstall)
+      exit_with_error 2 "action is not implemented: $1"
+      ;;
+    *)
+      exit_with_error 2 'missing or unknown action'
+      ;;
+  esac
 }
 
 trap 'report_error "$LINENO"' ERR

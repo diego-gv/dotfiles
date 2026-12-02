@@ -2,11 +2,20 @@
 # Registro privado de enlaces y respaldos. Requiere core/common.sh.
 # Cada componente llama initialize_resources antes de modificar recursos de usuario.
 
+readonly CORE_RESOURCE_BACKUP_NAME='original'
 CORE_STATE_DIR=''
-CORE_RESOURCE_LOCK=''
+
+resource_state_directory() {
+  printf '%s\n' "${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/v1"
+}
+
+print_backup_notice() {
+  print_message info 'Existing configuration files are backed up before replacement.'
+  print_message info "Backup location: $(resource_state_directory)/<resource>/$CORE_RESOURCE_BACKUP_NAME"
+}
 
 initialize_resources() {
-  local account_home state_permissions
+  local account_home state_permissions lock_fd
 
   require_commands flock stat mktemp readlink getent
   account_home="$(getent passwd "$EUID" | cut -d: -f6)"
@@ -16,7 +25,7 @@ initialize_resources() {
   if (( EUID == 0 )) && [[ -n "${SUDO_USER:-}" ]]; then
     exit_with_error 4 'run installation as the owner of the home directory, without sudo'
   fi
-  CORE_STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/v1"
+  CORE_STATE_DIR="$(resource_state_directory)"
   if [[ "$CORE_STATE_DIR" != /* || -L "$CORE_STATE_DIR" ]]; then
     exit_with_error 5 'invalid resource state directory'
   fi
@@ -27,8 +36,9 @@ initialize_resources() {
   if [[ ! -O "$CORE_STATE_DIR" || "$state_permissions" != 700 || -L "$CORE_STATE_DIR/lock" ]]; then
     exit_with_error 5 'resource state must be private and owned by the current user'
   fi
-  exec {CORE_RESOURCE_LOCK}>>"$CORE_STATE_DIR/lock"
-  if ! flock -n "$CORE_RESOURCE_LOCK"; then
+  # El descriptor permanece abierto hasta que termina el proceso del componente.
+  exec {lock_fd}>>"$CORE_STATE_DIR/lock"
+  if ! flock -n "$lock_fd"; then
     exit_with_error 5 'another component is configuring user resources'
   fi
 }
@@ -88,7 +98,7 @@ write_link_metadata() {
 
 backup_link_destination() {
   local record_dir="$1" destination="$2" previous="$3"
-  local backup_path="$record_dir/original"
+  local backup_path="$record_dir/$CORE_RESOURCE_BACKUP_NAME"
   local current_identity
 
   if [[ "$previous" == absent || -e "$backup_path" || -L "$backup_path" ]]; then

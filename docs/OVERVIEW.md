@@ -30,26 +30,37 @@ este documento mantiene el diseño y las políticas generales.
 | Parte | Responsabilidad | Límite |
 | --- | --- | --- |
 | [bootstrap.sh](../bootstrap.sh) | Preparar el clon y arrancar la instalación. | Autónomo: no puede importar archivos que todavía no se han descargado. |
-| [scripts/profiles.sh](../scripts/profiles.sh) | Nombres de perfiles y componentes ordenados. | Una única definición para menú, plan y ejecución. |
-| [install.sh](../install.sh) | Interpretar la CLI, seleccionar perfiles y orquestar acciones. | No contiene los detalles de instalación de cada herramienta. |
-| [Componentes](../scripts/components/) | Instalar y verificar cada herramienta. | No interpretan el menú ni seleccionan perfiles. |
+| [install.sh](../install.sh) | Descubrir perfiles, interpretar la CLI, confirmar la instalación y ordenar las fases. | Delega la descripción y la ejecución a los perfiles. |
+| [Perfiles](../scripts/profiles/) | Aportar su descripción al menú y ejecutar sus pasos en orden. | El instalador solo descubre archivos `.sh` del primer nivel. |
+| [Componentes](../scripts/components/) | Instalar o configurar herramientas que requieren pasos propios. | No interpretan el menú ni seleccionan perfiles. |
 | [core/common.sh](../core/common.sh) | Diagnósticos y comprobación de comandos. | Sin reglas específicas de herramientas. |
-| [core/system.sh](../core/system.sh) | Plataforma y privilegios. | Sin catálogo de perfiles ni listas de paquetes. |
+| [core/system.sh](../core/system.sh) | Comprobaciones iniciales, privilegios e instalación agrupada por APT. | Sin catálogo de perfiles ni listas de paquetes. |
 | [core/resources.sh](../core/resources.sh) | Registro privado, bloqueo, enlaces y respaldos. | Los componentes deciden qué rutas gestionar. |
-| [core/ui.sh](../core/ui.sh) | Presentación en terminal. | Sin operaciones de instalación ni dependencias externas. |
+| [core/ui.sh](../core/ui.sh) | Presentación en terminal. | Sin operaciones de instalación. |
 | [scripts/update.sh](../scripts/update.sh) | Actualizar el clon. | Separado de la instalación de componentes. |
 
-El orquestador importa módulos de `core/` y ejecuta componentes con `bash` en
-procesos separados. Pasa solo los datos que necesitan, sin exportar su estado
-interno. Las opciones, variables y manejadores de señales y errores quedan aislados por proceso.
+El bootstrap prepara el clon y abre el instalador. El instalador comprueba el
+entorno, pide a los perfiles sus etiquetas, muestra dónde se guardan los
+respaldos y confirma la instalación.
+Ejecuta la fase de instalación de todos los perfiles antes de iniciar la de
+configuración. Después les delega el cierre de la sesión. Cada perfil y cada
+componente se ejecuta con `bash` en un proceso separado, con sus propias opciones,
+variables y manejadores de señales y errores.
 
-Un componente reúne su ciclo de vida en un único script. Implementa solo acciones
-aplicables: instalación, configuración, verificación o desinstalación. El
-orquestador no ejecuta instalación y configuración a ciegas si una ya incluye la otra.
+Añadir una herramienta empieza en el perfil que la necesita. Si basta con APT,
+se añade al componente que administra el lote de ese perfil. El componente
+instala y verifica los paquetes.
+Si una herramienta requiere pasos propios, su componente reúne esos detalles
+y el perfil registra las acciones que utiliza. Un enlace sencillo puede
+gestionarse en el perfil si usa el registro y respaldo comunes e identifica
+el recurso gestionado.
+Un cambio de método de instalación se resuelve en el perfil y sus componentes.
+El orquestador cambia cuando cambia el flujo general.
 
-La lógica específica —paquete, fuente, versión, rutas y condición de conformidad—
-pertenece al componente. El core comparte mecanismos usados por varios consumidores
-o necesarios para seguridad e idempotencia; no es un framework de instalación.
+El core reúne comprobaciones generales y mecanismos reutilizables; los
+componentes comprueban los requisitos y resultados de su propia operación.
+El [contrato interno de acciones](CONVENTIONS.md#acciones-y-verificación)
+define los nombres y cómo tratar acciones que aún no se realizan.
 
 ### Organización
 
@@ -57,7 +68,7 @@ o necesarios para seguridad e idempotencia; no es un framework de instalación.
 bootstrap.sh          entrada autónoma
 install.sh            orquestación pública
 core/                 mecanismos compartidos
-scripts/profiles.sh   definición de perfiles y componentes
+scripts/profiles/     presentación y ejecución de perfiles disponibles
 scripts/components/   ciclo de vida por herramienta
 scripts/update.sh     actualización interna
 .docker/              entorno y comprobaciones aisladas

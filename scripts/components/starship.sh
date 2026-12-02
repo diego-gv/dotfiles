@@ -42,16 +42,12 @@ verify() {
   if [[ "${version%%$'\n'*}" != "starship $STARSHIP_VERSION" ]]; then
     exit_with_error 5 "expected Starship $STARSHIP_VERSION; the existing executable was preserved"
   fi
-
-  print_message success "Version $STARSHIP_VERSION verified" 3
 }
 
 install_starship() {
   local archive
 
   if command -v starship >/dev/null; then
-    print_message info 'Already available; checking version…' 3
-    verify
     return
   fi
 
@@ -72,7 +68,6 @@ install_starship() {
   STARSHIP_TEMP_DIR="$(mktemp -d)"
   archive="$STARSHIP_TEMP_DIR/starship.tar.gz"
 
-  print_message info "Downloading version $STARSHIP_VERSION…" 3
   if command -v curl >/dev/null; then
     run_command curl --proto '=https' --proto-redir '=https' -fsSL "$STARSHIP_URL" -o "$archive"
   elif command -v wget >/dev/null; then
@@ -82,36 +77,42 @@ install_starship() {
   fi
 
   # Fija la suma de comprobación del archivo para verificarlo sin ejecutar un instalador remoto mutable.
-  print_message info 'Verifying SHA-256…' 3
   if ! printf '%s  %s\n' "$STARSHIP_SHA256" "$archive" | sha256sum --check --status; then
     exit_with_error 5 'Starship archive checksum does not match; nothing was installed'
   fi
 
   run_command tar -xzf "$archive" -C "$STARSHIP_TEMP_DIR" starship
-  print_message info 'Installing binary…' 3
   run_as_root install -m 755 -T "$STARSHIP_TEMP_DIR/starship" "$STARSHIP_DESTINATION"
-  verify
+}
+
+configure() {
+  initialize_resources
+  manage_link starship "$REPO_DIR/config/starship/starship.toml" \
+    "${XDG_CONFIG_HOME:-$HOME/.config}/starship/starship.toml"
 }
 
 main() {
-  if (( $# != 1 )) || ! contains_value "$1" install configure verify; then
-    exit_with_error 2 'usage: starship.sh install|configure|verify'
-  fi
-
-  require_supported_platform
-
-  case "$1" in
+  case "${1:-}" in
     install)
+      print_message subtitle 'Starship' 2
       install_starship
+      verify
+      print_message success "Version $STARSHIP_VERSION verified" 3
+      ;;
+    configure)
+      print_message subtitle 'Starship' 2
+      configure
+      print_message success 'Starship configured' 3
       ;;
     verify)
       verify
+      print_message success "Version $STARSHIP_VERSION verified" 3
       ;;
-    configure)
-      initialize_resources
-      manage_link starship "$REPO_DIR/config/starship/starship.toml" \
-        "${XDG_CONFIG_HOME:-$HOME/.config}/starship/starship.toml"
-      print_message success 'Starship configured' 3
+    update|uninstall)
+      exit_with_error 2 "action is not implemented: $1"
+      ;;
+    *)
+      exit_with_error 2 'missing or unknown action'
       ;;
   esac
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Selecciona perfiles, confirma el plan y ejecuta los componentes de esta copia de trabajo.
+# Descubre perfiles, confirma la instalación y les delega sus fases.
 # Requiere Bash y Git; el menú integrado necesita una terminal compatible con ANSI.
 # Instala el perfil seleccionado o actualiza el clon.
 # Consulta la interfaz admitida con --help.
@@ -15,17 +15,17 @@ source "$REPO_DIR/core/ui.sh"
 source "$REPO_DIR/core/common.sh"
 # shellcheck source=core/system.sh
 source "$REPO_DIR/core/system.sh"
-# shellcheck source=scripts/profiles.sh
-source "$REPO_DIR/scripts/profiles.sh"
-
+# shellcheck source=core/resources.sh
+source "$REPO_DIR/core/resources.sh"
 CORE_SCRIPT_NAME='install'
+INSTALLER_AVAILABLE_PROFILES=()
+declare -A INSTALLER_PROFILE_SCRIPTS=()
 INSTALLER_SELECTED_PROFILES=()
 INSTALLER_NON_INTERACTIVE=false
 INSTALLER_CONFIRMED=false
 INSTALLER_UPDATE=false
 
 trap 'report_error "$LINENO"' ERR
-trap stop_sudo_keepalive EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
@@ -34,20 +34,35 @@ usage() {
 Usage: bash install.sh [options]
 
   --profile NAME       Select a profile; may be repeated.
-  --all                Select all available profiles, including empty ones.
+  --all                Select all available profiles.
   --non-interactive    Require explicit selection and --yes; never prompt.
-  --yes                Accept the installation plan.
+  --yes                Confirm installation without prompting.
   --update             Update to the latest stable release; no installation.
   --help               Show this help.
   --version            Show the installer version.
 HELP
 }
 
+discover_profiles() {
+  local script name
+
+  for script in "$REPO_DIR"/scripts/profiles/*.sh; do
+    if [[ -f "$script" ]]; then
+      name="${script##*/}"
+      name="${name%.sh}"
+      # Un prefijo de dos dígitos ordena el menú sin formar parte del identificador.
+      name="${name#[0-9][0-9]-}"
+      INSTALLER_AVAILABLE_PROFILES+=("$name")
+      INSTALLER_PROFILE_SCRIPTS["$name"]="$script"
+    fi
+  done
+}
+
 add_profile() {
   local profile="$1"
 
-  if ! contains_value "$profile" "${PROFILE_NAMES[@]}"; then
-    exit_with_error 2 "unsupported profile: $profile (available: ${PROFILE_NAMES[*]})"
+  if ! contains_value "$profile" "${INSTALLER_AVAILABLE_PROFILES[@]}"; then
+    exit_with_error 2 "unsupported profile: $profile (available: ${INSTALLER_AVAILABLE_PROFILES[*]})"
   fi
 
   if ! contains_value "$profile" "${INSTALLER_SELECTED_PROFILES[@]}"; then
@@ -66,7 +81,7 @@ parse_arguments() {
         shift
         ;;
       --all)
-        INSTALLER_SELECTED_PROFILES=("${PROFILE_NAMES[@]}")
+        INSTALLER_SELECTED_PROFILES=("${INSTALLER_AVAILABLE_PROFILES[@]}")
         ;;
       --non-interactive)
         INSTALLER_NON_INTERACTIVE=true
@@ -110,22 +125,26 @@ validate_options() {
   fi
 }
 
+run_profile() {
+  local profile="$1" action="$2"
+
+  bash "${INSTALLER_PROFILE_SCRIPTS[$profile]}" "$action" "$INSTALLER_NON_INTERACTIVE" ||
+    exit_with_error "$?" "profile $profile failed during $action"
+}
+
 select_profiles() {
   local status=0
   local index
   local profile
   local options=()
 
-  for profile in "${PROFILE_NAMES[@]}"; do
-    profile_components "$profile"
-    if (( ${#PROFILE_COMPONENTS[@]} > 0 )); then
-      options+=("$profile - ${PROFILE_COMPONENTS[*]}")
-    else
-      options+=("$profile - no configured components")
-    fi
+  for profile in "${INSTALLER_AVAILABLE_PROFILES[@]}"; do
+    options+=("$(run_profile "$profile" info)")
   done
 
-  printf 'Up/Down: move | Space: toggle | Enter: continue | Esc/q: cancel\n\n'
+  print_message info 'Up/Down: move · Space: toggle'
+  print_message info 'Enter: continue · Esc/q: cancel'
+  printf '\n'
 
   select_options "${options[@]}" || status=$?
   case "$status" in
@@ -143,29 +162,14 @@ select_profiles() {
 
   printf '\n'
   for index in "${CORE_SELECTED_OPTIONS[@]}"; do
-    add_profile "${PROFILE_NAMES[index]}"
+    add_profile "${INSTALLER_AVAILABLE_PROFILES[index]}"
   done
 }
 
 confirm_installation() {
   local answer
-  local profile
 
-  print_message subtitle 'Plan:'
-  for profile in "${INSTALLER_SELECTED_PROFILES[@]}"; do
-    profile_components "$profile"
-    if (( ${#PROFILE_COMPONENTS[@]} > 0 )); then
-      print_message info "$profile: install ${PROFILE_COMPONENTS[*]}." 1
-      if (( ${#PROFILE_CONFIGURATION_COMPONENTS[@]} > 0 )); then
-        print_message info "Configure ${PROFILE_CONFIGURATION_COMPONENTS[*]}." 2
-      fi
-      if [[ "$profile" == terminal ]]; then
-        print_message info 'Back up existing configurations, link Zsh/Starship and set Zsh as default shell.' 2
-      fi
-    else
-      print_message warning "$profile: no configured components; nothing to install." 1
-    fi
-  done
+  print_backup_notice
   printf '\n'
 
   if "$INSTALLER_CONFIRMED"; then
@@ -186,50 +190,17 @@ confirm_installation() {
   esac
 }
 
-install_selected_profiles() {
+run_selected_profiles() {
+  local action="$1"
   local profile
-  local component
-  local index
-  local component_count
 
   for profile in "${INSTALLER_SELECTED_PROFILES[@]}"; do
-    profile_components "$profile"
-    component_count=${#PROFILE_COMPONENTS[@]}
-    print_message title "${profile^}" 1
-    if (( component_count == 0 )); then
-      print_message warning 'No configured components; skipped.' 2
-      printf '\n'
-      continue
-    fi
-
-    authorize_sudo "$INSTALLER_NON_INTERACTIVE"
-
-    for index in "${!PROFILE_COMPONENTS[@]}"; do
-      component="${PROFILE_COMPONENTS[index]}"
-      print_message subtitle "[$((index + 1))/$component_count] ${component^}" 2
-      # Cada componente gestiona los detalles de su instalación y verificación.
-      bash "$REPO_DIR/scripts/components/$component.sh" install ||
-        exit_with_error "$?" "component $component failed"
-    done
-    printf '\n'
-  done
-}
-
-configure_selected_profiles() {
-  local profile component
-
-  for profile in "${INSTALLER_SELECTED_PROFILES[@]}"; do
-    profile_components "$profile"
-    for component in "${PROFILE_CONFIGURATION_COMPONENTS[@]}"; do
-      print_message subtitle "${component^}" 1
-      bash "$REPO_DIR/scripts/components/$component.sh" configure ||
-        exit_with_error "$?" "configuration of $component failed"
-    done
-    printf '\n'
+    run_profile "$profile" "$action"
   done
 }
 
 main() {
+  discover_profiles
   parse_arguments "$@"
   validate_options
 
@@ -238,8 +209,7 @@ main() {
     return
   fi
 
-  require_supported_platform
-  require_commands git apt-get dpkg-query
+  check_installation_environment
   print_header
   print_section 'Profiles'
 
@@ -249,23 +219,14 @@ main() {
 
   confirm_installation
   print_section 'Installation'
-  install_selected_profiles
+  run_selected_profiles install
   print_message success 'Installation complete.'
 
   print_section 'Configuration'
-  configure_selected_profiles
+  run_selected_profiles configure
   print_message success 'Configuration complete.'
 
-  if contains_value terminal "${INSTALLER_SELECTED_PROFILES[@]}"; then
-    if ! "$INSTALLER_NON_INTERACTIVE"; then
-      stop_sudo_keepalive
-      print_message info 'Opening the configured Zsh environment. Use exit to return to the previous shell.'
-      SHELL="$(command -v zsh)"
-      export SHELL
-      exec zsh -i
-    fi
-    print_message info 'Open a new Zsh session to use the configured environment.'
-  fi
+  run_selected_profiles finish
 }
 
 main "$@"

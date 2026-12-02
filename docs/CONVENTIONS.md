@@ -40,8 +40,8 @@ de Bash; no repiten sintaxis evidente.
 
 ## Argumentos, rutas y errores
 
-- Validar argumentos antes de modificar el sistema. Aceptar solo las acciones
-  documentadas y usar los [códigos de salida](INSTALLATION.md#códigos-de-salida)
+- Validar los argumentos de los puntos de entrada públicos antes de modificar
+  el sistema. Usar los [códigos de salida](INSTALLATION.md#códigos-de-salida)
   del proyecto.
 - Calcular rutas desde `BASH_SOURCE`, no desde el directorio de trabajo.
 - Pasar argumentos entre comillas y usar arrays para listas de argumentos.
@@ -57,17 +57,42 @@ Los módulos importables definen funciones, constantes y el estado que necesitan
 No llaman a `main`, autorizan privilegios, cambian opciones de shell ni registran
 manejadores de señales y errores al cargarse. El ejecutable configura explícitamente su entorno y limpieza.
 
-Usar `source` para importar definiciones; ejecutar otros componentes como procesos
+Usar `source` para importar definiciones; ejecutar perfiles y componentes como procesos
 separados. Añadir las directivas de ShellCheck necesarias para resolver importaciones
 relativas, sin desactivar advertencias de forma general.
 
 ## Acciones y verificación
 
-Implementar solo las acciones que tengan trabajo real. No añadir acciones vacías,
-módulos sin consumidores ni abstracciones para necesidades hipotéticas.
-Validar precondiciones, inspeccionar el estado antes de modificarlo y comprobar
-el resultado observable. La idempotencia se aplica a operaciones repetibles;
-las excepciones deben quedar descritas en su contrato funcional.
+El instalador llama al script del perfil con la acción como primer argumento y
+el modo no interactivo como segundo (`true` o `false`). El perfil devuelve con
+`info` una etiqueta que describe su propósito y con `finish` aplica el cierre
+que corresponda. En modo no interactivo no debe solicitar entrada ni abrir una
+sesión interactiva.
+
+El perfil llama a cada componente con la acción como primer argumento.
+Las acciones comunes son `install`, `configure`, `verify`, `update` y `uninstall`.
+Cada componente declara las cinco en su `case` de entrada. Las acciones aún sin
+implementar pueden compartir una rama.
+El perfil decide el orden de los componentes. Si `install` o `configure` no
+requieren trabajo en un componente, esa acción puede terminar correctamente
+sin salida. Cada perfil y componente muestra los títulos y la confirmación de
+éxito en la rama del `case` que ejecuta la acción. Las funciones de ejecución
+emiten diagnósticos y avisos ligados a un resultado concreto, como un respaldo
+creado o los paquetes que faltan.
+Si un perfil todavía no tiene pasos, su etiqueta lo indica y las fases de
+instalación, configuración y cierre terminan sin cambios. Las demás acciones
+del contrato que todavía no están implementadas devuelven `2` con un diagnóstico.
+El contrato interno no añade opciones públicas al instalador.
+
+El instalador valida el entorno común antes de ejecutar perfiles. El despacho
+interno utiliza las acciones declaradas en el repositorio. Cada componente
+valida las precondiciones de su acción, inspecciona el estado antes
+de modificarlo y comprueba el resultado observable. Una acción `verify`
+independiente permite consultar el estado sin modificarlo. Las acciones `install`
+y `configure` verifican su resultado aunque el perfil no invoque `verify`.
+La idempotencia se aplica a operaciones repetibles y las excepciones quedan
+descritas en el contrato funcional. Evitar módulos sin consumidores y
+abstracciones para necesidades hipotéticas.
 
 Antes de cerrar cambios de scripts, aplicar las
 [validaciones de desarrollo](DEVELOPMENT.md#comprobaciones-automáticas).

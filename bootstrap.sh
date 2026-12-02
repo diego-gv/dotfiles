@@ -157,7 +157,7 @@ main() {
   prepare_git
   clone_release
 
-  # El instalador gestiona su propia autorización tras confirmar el plan.
+  # El instalador gestiona su propia autorización tras la confirmación.
   stop_sudo_keepalive
   bash "$BOOTSTRAP_DESTINATION/install.sh" || fail "$?" 'installer failed'
 }

@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# Instala Zsh desde APT de Ubuntu y verifica el paquete y el ejecutable.
-# Requiere Ubuntu 26.04 amd64, APT/dpkg y el usuario administrador o sudo autorizado previamente.
 # Configura ~/.zshrc con respaldo y establece Zsh como shell predeterminada.
-# Interfaz interna: zsh.sh install|configure|verify.
+# El instalador comprueba la plataforma. Requiere Zsh y privilegios autorizados.
+# Interfaz interna: zsh.sh configure.
 # shellcheck source-path=SCRIPTDIR
 set -Eeuo pipefail
 
@@ -20,41 +19,6 @@ source "$REPO_DIR/core/resources.sh"
 
 CORE_SCRIPT_NAME='zsh'
 trap 'report_error "$LINENO"' ERR
-
-package_is_installed() {
-  local status
-
-  # La ausencia de paquetes es normal; dpkg también puede conservar registros tras desinstalarlos.
-  if ! status="$(dpkg-query --show --showformat='${db:Status-Status}' zsh 2>/dev/null)"; then
-    return 1
-  fi
-
-  [[ "$status" == installed ]]
-}
-
-verify() {
-  if ! package_is_installed; then
-    exit_with_error 1 'the zsh package is not installed'
-  fi
-
-  require_commands zsh
-  run_command zsh --version
-}
-
-install() {
-  if package_is_installed; then
-    print_message info 'Already installed' 3
-  else
-    require_commands apt-get
-    print_message info 'Installing from APT…' 3
-    run_as_root apt-get update
-    run_as_root env DEBIAN_FRONTEND=noninteractive \
-      apt-get install -y --no-install-recommends zsh
-  fi
-
-  verify
-  print_message success 'Ready' 3
-}
 
 configure() {
   local shell_path account current_shell previous_file
@@ -87,26 +51,23 @@ configure() {
       exit_with_error 1 'default shell verification failed'
     fi
   fi
-  print_message success 'Zsh configured' 3
 }
 
 main() {
-  if (( $# != 1 )) || ! contains_value "$1" install configure verify; then
-    exit_with_error 2 'usage: zsh.sh install|configure|verify'
-  fi
-
-  require_supported_platform
-  require_commands dpkg-query
-
-  case "$1" in
+  case "${1:-}" in
     install)
-      install
-      ;;
-    verify)
-      verify
+      # El lote APT del perfil instala Zsh.
       ;;
     configure)
+      print_message subtitle 'Zsh' 2
       configure
+      print_message success 'Zsh configured' 3
+      ;;
+    verify|update|uninstall)
+      exit_with_error 2 "action is not implemented: $1"
+      ;;
+    *)
+      exit_with_error 2 'missing or unknown action'
       ;;
   esac
 }
