@@ -15,6 +15,15 @@ La imagen y sus dependencias se definen en el
 La imagen usa `LANG=C.UTF-8` para que Zsh interprete correctamente los caracteres
 Unicode y su ancho en el prompt, también durante las revisiones interactivas.
 
+## Comprobaciones antes de cada commit
+
+Con `pre-commit` disponible, instala el hook una vez por clon con
+`pre-commit install`. La [configuración versionada](../.pre-commit-config.yaml)
+comprueba los archivos preparados para el commit. Corrige espacios al final de
+línea y el salto de línea final, y detecta marcadores de conflicto. Si corrige un
+archivo, revisa el cambio y vuelve a añadirlo al índice antes de repetir el commit.
+La primera ejecución necesita acceso a GitHub para descargar los hooks.
+
 ## Comprobaciones automáticas
 
 ```bash
