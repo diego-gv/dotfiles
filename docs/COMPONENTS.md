@@ -101,10 +101,10 @@ componente. La columna «Estado» sigue la misma convención que la tabla de
 
 | Componente principal | Plugin o extensión | Método previsto | Descripción | Estado |
 | --- | --- | --- | --- | :---: |
-| Zsh | [zsh-autosuggestions](../config/zsh/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Sugiere comandos del historial mientras se escribe. | ✅ |
-| Zsh | [zsh-syntax-highlighting](../config/zsh/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Resalta la sintaxis de los comandos al escribir. | ✅ |
-| Zsh | [zsh-history-substring-search](../config/zsh/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Busca fragmentos en el historial con las flechas arriba y abajo. | ✅ |
-| Zsh | [zsh-completions](../config/zsh/plugins-pre-compinit.txt) | Antidote, commit fijado del repositorio oficial | Amplía el completado con Tab a más herramientas. | ✅ |
+| Zsh | [zsh-autosuggestions](../config/antidote/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Sugiere comandos del historial mientras se escribe. | ✅ |
+| Zsh | [zsh-syntax-highlighting](../config/antidote/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Resalta la sintaxis de los comandos al escribir. | ✅ |
+| Zsh | [zsh-history-substring-search](../config/antidote/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Busca fragmentos en el historial con las flechas arriba y abajo. | ✅ |
+| Zsh | [zsh-completions](../config/antidote/plugins-pre-compinit.txt) | Antidote, commit fijado del repositorio oficial | Amplía el completado con Tab a más herramientas. | ✅ |
 | Docker CLI | Complemento de Docker Compose | Repositorio oficial de Docker | Orquestación de contenedores. | |
 
 ## Dependencias y software sin perfil

@@ -198,8 +198,8 @@ contenedores creados no se registran para su eliminación; tampoco se eliminan
 directorios existentes. No se permite usar el propio archivo versionado como destino.
 
 Para actualizar un plugin compartido, se revisa el cambio de commit en la
-[lista anterior a `compinit`](../config/zsh/plugins-pre-compinit.txt) o en la
-[lista posterior a `compinit`](../config/zsh/plugins-post-compinit.txt). Para actualizar Antidote, se cambia
+[lista anterior a `compinit`](../config/antidote/plugins-pre-compinit.txt) o en la
+[lista posterior a `compinit`](../config/antidote/plugins-post-compinit.txt). Para actualizar Antidote, se cambia
 la versión y el commit fijados en su [componente](../scripts/components/antidote.sh).
 Tras actualizar el clon, vuelve a ejecutar `bash install.sh --profile terminal`
 para aplicar esas referencias. Las copias del gestor de versiones anteriores se conservan.

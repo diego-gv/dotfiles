@@ -61,7 +61,7 @@ generate_loader() {
   local data_dir="$1"
   local antidote_script="$2/antidote.zsh"
   local list_name="$3"
-  local plugin_list="$REPO_DIR/config/zsh/$list_name.txt"
+  local plugin_list="$REPO_DIR/config/antidote/$list_name.txt"
   local loader="$data_dir/$list_name.zsh"
   local candidate="$ANTIDOTE_TEMP_DIR/$list_name.zsh"
 
