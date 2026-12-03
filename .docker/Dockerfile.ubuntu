@@ -5,10 +5,17 @@ FROM ubuntu:26.04
 ENV LANG=C.UTF-8
 
 RUN apt-get update \
-    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates curl \
-    && rm -rf /var/lib/apt/lists/*
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates curl sudo \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home --shell /bin/bash dotfiles \
+    && printf '%s\n' 'dotfiles ALL=(root) NOPASSWD: ALL' > /etc/sudoers.d/dotfiles \
+    && chmod 0440 /etc/sudoers.d/dotfiles \
+    && visudo -c
 
-ENV HISTFILE=/root/.bash_history \
+USER dotfiles
+WORKDIR /home/dotfiles
+
+ENV HISTFILE=/home/dotfiles/.bash_history \
     HISTSIZE=1000 \
     HISTFILESIZE=2000
 

@@ -41,6 +41,10 @@ make test
 El [Makefile](../Makefile) mantiene los comandos concretos.
 En la shell de Docker, la flecha arriba recupera del historial el comando
 `bash /workspace/install.sh --all --yes` para probar todos los perfiles.
+`make test`, `make run` y `make shell` usan la cuenta `dotfiles` del contenedor,
+con directorio personal en `/home/dotfiles`. La imagen autoriza `sudo` sin
+contraseña para esta cuenta, de modo que el modo no interactivo pueda instalar
+paquetes y configurar su shell.
 La copia de trabajo se monta en `/workspace` en solo lectura y el contexto de construcción
 se limita a `.docker/` para reutilizar las capas de dependencias.
 
