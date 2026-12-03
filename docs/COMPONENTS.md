@@ -75,9 +75,9 @@ parte del componente, no son componentes separados.
 | `developer` | Docker CLI (`docker-ce-cli`) | Repositorio oficial de Docker | Cliente de Docker. | | |
 | `developer` | VS Code (`code`) | Repositorio oficial de Microsoft | Editor de código. | | Ajustes y extensiones manuales. |
 | `developer` | Postman | Por decidir | Herramienta para trabajar con APIs. | | Confirmar método oficial. |
-| `developer` | Mise | Por decidir | Gestor de versiones y herramientas. | | Decidir adopción y método. |
 | `desktop` | Google Chrome | Repositorio oficial de Google | Navegador web. | | Perfil, extensiones y sesión manuales. |
 | `desktop` | Brave Origin (`brave-origin`) | Repositorio oficial de Brave | Navegador web; no instalar `brave-browser`. | | Perfil, extensiones y sesión manuales. |
+| `desktop` | Ghostty (`ghostty`) | [APT de Ubuntu](https://ghostty.org/docs/install/binary#ubuntu) | Emulador de terminal. | | Configuración compartida por decidir. |
 | `desktop` | Flameshot | APT de Ubuntu | Captura y anotación de pantalla. | | Configuración si se definen atajos. |
 | `desktop` | Diodon | Fuente oficial por confirmar | Historial de portapapeles. | | Confirmar fuente compatible con Ubuntu 26.04. |
 | `desktop` | Spotify | Por decidir | Aplicación de música. | | Confirmar método oficial. |
