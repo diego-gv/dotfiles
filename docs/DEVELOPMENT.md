@@ -40,7 +40,7 @@ make test
 
 El [Makefile](../Makefile) mantiene los comandos concretos.
 En la shell de Docker, la flecha arriba recupera del historial el comando
-`bash /workspace/install.sh --yes` para probar el instalador.
+`bash /workspace/install.sh --all --yes` para probar todos los perfiles.
 La copia de trabajo se monta en `/workspace` en solo lectura y el contexto de construcción
 se limita a `.docker/` para reutilizar las capas de dependencias.
 
