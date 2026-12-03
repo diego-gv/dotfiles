@@ -67,7 +67,8 @@ parte del componente, no son componentes separados.
 | `terminal` | [Starship](../scripts/components/starship.sh) | [Binario oficial](https://github.com/starship/starship/releases) `x86_64-unknown-linux-musl`, con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Fuente Nerd Font, todavía no instalada. |
 | `terminal` | Vim (`vim`) | [Lote APT de terminal](../scripts/components/packages.sh) | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
 | `terminal` | fzf (`fzf`) | [Lote APT de terminal](../scripts/components/packages.sh) | Búsqueda interactiva. | ✅ | Archivos de configuración compartidos. |
-| `terminal` | bat | APT de Ubuntu | Visualización de archivos. | | Archivos de configuración compartidos. |
+| `terminal` | bat (`bat`) | [Lote APT de terminal](../scripts/components/packages.sh) | Visualización de archivos con resaltado y paginación. El ejecutable es `batcat`. | ✅ | Configuración compartida. |
+| `terminal` | eza (`eza`) | [Lote APT de terminal](../scripts/components/packages.sh) | Listado detallado de archivos con colores, agrupación y opciones de orden. | ✅ | |
 | `terminal` | btop | APT de Ubuntu | Monitor de recursos. | | |
 | `terminal` | fastfetch | Fuente oficial por confirmar | Resumen de información del sistema. | | Confirmar fuente compatible con Ubuntu 26.04. |
 | `terminal` | MesloLGS Nerd Font | Versión publicada de Nerd Fonts | Fuente para terminal y prompt. | | Configuración de la fuente. |
