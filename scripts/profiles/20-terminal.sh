@@ -21,7 +21,7 @@ trap stop_sudo_keepalive EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-readonly TERMINAL_COMPONENTS=(packages zsh starship antidote)
+readonly TERMINAL_COMPONENTS=(cli-packages zsh starship antidote)
 
 run_component() {
   local component="$1" action="$2"

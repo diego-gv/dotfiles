@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Instala en conjunto los paquetes APT del perfil terminal y enlaza la configuración de bat.
 # Requiere APT/dpkg y privilegios autorizados para instalar.
-# Interfaz interna: packages.sh install|configure.
+# Interfaz interna: cli-packages.sh install|configure.
 # shellcheck source-path=SCRIPTDIR
 set -Eeuo pipefail
 
@@ -17,7 +17,7 @@ source "$REPO_DIR/core/system.sh"
 # shellcheck source=../../core/resources.sh
 source "$REPO_DIR/core/resources.sh"
 
-CORE_SCRIPT_NAME='terminal-packages'
+CORE_SCRIPT_NAME='cli-packages'
 trap 'report_error "$LINENO"' ERR
 
 # El nombre de un ejecutable puede diferir del de su paquete.

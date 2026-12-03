@@ -61,15 +61,15 @@ parte del componente, no son componentes separados.
 | Perfil | Componente | Método previsto | Descripción | Estado | Pendiente |
 | --- | --- | --- | --- | :---: | --- |
 | `system` | Timeshift | APT de Ubuntu | Instantáneas del sistema. | | Definir comportamiento de actualización sin Timeshift. |
-| `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | [Lote APT de terminal](../scripts/components/packages.sh) | Shell interactiva; configuración enlazada, con respaldo y cambio de shell predeterminada. | ✅ | |
+| `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Shell interactiva; configuración enlazada, con respaldo y cambio de shell predeterminada. | ✅ | |
 | `terminal` | [Antidote](../scripts/components/antidote.sh) | Git oficial, versión y commit fijados | Gestor de plugins de Zsh. Prepara la carga durante la instalación. | ✅ | |
 | `terminal` | Oh My Zsh | Instalador oficial con versión fijada | Marco de configuración de Zsh. | | Archivos de configuración compartidos. |
 | `terminal` | [Starship](../scripts/components/starship.sh) | [Binario oficial](https://github.com/starship/starship/releases) `x86_64-unknown-linux-musl`, con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Fuente Nerd Font, todavía no instalada. |
-| `terminal` | Vim (`vim`) | [Lote APT de terminal](../scripts/components/packages.sh) | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
-| `terminal` | fzf (`fzf`) | [Lote APT de terminal](../scripts/components/packages.sh) | Búsqueda interactiva. | ✅ | Archivos de configuración compartidos. |
-| `terminal` | bat (`bat`) | [Lote APT de terminal](../scripts/components/packages.sh) | Visualización de archivos con resaltado, paginación y [configuración compartida](../config/bat/config). El ejecutable es `batcat`. | ✅ | |
-| `terminal` | eza (`eza`) | [Lote APT de terminal](../scripts/components/packages.sh) | Listado detallado de archivos con colores, agrupación y opciones de orden. | ✅ | |
-| `terminal` | btop (`btop`) | [Lote APT de terminal](../scripts/components/packages.sh) | Monitor de recursos. | ✅ | |
+| `terminal` | Vim (`vim`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
+| `terminal` | fzf (`fzf`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Búsqueda interactiva. | ✅ | Archivos de configuración compartidos. |
+| `terminal` | bat (`bat`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Visualización de archivos con resaltado, paginación y [configuración compartida](../config/bat/config). El ejecutable es `batcat`. | ✅ | |
+| `terminal` | eza (`eza`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Listado detallado de archivos con colores, agrupación y opciones de orden. | ✅ | |
+| `terminal` | btop (`btop`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Monitor de recursos. | ✅ | |
 | `terminal` | fastfetch | Fuente oficial por confirmar | Resumen de información del sistema. | | Confirmar fuente compatible con Ubuntu 26.04. |
 | `terminal` | MesloLGS Nerd Font | Versión publicada de Nerd Fonts | Fuente para terminal y prompt. | | Configuración de la fuente. |
 | `developer` | Docker Engine (`docker-ce`) | Repositorio oficial de Docker | Motor de contenedores. | | |
