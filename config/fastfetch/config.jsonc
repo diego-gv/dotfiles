@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/2.57.1/doc/json_schema.json",
+  "logo": { "type": "small" },
+  "display": { "separator": "  ", "color": { "keys": "cyan" } },
+  "modules": [
+    "os",
+    "kernel",
+    "uptime",
+    "shell",
+    "terminal",
+    "break",
+    "cpu",
+    "gpu",
+    "memory",
+    { "type": "disk", "folders": "/" }
+  ]
+}

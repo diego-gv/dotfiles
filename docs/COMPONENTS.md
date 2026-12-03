@@ -70,7 +70,7 @@ parte del componente, no son componentes separados.
 | `terminal` | bat (`bat`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Visualización de archivos con resaltado, paginación y [configuración compartida](../config/bat/config). El ejecutable es `batcat`. | ✅ | |
 | `terminal` | eza (`eza`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Listado detallado de archivos con colores, agrupación y opciones de orden. | ✅ | |
 | `terminal` | btop (`btop`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Monitor de recursos. | ✅ | |
-| `terminal` | fastfetch | Fuente oficial por confirmar | Resumen de información del sistema. | | Confirmar fuente compatible con Ubuntu 26.04. |
+| `terminal` | Fastfetch (`fastfetch`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Resumen compacto del entorno y los recursos del sistema con [configuración compartida](../config/fastfetch/config.jsonc). | ✅ | |
 | `terminal` | MesloLGS Nerd Font | Versión publicada de Nerd Fonts | Fuente para terminal y prompt. | | Configuración de la fuente. |
 | `developer` | Docker Engine (`docker-ce`) | Repositorio oficial de Docker | Motor de contenedores. | | |
 | `developer` | Docker CLI (`docker-ce-cli`) | Repositorio oficial de Docker | Cliente de Docker. | | |

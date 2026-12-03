@@ -117,6 +117,8 @@ para preparar cada escenario dentro de un contenedor desechable y ejecutar
   y abrir un archivo con `bat` para comprobar los números de línea y el resaltado.
 - Alias de Zsh para btop. Ejecutar `top --version` y comprobar que muestra la
   versión de btop.
+- Ejecutar `fastfetch` y comprobar que muestra el logotipo compacto y el resumen
+  del entorno y los recursos del sistema.
 - Carga opcional de `~/.secrets.local` y después de `~/.zshrc.local`, usando
   valores de prueba sin credenciales reales.
 
