@@ -103,6 +103,7 @@ componente. La columna «Estado» sigue la misma convención que la tabla de
 | Componente principal | Plugin o extensión | Método previsto | Descripción | Estado |
 | --- | --- | --- | --- | :---: |
 | Zsh | [fzf-tab](../config/antidote/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Filtra con fzf las opciones de completado de Tab. | ✅ |
+| Zsh | [sudo de Oh My Zsh](../config/antidote/plugins-post-compinit.txt) | Antidote, carpeta `plugins/sudo` de un commit fijado | Pulsar Esc dos veces añade o quita `sudo` en la línea de comandos. | ✅ |
 | Zsh | [zsh-autosuggestions](../config/antidote/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Sugiere comandos del historial mientras se escribe. | ✅ |
 | Zsh | [zsh-syntax-highlighting](../config/antidote/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Resalta la sintaxis de los comandos al escribir. | ✅ |
 | Zsh | [zsh-history-substring-search](../config/antidote/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Busca fragmentos en el historial con las flechas arriba y abajo. | ✅ |
