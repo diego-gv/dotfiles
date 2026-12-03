@@ -69,7 +69,7 @@ parte del componente, no son componentes separados.
 | `terminal` | fzf (`fzf`) | [Lote APT de terminal](../scripts/components/packages.sh) | Búsqueda interactiva. | ✅ | Archivos de configuración compartidos. |
 | `terminal` | bat (`bat`) | [Lote APT de terminal](../scripts/components/packages.sh) | Visualización de archivos con resaltado, paginación y [configuración compartida](../config/bat/config). El ejecutable es `batcat`. | ✅ | |
 | `terminal` | eza (`eza`) | [Lote APT de terminal](../scripts/components/packages.sh) | Listado detallado de archivos con colores, agrupación y opciones de orden. | ✅ | |
-| `terminal` | btop | APT de Ubuntu | Monitor de recursos. | | |
+| `terminal` | btop (`btop`) | [Lote APT de terminal](../scripts/components/packages.sh) | Monitor de recursos. | ✅ | |
 | `terminal` | fastfetch | Fuente oficial por confirmar | Resumen de información del sistema. | | Confirmar fuente compatible con Ubuntu 26.04. |
 | `terminal` | MesloLGS Nerd Font | Versión publicada de Nerd Fonts | Fuente para terminal y prompt. | | Configuración de la fuente. |
 | `developer` | Docker Engine (`docker-ce`) | Repositorio oficial de Docker | Motor de contenedores. | | |
@@ -165,6 +165,7 @@ Si eza está disponible, los alias `ls`, `la`, `lt` y `ll` ofrecen listados larg
 con directorios primero y variantes para archivos ocultos u orden por fecha.
 Si `batcat` está disponible, los alias `bat` y `cat` lo ejecutan con su
 configuración compartida. El color se conserva también al redirigir la salida.
+Si `btop` está disponible, el alias `top` lo ejecuta.
 El archivo de Zsh reserva un apartado para funciones.
 
 Carga `~/.secrets.local` si es legible y después `~/.zshrc.local`, que permite

@@ -67,6 +67,10 @@ if (( $+commands[batcat] )); then
   alias cat='batcat'
 fi
 
+if (( $+commands[btop] )); then
+  alias top='btop'
+fi
+
 # Funciones {{{1
 # Reservado para funciones compartidas; las personales van en ~/.zshrc.local.
 

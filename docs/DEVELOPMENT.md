@@ -115,6 +115,8 @@ para preparar cada escenario dentro de un contenedor desechable y ejecutar
   `sudo id`. Repetir el atajo para volver a `id`.
 - Alias de Zsh para eza y bat. Comprobar el listado de `ls`, `la`, `lt` y `ll`
   y abrir un archivo con `bat` para comprobar los números de línea y el resaltado.
+- Alias de Zsh para btop. Ejecutar `top --version` y comprobar que muestra la
+  versión de btop.
 - Carga opcional de `~/.secrets.local` y después de `~/.zshrc.local`, usando
   valores de prueba sin credenciales reales.
 
