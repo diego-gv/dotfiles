@@ -19,8 +19,8 @@ CORE_SCRIPT_NAME='terminal-packages'
 trap 'report_error "$LINENO"' ERR
 
 # El nombre de un ejecutable puede diferir del de su paquete.
-readonly TERMINAL_APT_PACKAGES=(vim zsh)
-readonly TERMINAL_APT_COMMANDS=(vim zsh)
+readonly TERMINAL_APT_PACKAGES=(fzf vim zsh)
+readonly TERMINAL_APT_COMMANDS=(fzf vim zsh)
 
 install_terminal_packages() {
   require_commands apt-get dpkg-query

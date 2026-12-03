@@ -1,3 +1,6 @@
+# fzf-tab v1.3.0. Cargar antes de los plugins que envuelven widgets.
+Aloxaf/fzf-tab pin:d7e0234614dbe5369fdd760907d12c0e05a4dccc
+
 # zsh-autosuggestions v0.7.1
 zsh-users/zsh-autosuggestions pin:e52ee8ca55bcc56a17c828767a3f98f22a68d4eb
 

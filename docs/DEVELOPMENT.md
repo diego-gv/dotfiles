@@ -104,6 +104,9 @@ para preparar cada escenario dentro de un contenedor desechable y ejecutar
 - Completado de opciones con Tab para una herramienta cubierta por `zsh-completions`.
   Por ejemplo, con `pre-commit` disponible, escribir `pre-commit run --show-d` y
   pulsar Tab para completar `--show-diff-on-failure`.
+- Selector de `fzf-tab` al completar con Tab una ruta con varias coincidencias.
+  Escribir parte de un nombre para filtrar, elegirlo con las flechas y pulsar Intro
+  para insertarlo en la línea de comandos.
 - Carga opcional de `~/.secrets.local` y después de `~/.zshrc.local`, usando
   valores de prueba sin credenciales reales.
 

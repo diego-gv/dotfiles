@@ -66,7 +66,7 @@ parte del componente, no son componentes separados.
 | `terminal` | Oh My Zsh | Instalador oficial con versión fijada | Marco de configuración de Zsh. | | Archivos de configuración compartidos. |
 | `terminal` | [Starship](../scripts/components/starship.sh) | [Binario oficial](https://github.com/starship/starship/releases) `x86_64-unknown-linux-musl`, con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Fuente Nerd Font, todavía no instalada. |
 | `terminal` | Vim (`vim`) | [Lote APT de terminal](../scripts/components/packages.sh) | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
-| `terminal` | fzf | APT de Ubuntu | Búsqueda interactiva. | | Archivos de configuración compartidos. |
+| `terminal` | fzf (`fzf`) | [Lote APT de terminal](../scripts/components/packages.sh) | Búsqueda interactiva. | ✅ | Archivos de configuración compartidos. |
 | `terminal` | bat | APT de Ubuntu | Visualización de archivos. | | Archivos de configuración compartidos. |
 | `terminal` | btop | APT de Ubuntu | Monitor de recursos. | | |
 | `terminal` | fastfetch | Fuente oficial por confirmar | Resumen de información del sistema. | | Confirmar fuente compatible con Ubuntu 26.04. |
@@ -101,6 +101,7 @@ componente. La columna «Estado» sigue la misma convención que la tabla de
 
 | Componente principal | Plugin o extensión | Método previsto | Descripción | Estado |
 | --- | --- | --- | --- | :---: |
+| Zsh | [fzf-tab](../config/antidote/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Filtra con fzf las opciones de completado de Tab. | ✅ |
 | Zsh | [zsh-autosuggestions](../config/antidote/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Sugiere comandos del historial mientras se escribe. | ✅ |
 | Zsh | [zsh-syntax-highlighting](../config/antidote/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Resalta la sintaxis de los comandos al escribir. | ✅ |
 | Zsh | [zsh-history-substring-search](../config/antidote/plugins-post-compinit.txt) | Antidote, commit fijado del repositorio oficial | Busca fragmentos en el historial con las flechas arriba y abajo. | ✅ |
