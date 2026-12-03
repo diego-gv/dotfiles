@@ -122,6 +122,7 @@ abajo conserva los respaldos y metadatos de configuración; no es un log de ejec
 - El bootstrap autoriza sudo antes de preparar Git.
 - Después de confirmar la instalación, cada perfil autoriza sudo en las fases que lo
   requieren. `terminal` lo hace al instalar paquetes y al configurar la shell.
+  `fonts` lo autoriza solo si faltan sus paquetes APT.
 - En modo no interactivo se requiere autorización previa o ejecución como administrador.
   El bootstrap, a diferencia del instalador, siempre rechaza la ejecución como administrador.
 - Los comandos privilegiados usan `sudo -n`; nunca preguntan desde un componente.
@@ -164,7 +165,7 @@ No se admite un `ZDOTDIR` diferente de `HOME`, ni configuraciones previas de
 Los archivos existentes y enlaces, incluidos los colgantes, se mueven a un respaldo
 antes de reemplazarlos. Un directorio en el destino bloquea con `5`.
 El estado privado se guarda en `${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/v1`,
-con permisos `700`. Cada recurso (`bat`, `fastfetch`, `zshrc` o `starship`) contiene un archivo
+con permisos `700`. Cada recurso enlazado contiene un archivo
 `metadata` y el respaldo `original` si existía algo. `shell-before` conserva la
 shell anterior, fuera de esas carpetas.
 
@@ -207,6 +208,23 @@ Para actualizar un plugin compartido, se revisa el cambio de commit en la
 la versión y el commit fijados en su [componente](../scripts/components/antidote.sh).
 Tras actualizar el clon, vuelve a ejecutar `bash install.sh --profile terminal`
 para aplicar esas referencias. Las copias del gestor de versiones anteriores se conservan.
+
+## Fuentes de usuario
+
+Ejecutar `bash install.sh --profile fonts` para instalar las familias del
+[catálogo](COMPONENTS.md#software-por-perfil). El perfil verifica el SHA-256 de
+cada descarga antes de instalar sus archivos. Guarda los archivos por versión o commit en
+`${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/fonts` y crea los enlaces que usa
+Fontconfig en `${XDG_DATA_HOME:-$HOME/.local/share}/fonts/dotfiles`.
+
+Los enlaces usan el [registro de recursos](#configuración-y-entrada-en-zsh), con
+un identificador `font-` por archivo. En ejecuciones sucesivas se comprueba la
+integridad de la copia local antes de reutilizarla. Una copia modificada produce
+el código de salida `5` y se conserva para inspección. Fontconfig actualiza la
+caché del usuario y verifica la disponibilidad de las tres familias.
+
+La selección de la fuente se hace en las preferencias del emulador de terminal
+o del editor. Para los iconos de Starship, elegir `MesloLGS Nerd Font Mono`.
 
 ## Revisión manual de Zsh
 

@@ -21,6 +21,7 @@ modificar el equipo.
 | `developer` | Herramientas de desarrollo. | Disponible sin pasos |
 | `desktop` | Aplicaciones y configuración gráfica. | Disponible sin pasos |
 | `agents` | Herramientas y configuración de agentes. | Disponible sin pasos |
+| `fonts` | Fuentes de usuario para terminal y desarrollo. | Disponible |
 
 La tabla de [software por perfil](#software-por-perfil) indica las herramientas,
 sus métodos y su estado de implementación. Los complementos de esas herramientas
@@ -64,21 +65,18 @@ parte del componente, no son componentes separados.
 | `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Shell interactiva; configuración enlazada, con respaldo y cambio de shell predeterminada. | ✅ | |
 | `terminal` | [Antidote](../scripts/components/antidote.sh) | Git oficial, versión y commit fijados | Gestor de plugins de Zsh. Prepara la carga durante la instalación. | ✅ | |
 | `terminal` | Oh My Zsh | Instalador oficial con versión fijada | Marco de configuración de Zsh. | | Archivos de configuración compartidos. |
-| `terminal` | [Starship](../scripts/components/starship.sh) | [Binario oficial](https://github.com/starship/starship/releases) `x86_64-unknown-linux-musl`, con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Fuente Nerd Font, todavía no instalada. |
+| `terminal` | [Starship](../scripts/components/starship.sh) | [Binario oficial](https://github.com/starship/starship/releases) `x86_64-unknown-linux-musl`, con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Selección de la fuente en el emulador. |
 | `terminal` | Vim (`vim`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
 | `terminal` | fzf (`fzf`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Búsqueda interactiva. | ✅ | Archivos de configuración compartidos. |
 | `terminal` | bat (`bat`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Visualización de archivos con resaltado, paginación y [configuración compartida](../config/bat/config). El ejecutable es `batcat`. | ✅ | |
 | `terminal` | eza (`eza`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Listado detallado de archivos con colores, agrupación y opciones de orden. | ✅ | |
 | `terminal` | btop (`btop`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Monitor de recursos. | ✅ | |
 | `terminal` | Fastfetch (`fastfetch`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Resumen compacto del entorno y los recursos del sistema con [configuración compartida](../config/fastfetch/config.jsonc). | ✅ | |
-| `terminal` | MesloLGS Nerd Font | Versión publicada de Nerd Fonts | Fuente para terminal y prompt. | | Configuración de la fuente. |
 | `developer` | Docker Engine (`docker-ce`) | Repositorio oficial de Docker | Motor de contenedores. | | |
 | `developer` | Docker CLI (`docker-ce-cli`) | Repositorio oficial de Docker | Cliente de Docker. | | |
 | `developer` | VS Code (`code`) | Repositorio oficial de Microsoft | Editor de código. | | Ajustes y extensiones manuales. |
 | `developer` | Postman | Por decidir | Herramienta para trabajar con APIs. | | Confirmar método oficial. |
 | `developer` | Mise | Por decidir | Gestor de versiones y herramientas. | | Decidir adopción y método. |
-| `developer` | Fira Code iScript | Versión publicada del repositorio original | Fuente para código. | | |
-| `developer` | Monaspace | Versión publicada del repositorio original | Fuentes para desarrollo. | | |
 | `desktop` | Google Chrome | Repositorio oficial de Google | Navegador web. | | Perfil, extensiones y sesión manuales. |
 | `desktop` | Brave Origin (`brave-origin`) | Repositorio oficial de Brave | Navegador web; no instalar `brave-browser`. | | Perfil, extensiones y sesión manuales. |
 | `desktop` | Flameshot | APT de Ubuntu | Captura y anotación de pantalla. | | Configuración si se definen atajos. |
@@ -87,6 +85,11 @@ parte del componente, no son componentes separados.
 | `agents` | Claude | Por decidir | Herramienta de agentes. | | Decidir instalación; configuración no sensible planificada. |
 | `agents` | Codex | Por decidir | Herramienta de agentes. | | Decidir instalación; configuración no sensible planificada. |
 | `agents` | Copilot | Por decidir | Herramienta de agentes. | | Decidir instalación; configuración no sensible planificada. |
+| `fonts` | MesloLGS Nerd Font Mono | [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts/releases/tag/v3.5.1), versión y SHA-256 fijados | Fuente monoespaciada para terminal e iconos de Starship. | ✅ | |
+| `fonts` | Monaspace Variable | [Publicación oficial](https://github.com/githubnext/monaspace/releases/tag/v1.400), versión y SHA-256 fijados | Variantes Argon, Krypton, Neon, Radon y Xenon para código. | ✅ | |
+| `fonts` | Fira Code iScript | [Repositorio original](https://github.com/kencrocken/FiraCodeiScript/tree/f87318c072f1d9c7d075b1f702c3e4dd4df76a15), commit y SHA-256 fijados | Fuente para código con estilos regular, negrita y cursiva. | ✅ | |
+| `fonts` | Fontconfig (`fontconfig`) | APT de Ubuntu | Actualiza la caché y verifica que las fuentes de usuario están disponibles. | ✅ | |
+| `fonts` | `libarchive-tools` | APT de Ubuntu | Proporciona `bsdtar` para extraer los archivos publicados. | ✅ | |
 
 La configuración de GNOME pertenece a `desktop`; sus ajustes concretos están
 por decidir. La configuración compartida y las habilidades de agentes pertenecen a
@@ -183,7 +186,8 @@ al que selecciona el [instalador oficial](https://starship.rs/install.sh) para L
   el componente no instala paquetes adicionales para obtenerlos.
 - Enlaza la [configuración versionada](../config/starship/starship.toml), con el
   prompt personal de dos líneas y paleta pastel. La configuración de Zsh lo activa.
-  Sus iconos requieren una Nerd Font en el emulador de terminal, aún no gestionada.
+  Para mostrar sus iconos, se puede instalar MesloLGS Nerd Font Mono con el perfil
+  `fonts` y seleccionarla en el emulador de terminal.
 
 
 **Planificado — Timeshift:** retención inicial de 7 instantáneas diarias,

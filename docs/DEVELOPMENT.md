@@ -124,6 +124,13 @@ para preparar cada escenario dentro de un contenedor desechable y ejecutar
 
 Estos escenarios de configuración no tienen cobertura automática.
 
+Para revisar el perfil `fonts`, ejecutar
+`bash /workspace/install.sh --profile fonts --non-interactive --yes` desde
+`make shell`. Usar `fc-match` para comprobar que Fontconfig encuentra
+`MesloLGS Nerd Font Mono`, `Monaspace Krypton Var` y `Fira Code iScript`.
+Repetir la instalación y verificar que se reutilizan los archivos descargados
+y que los enlaces y los respaldos se conservan.
+
 La descarga del bootstrap y la actualización del clon requieren una
 máquina o contenedor desechable y una versión publicada. Revisar los escenarios de su
 [contrato funcional](INSTALLATION.md):
