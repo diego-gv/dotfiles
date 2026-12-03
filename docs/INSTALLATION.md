@@ -140,6 +140,8 @@ Al seleccionar `terminal`, la configuración del entorno interactivo realiza est
 - Enlaza `~/.zshrc` con `config/zsh/zshrc` del clon.
 - Enlaza `${XDG_CONFIG_HOME:-$HOME/.config}/starship/starship.toml` con la
   configuración versionada de Starship. La configuración de Zsh activa el prompt.
+- Enlaza `${XDG_CONFIG_HOME:-$HOME/.config}/bat/config` con la configuración
+  versionada de bat.
 - Prepara los plugins de Zsh en `${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/antidote`.
   Zsh carga `plugins-pre-compinit.zsh` y `plugins-post-compinit.zsh` cuando están
   disponibles. Abrir la shell no descarga plugins.
@@ -160,7 +162,7 @@ No se admite un `ZDOTDIR` diferente de `HOME`, ni configuraciones previas de
 Los archivos existentes y enlaces, incluidos los colgantes, se mueven a un respaldo
 antes de reemplazarlos. Un directorio en el destino bloquea con `5`.
 El estado privado se guarda en `${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/v1`,
-con permisos `700`. Cada recurso (`zshrc` o `starship`) contiene un archivo
+con permisos `700`. Cada recurso (`bat`, `zshrc` o `starship`) contiene un archivo
 `metadata` y el respaldo `original` si existía algo. `shell-before` conserva la
 shell anterior, fuera de esas carpetas.
 

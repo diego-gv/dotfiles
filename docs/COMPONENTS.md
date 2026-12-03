@@ -67,7 +67,7 @@ parte del componente, no son componentes separados.
 | `terminal` | [Starship](../scripts/components/starship.sh) | [Binario oficial](https://github.com/starship/starship/releases) `x86_64-unknown-linux-musl`, con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Fuente Nerd Font, todavía no instalada. |
 | `terminal` | Vim (`vim`) | [Lote APT de terminal](../scripts/components/packages.sh) | Editor de consola; se instala si falta y utiliza la configuración del sistema. | ✅ | |
 | `terminal` | fzf (`fzf`) | [Lote APT de terminal](../scripts/components/packages.sh) | Búsqueda interactiva. | ✅ | Archivos de configuración compartidos. |
-| `terminal` | bat (`bat`) | [Lote APT de terminal](../scripts/components/packages.sh) | Visualización de archivos con resaltado y paginación. El ejecutable es `batcat`. | ✅ | Configuración compartida. |
+| `terminal` | bat (`bat`) | [Lote APT de terminal](../scripts/components/packages.sh) | Visualización de archivos con resaltado, paginación y [configuración compartida](../config/bat/config). El ejecutable es `batcat`. | ✅ | |
 | `terminal` | eza (`eza`) | [Lote APT de terminal](../scripts/components/packages.sh) | Listado detallado de archivos con colores, agrupación y opciones de orden. | ✅ | |
 | `terminal` | btop | APT de Ubuntu | Monitor de recursos. | | |
 | `terminal` | fastfetch | Fuente oficial por confirmar | Resumen de información del sistema. | | Confirmar fuente compatible con Ubuntu 26.04. |
@@ -160,7 +160,11 @@ Permite cambiar de directorio escribiendo su ruta y conserva los directorios
 visitados en la pila de Zsh.
 
 Define Vim como `EDITOR` por defecto y respeta un valor previo.
-El archivo de Zsh reserva apartados para alias y funciones.
+Si eza está disponible, los alias `ls`, `la`, `lt` y `ll` ofrecen listados largos
+con directorios primero y variantes para archivos ocultos u orden por fecha.
+Si `batcat` está disponible, los alias `bat` y `cat` lo ejecutan con su
+configuración compartida. El color se conserva también al redirigir la salida.
+El archivo de Zsh reserva un apartado para funciones.
 
 Carga `~/.secrets.local` si es legible y después `~/.zshrc.local`, que permite
 sobrescribir los valores compartidos. Ambos son archivos opcionales de código

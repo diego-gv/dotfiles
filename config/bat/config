@@ -1,0 +1,7 @@
+# Resaltado y paginación para la lectura interactiva.
+--color=always
+--italic-text=always
+--map-syntax ".ignore:Git Ignore"
+--paging=auto
+--style="numbers,changes"
+--theme="OneHalfDark"

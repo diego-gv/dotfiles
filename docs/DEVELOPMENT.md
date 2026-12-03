@@ -107,6 +107,8 @@ para preparar cada escenario dentro de un contenedor desechable y ejecutar
 - Selector de `fzf-tab` al completar con Tab una ruta con varias coincidencias.
   Escribir parte de un nombre para filtrar, elegirlo con las flechas y pulsar Intro
   para insertarlo en la línea de comandos.
+- Alias de Zsh para eza y bat. Comprobar el listado de `ls`, `la`, `lt` y `ll`
+  y abrir un archivo con `bat` para comprobar los números de línea y el resaltado.
 - Carga opcional de `~/.secrets.local` y después de `~/.zshrc.local`, usando
   valores de prueba sin credenciales reales.
 

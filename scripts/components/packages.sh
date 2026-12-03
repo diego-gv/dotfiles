@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Instala en conjunto los paquetes APT del perfil terminal.
+# Instala en conjunto los paquetes APT del perfil terminal y enlaza la configuración de bat.
 # Requiere APT/dpkg y privilegios autorizados para instalar.
-# Interfaz interna: packages.sh ACCIÓN.
+# Interfaz interna: packages.sh install|configure.
 # shellcheck source-path=SCRIPTDIR
 set -Eeuo pipefail
 
@@ -14,6 +14,8 @@ source "$REPO_DIR/core/ui.sh"
 source "$REPO_DIR/core/common.sh"
 # shellcheck source=../../core/system.sh
 source "$REPO_DIR/core/system.sh"
+# shellcheck source=../../core/resources.sh
+source "$REPO_DIR/core/resources.sh"
 
 CORE_SCRIPT_NAME='terminal-packages'
 trap 'report_error "$LINENO"' ERR
@@ -36,6 +38,10 @@ main() {
       print_message success 'Ready' 3
       ;;
     configure)
+      print_message subtitle 'bat' 2
+      initialize_resources
+      manage_link bat "$REPO_DIR/config/bat/config" "${XDG_CONFIG_HOME:-$HOME/.config}/bat/config"
+      print_message success 'bat configured' 3
       ;;
     verify|update|uninstall)
       exit_with_error 2 "action is not implemented: $1"

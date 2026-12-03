@@ -53,7 +53,19 @@ autoload -Uz compinit
 compinit
 
 # Alias {{{1
-# Reservado para alias compartidos; los personales van en ~/.zshrc.local.
+# Los alias personales van en ~/.zshrc.local.
+if (( $+commands[eza] )); then
+  alias ls='eza --color=always --long --group-directories-first'
+  alias la='ls -aa'
+  alias lt='ls --sort=modified'
+  alias ll='ls -aa --sort=modified --reverse'
+fi
+
+# APT instala el ejecutable batcat en Ubuntu.
+if (( $+commands[batcat] )); then
+  alias bat='batcat'
+  alias cat='batcat'
+fi
 
 # Funciones {{{1
 # Reservado para funciones compartidas; las personales van en ~/.zshrc.local.
