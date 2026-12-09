@@ -63,9 +63,15 @@ El proceso consiste en:
 - Elegir los perfiles desde el menú de la terminal y confirmar la instalación.
 - Instalar y verificar los componentes seleccionados.
 
-Ejecuta los comandos con tu usuario; se solicitarán privilegios cuando hagan
-falta. La opción manual requiere Git disponible. Requisitos, descarga y
-actualización: [guía de instalación](docs/INSTALLATION.md).
+Ejecuta los comandos con tu usuario. Se solicitarán privilegios cuando hagan
+falta. La opción manual requiere Git. [Guía de instalación](docs/INSTALLATION.md)
+
+**¿Qué perfil elijo?** Empieza con `terminal` si quieres recuperar mi
+entorno de consola (Zsh, Starship y herramientas de terminal). Añade `fonts`
+para las fuentes del editor y los iconos del prompt, o `system` si quieres
+configurar instantáneas con Timeshift. Los perfiles `developer`, `desktop`
+y `agents` todavía no tienen pasos de instalación.
+[Perfiles y componentes](docs/COMPONENTS.md#software-por-perfil)
 
 ### Opción 1: instalación rápida (one-liner)
 
@@ -104,6 +110,8 @@ el [catálogo](docs/COMPONENTS.md#software-por-perfil) para las herramientas y s
 y la [guía de configuración](docs/INSTALLATION.md#configuración-y-entrada-en-zsh)
 para el despliegue y la entrada en el nuevo entorno.
 Puedes añadir ajustes personales en `~/.zshrc.local`.
+Si instalaste el perfil `fonts`, elige **MesloLGS Nerd Font Mono** en las
+preferencias de tu terminal para ver los iconos de Starship.
 
 Las credenciales y los secretos deben permanecer fuera del repositorio.
 
@@ -116,14 +124,17 @@ bash install.sh --help
 bash install.sh --update
 ```
 
-La actualización del clon avanza entre versiones publicadas estables y conserva los cambios
-locales compatibles. Consulta sus [condiciones](docs/INSTALLATION.md#actualización).
-La instalación no añade alias propios del proyecto.
+La actualización del clon avanza entre versiones publicadas estables y conserva
+los cambios locales compatibles. Si la nueva versión requiere instalar paquetes
+o volver a aplicar la configuración, ejecuta el perfil correspondiente.
+[Condiciones de actualización](docs/INSTALLATION.md#actualización)
 
 ## 🧪 Pruebas y validación
 
 - `make run`: abre el instalador interactivo en Docker para revisar el flujo.
-- `make test`: comprueba la instalación y su idempotencia en Docker.
+- `make test`: instala `terminal` y `system` en Docker y los repite para
+  comprobar que no se reinstalan paquetes ni se reescriben binarios en
+  `/usr/local/bin`.
 - `make lint`: ejecuta ShellCheck y la comprobación de sintaxis de Bash localmente.
 
 `make run` y `make test` utilizan contenedores efímeros; las instalaciones se
