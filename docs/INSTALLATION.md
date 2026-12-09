@@ -24,7 +24,7 @@ Ejecutar el bootstrap con el usuario propietario del entorno, sin `sudo`.
 
 1. Comprueba plataforma y destino; rechaza la ejecución como administrador y cualquier destino existente,
    incluidos archivos, carpetas y enlaces colgantes.
-2. Autoriza sudo y prepara los [paquetes del bootstrap](COMPONENTS.md#instalaciones-fuera-de-perfiles) si faltan.
+2. Si faltan [paquetes del bootstrap](COMPONENTS.md#instalaciones-fuera-de-perfiles), autoriza sudo y los instala.
 3. Clona la versión publicada fijada en `BOOTSTRAP_RELEASE`, conserva el origen oficial y
    crea `main` en ese commit.
 4. Abre el instalador interactivo desde el clon.
@@ -119,7 +119,7 @@ abajo conserva los respaldos y metadatos de configuración; no es un log de ejec
 
 ### Privilegios
 
-- El bootstrap autoriza sudo antes de preparar Git.
+- El bootstrap autoriza sudo si necesita instalar paquetes.
 - Después de confirmar la instalación, `terminal` autoriza sudo al instalar
   paquetes y al configurar la shell. `system` lo autoriza si falta Timeshift y
   también al confirmar una escritura de su configuración inicial. `fonts` lo
@@ -128,8 +128,8 @@ abajo conserva los respaldos y metadatos de configuración; no es un log de ejec
   El bootstrap, a diferencia del instalador, siempre rechaza la ejecución como administrador.
 - Los comandos privilegiados usan `sudo -n` después de que se autorice sudo.
 - Se renueva la autorización cada 30 segundos durante la fase que la necesita.
-  La tarea se detiene al salir de la fase y el bootstrap detiene la suya antes
-  de abrir el instalador.
+  La tarea se detiene al salir de la fase. El bootstrap detiene la suya al
+  terminar de instalar los paquetes.
   La política local puede impedir reutilizarla: no se garantiza una sola pregunta
   con cualquier configuración de sudo.
 

@@ -22,22 +22,30 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 readonly TERMINAL_COMPONENTS=(cli-packages zsh starship antidote)
+readonly TERMINAL_COMPONENT_DIR="$REPO_DIR/scripts/components"
 
-run_component() {
-  local component="$1" action="$2"
-
-  bash "$REPO_DIR/scripts/components/$component.sh" "$action" ||
-    exit_with_error "$?" "component $component failed during $action"
-}
-
-run_terminal_phase() {
+run_phase() {
   local action="$1" non_interactive="$2"
   local component
 
   authorize_sudo "$non_interactive"
   for component in "${TERMINAL_COMPONENTS[@]}"; do
-    run_component "$component" "$action"
+    run_component "$TERMINAL_COMPONENT_DIR/$component.sh" "$action"
   done
+}
+
+finish() {
+  local non_interactive="$1"
+
+  if "$non_interactive"; then
+    print_message info 'Open a new Zsh session to use the configured environment.'
+    return
+  fi
+
+  print_message info 'Opening the configured Zsh environment. Use exit to return to the previous shell.'
+  SHELL="$(command -v zsh)"
+  export SHELL
+  exec "$SHELL" -i
 }
 
 main() {
@@ -50,21 +58,14 @@ main() {
         printf '\n'
       fi
       print_message title 'Terminal' 1
-      run_terminal_phase "$1" "$non_interactive"
+      run_phase "$1" "$non_interactive"
       ;;
-    verify) run_component starship verify ;;
+    verify) run_component "$TERMINAL_COMPONENT_DIR/starship.sh" verify ;;
     update|uninstall) exit_with_error 2 "action is not implemented: $1" ;;
     finish)
       print_section 'Finalization'
       printf '\n'
-      if "$non_interactive"; then
-        print_message info 'Open a new Zsh session to use the configured environment.'
-      else
-        print_message info 'Opening the configured Zsh environment. Use exit to return to the previous shell.'
-        SHELL="$(command -v zsh)"
-        export SHELL
-        exec "$SHELL" -i
-      fi
+      finish "$non_interactive"
       ;;
     *) exit_with_error 2 'missing or unknown profile action' ;;
   esac

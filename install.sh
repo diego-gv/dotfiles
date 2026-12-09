@@ -59,15 +59,16 @@ discover_profiles() {
 }
 
 add_profile() {
-  local profile="$1"
+  local profile="$1" selected
 
-  if ! contains_value "$profile" "${INSTALLER_AVAILABLE_PROFILES[@]}"; then
+  if [[ -z "$profile" || ! -v 'INSTALLER_PROFILE_SCRIPTS[$profile]' ]]; then
     exit_with_error 2 "unsupported profile: $profile (available: ${INSTALLER_AVAILABLE_PROFILES[*]})"
   fi
 
-  if ! contains_value "$profile" "${INSTALLER_SELECTED_PROFILES[@]}"; then
-    INSTALLER_SELECTED_PROFILES+=("$profile")
-  fi
+  for selected in "${INSTALLER_SELECTED_PROFILES[@]}"; do
+    [[ "$selected" != "$profile" ]] || return 0
+  done
+  INSTALLER_SELECTED_PROFILES+=("$profile")
 }
 
 parse_arguments() {
@@ -126,25 +127,26 @@ validate_options() {
 }
 
 run_profile() {
-  local profile="$1" action="$2"
+  local profile="$1" action="$2" non_interactive="$3"
 
-  bash "${INSTALLER_PROFILE_SCRIPTS[$profile]}" "$action" "$INSTALLER_NON_INTERACTIVE" ||
+  bash "${INSTALLER_PROFILE_SCRIPTS[$profile]}" "$action" "$non_interactive" ||
     exit_with_error "$?" "profile $profile failed during $action"
 }
 
 select_profiles() {
+  local non_interactive="$1"
   local status=0
   local index
   local profile
-  local options=()
+  local options=() marked=()
 
   for profile in "${INSTALLER_AVAILABLE_PROFILES[@]}"; do
-    options+=("$(run_profile "$profile" info)")
+    options+=("$(run_profile "$profile" info "$non_interactive")")
   done
 
   printf '↑/↓: move | Space: toggle | ↵: continue | Esc/q: cancel\n\n'
 
-  select_options "${options[@]}" || status=$?
+  select_options marked "${options[@]}" || status=$?
   case "$status" in
     3)
       exit_with_error 3 'selection cancelled'
@@ -154,12 +156,12 @@ select_profiles() {
       ;;
   esac
 
-  if (( ${#CORE_SELECTED_OPTIONS[@]} == 0 )); then
+  if (( ${#marked[@]} == 0 )); then
     exit_with_error 2 'select at least one profile'
   fi
 
   printf '\n'
-  for index in "${CORE_SELECTED_OPTIONS[@]}"; do
+  for index in "${!marked[@]}"; do
     add_profile "${INSTALLER_AVAILABLE_PROFILES[index]}"
   done
 }
@@ -174,30 +176,50 @@ confirm_installation() {
     return
   fi
 
-  if ! read -r -p 'Continue? [y/N] ' answer; then
+  if ! read -r -p 'Continue? [y/N] ' answer || [[ "$answer" != y && "$answer" != Y ]]; then
     exit_with_error 3 'installation cancelled'
   fi
-
-  case "$answer" in
-    y|Y)
-      return
-      ;;
-    *)
-      exit_with_error 3 'installation cancelled'
-      ;;
-  esac
 }
 
 run_selected_profiles() {
-  local action="$1"
+  local action="$1" non_interactive="$2"
   local profile
+  shift 2
 
-  for profile in "${INSTALLER_SELECTED_PROFILES[@]}"; do
+  for profile in "$@"; do
     if [[ "$action" == install ]]; then
       printf '\n'
     fi
-    run_profile "$profile" "$action"
+    run_profile "$profile" "$action" "$non_interactive"
   done
+}
+
+install() {
+  local non_interactive="$1"
+
+  check_installation_environment
+  print_header
+  print_section 'Profiles'
+  printf '\n'
+
+  if (( ${#INSTALLER_SELECTED_PROFILES[@]} == 0 )); then
+    select_profiles "$non_interactive"
+  fi
+
+  confirm_installation
+  local selected_profiles=("${INSTALLER_SELECTED_PROFILES[@]}")
+
+  print_section 'Installation'
+  run_selected_profiles install "$non_interactive" "${selected_profiles[@]}"
+  printf '\n'
+  print_message success 'Installation complete.'
+
+  print_section 'Configuration'
+  run_selected_profiles configure "$non_interactive" "${selected_profiles[@]}"
+  printf '\n'
+  print_message success 'Configuration complete.'
+
+  run_selected_profiles finish "$non_interactive" "${selected_profiles[@]}"
 }
 
 main() {
@@ -207,30 +229,9 @@ main() {
 
   if "$INSTALLER_UPDATE"; then
     bash "$REPO_DIR/scripts/update.sh" "$REPO_DIR" || exit_with_error "$?" 'release update failed'
-    return
+  else
+    install "$INSTALLER_NON_INTERACTIVE"
   fi
-
-  check_installation_environment
-  print_header
-  print_section 'Profiles'
-  printf '\n'
-
-  if (( ${#INSTALLER_SELECTED_PROFILES[@]} == 0 )); then
-    select_profiles
-  fi
-
-  confirm_installation
-  print_section 'Installation'
-  run_selected_profiles install
-  printf '\n'
-  print_message success 'Installation complete.'
-
-  print_section 'Configuration'
-  run_selected_profiles configure
-  printf '\n'
-  print_message success 'Configuration complete.'
-
-  run_selected_profiles finish
 }
 
 main "$@"

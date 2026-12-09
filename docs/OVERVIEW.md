@@ -33,7 +33,7 @@ este documento mantiene el diseño y las políticas generales.
 | [install.sh](../install.sh) | Descubrir perfiles, interpretar la CLI, confirmar la instalación y ordenar las fases. | Delega la descripción y la ejecución a los perfiles. |
 | [Perfiles](../scripts/profiles/) | Aportar su descripción al menú y ejecutar sus pasos en orden. | El instalador solo descubre archivos `.sh` del primer nivel. |
 | [Componentes](../scripts/components/) | Instalar o configurar herramientas que requieren pasos propios. | No interpretan el menú ni seleccionan perfiles. |
-| [core/common.sh](../core/common.sh) | Diagnósticos y comprobación de comandos. | Sin reglas específicas de herramientas. |
+| [core/common.sh](../core/common.sh) | Diagnósticos, comprobación de comandos y descargas verificadas. | Sin reglas específicas de herramientas. |
 | [core/system.sh](../core/system.sh) | Comprobaciones iniciales, privilegios e instalación agrupada por APT. | Sin catálogo de perfiles ni listas de paquetes. |
 | [core/resources.sh](../core/resources.sh) | Registro privado, bloqueo, enlaces y respaldos. | Los componentes deciden qué rutas gestionar. |
 | [core/ui.sh](../core/ui.sh) | Presentación en terminal. | Sin operaciones de instalación. |

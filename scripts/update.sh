@@ -24,7 +24,7 @@ check_checkout() {
   local branch
   local origin
   local state
-  local state_path
+  local git_dir
 
   require_commands git
 
@@ -54,10 +54,10 @@ check_checkout() {
       ;;
   esac
 
+  # Cada árbol de trabajo guarda su propio estado de merge, cherry-pick y rebase.
+  git_dir="$(git -C "$repo" rev-parse --absolute-git-dir)"
   for state in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD rebase-merge rebase-apply; do
-    # Resuelve las rutas de Git para admitir árboles de trabajo donde .git es un archivo.
-    state_path="$(git -C "$repo" rev-parse --path-format=absolute --git-path "$state")"
-    if [[ -e "$state_path" ]]; then
+    if [[ -e "$git_dir/$state" ]]; then
       exit_with_error 5 "unfinished Git operation: $state"
     fi
   done
@@ -79,7 +79,7 @@ find_latest_release() {
     fi
 
     # wget informa de las redirecciones por la salida de errores; el último Location identifica la versión.
-    url="$(printf '%s\n' "$headers" | sed -n 's/^  Location: \([^ ]*\).*$/\1/p' | tail -n 1)"
+    url="$(awk '/^  Location: / { url = $2 } END { print url }' <<< "$headers")"
   else
     exit_with_error 4 'curl or wget is required to discover releases'
   fi
@@ -126,15 +126,10 @@ apply_release() {
   print_message warning 'Review changed installation scripts before rerunning install.sh; nothing was installed automatically.'
 }
 
-main() {
-  if (( $# != 1 )); then
-    exit_with_error 2 'usage: update.sh REPO_DIR'
-  fi
-
+update() {
   local repo="$1"
   local tag
 
-  print_message title 'Release update'
   check_checkout "$repo"
 
   print_message subtitle 'Local changes (preserved):'
@@ -142,6 +137,15 @@ main() {
 
   tag="$(find_latest_release)" || exit "$?"
   apply_release "$repo" "$tag"
+}
+
+main() {
+  if (( $# != 1 )); then
+    exit_with_error 2 'usage: update.sh REPO_DIR'
+  fi
+
+  print_message title 'Release update'
+  update "$1"
 }
 
 main "$@"

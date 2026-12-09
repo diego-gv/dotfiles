@@ -51,10 +51,11 @@ parse_arguments() {
 }
 
 check_preconditions() {
+  local destination="$1"
   local ID VERSION_ID
 
-  if [[ -e "$BOOTSTRAP_DESTINATION" || -L "$BOOTSTRAP_DESTINATION" ]]; then
-    fail 5 "destination already exists: $BOOTSTRAP_DESTINATION"
+  if [[ -e "$destination" || -L "$destination" ]]; then
+    fail 5 "destination already exists: $destination"
   fi
 
   if (( EUID == 0 )); then
@@ -76,18 +77,17 @@ check_preconditions() {
   if [[ "$(dpkg --print-architecture)" != amd64 ]]; then
     fail 4 'the amd64 architecture is required'
   fi
-
-  if ! command -v sudo >/dev/null; then
-    fail 4 'sudo is required'
-  fi
 }
 
 authorize_sudo() {
+  if ! command -v sudo >/dev/null; then
+    fail 4 'sudo is required'
+  fi
   if ! sudo -v; then
     fail 4 'administrator authorization failed'
   fi
 
-  # Renueva la autorización durante la descarga sin volver a preguntar.
+  # Renueva la autorización durante la instalación de paquetes.
   (
     while sleep 30; do
       if ! sudo -n -v; then
@@ -116,19 +116,19 @@ prepare_git() {
 
   for package in git ca-certificates; do
     # La ausencia de un paquete es normal en un equipo nuevo; no es un error fatal de consulta.
-    if ! status="$(dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null)"; then
-      status=''
+    if status="$(dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null)" &&
+       [[ "$status" == installed ]]; then
+      continue
     fi
-
-    if [[ "$status" != installed ]]; then
-      missing_packages+=("$package")
-    fi
+    missing_packages+=("$package")
   done
 
   if (( ${#missing_packages[@]} > 0 )); then
+    authorize_sudo
     sudo -n apt-get update
     sudo -n env DEBIAN_FRONTEND=noninteractive \
       apt-get install -y --no-install-recommends "${missing_packages[@]}"
+    stop_sudo_keepalive
   fi
 
   if ! command -v git >/dev/null; then
@@ -137,28 +137,26 @@ prepare_git() {
 }
 
 clone_release() {
+  local destination="$1"
+
   # Crea primero un directorio nuevo. No reutiliza un destino creado por otro proceso.
-  if ! mkdir -- "$BOOTSTRAP_DESTINATION"; then
-    fail 5 "cannot create destination: $BOOTSTRAP_DESTINATION"
+  if ! mkdir -- "$destination"; then
+    fail 5 "cannot create destination: $destination"
   fi
 
   # Conserva el clon parcial para inspeccionarlo si falla; aquí nunca se eliminan datos del usuario.
   git clone --branch "$BOOTSTRAP_RELEASE" --single-branch \
-    -- "$BOOTSTRAP_REPOSITORY" "$BOOTSTRAP_DESTINATION"
+    -- "$BOOTSTRAP_REPOSITORY" "$destination"
   # Clonar una etiqueta deja HEAD separado; las actualizaciones requieren main en esa versión.
-  git -C "$BOOTSTRAP_DESTINATION" switch -c main
+  git -C "$destination" switch -c main
 }
 
 main() {
   parse_arguments "$@"
 
-  check_preconditions
-  authorize_sudo
+  check_preconditions "$BOOTSTRAP_DESTINATION"
   prepare_git
-  clone_release
-
-  # El instalador gestiona su propia autorización tras la confirmación.
-  stop_sudo_keepalive
+  clone_release "$BOOTSTRAP_DESTINATION"
   bash "$BOOTSTRAP_DESTINATION/install.sh" || fail "$?" 'installer failed'
 }
 

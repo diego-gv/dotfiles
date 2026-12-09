@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Instala Timeshift por APT y copia su configuración inicial con respaldo.
+# Interfaz interna: timeshift.sh install [MODO_NO_INTERACTIVO] | configure | verify.
 # shellcheck source-path=SCRIPTDIR
 set -Eeuo pipefail
 
 REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+readonly REPO_DIR
 
 # shellcheck source=../../core/ui.sh
 source "$REPO_DIR/core/ui.sh"
@@ -14,10 +16,11 @@ source "$REPO_DIR/core/system.sh"
 
 CORE_SCRIPT_NAME='timeshift'
 trap 'report_error "$LINENO"' ERR
+trap stop_sudo_keepalive EXIT
 
 configure() (
   local config='/etc/timeshift/timeshift.json' cron='/etc/cron.d/timeshift-hourly'
-  local source="$REPO_DIR/config/timeshift"
+  local template_dir="$REPO_DIR/config/timeshift"
   local mount root_type root_device root_uuid inventory device type filesystem size uuid ro number
   local selected answer template rendered
   local -a partitions=() uuids=()
@@ -62,14 +65,15 @@ configure() (
     fi
 
     uuid="${uuids[REPLY - 1]}"
-    template="$(< "$source/timeshift.json")"
+    template="$(< "$template_dir/timeshift.json")"
     rendered="$(mktemp)"
     trap 'rm -f -- "$rendered"; stop_sudo_keepalive' EXIT
     printf '%s\n' "${template//@BACKUP_DEVICE_UUID@/$uuid}" > "$rendered"
 
     authorize_sudo false
+    # install reutiliza los archivos idénticos y numera el respaldo si los sustituye.
     run_as_root install -C -m 644 --backup=numbered -T "$rendered" "$config"
-    run_as_root install -C -m 644 --backup=numbered -T "$source/timeshift-hourly" "$cron"
+    run_as_root install -C -m 644 --backup=numbered -T "$template_dir/timeshift-hourly" "$cron"
     print_message success "Snapshot destination and cron configured on $selected" 3
     return
   done
@@ -80,7 +84,7 @@ main() {
   case "${1:-}" in
     install)
       print_message subtitle 'Timeshift' 2
-      install_apt_packages timeshift
+      install_apt_packages --authorize "${2:-true}" timeshift
       print_message success 'Timeshift installed' 3
       ;;
     configure)

@@ -6,6 +6,23 @@ consultar la [arquitectura](OVERVIEW.md#arquitectura), el
 [contrato funcional](INSTALLATION.md) y el [catálogo](COMPONENTS.md).
 Solo se modifica cuando cambia una convención.
 
+## Simplicidad y responsabilidades
+
+- Escribir el flujo directo con los comandos del sistema y las funciones de
+  `core/` que ya resuelvan la operación. Los perfiles ordenan los pasos y cada
+  componente reúne los detalles de su herramienta.
+- Mantener en `core/` los mecanismos que comparten varios consumidores, como
+  APT, privilegios y gestión de archivos. Extraer código cuando separe una
+  responsabilidad concreta o elimine una duplicación real.
+- Apoyarse en el resultado del comando que realiza la operación. Añadir una
+  comprobación separada solo si detecta un fallo concreto que el comando o el
+  mecanismo compartido dejarían pasar. Comprobar cada precondición en el
+  punto donde se usa.
+- Añadir archivos de estado, bloqueos o recuperación propia solo si el
+  contrato actual los necesita. Antes de cerrar un cambio, revisar qué
+  comprobaciones, funciones y archivos pueden quitarse conservando el
+  comportamiento pedido y la protección de los datos existentes.
+
 ## Lenguaje y nombres
 
 - Escribir los comentarios y la documentación en español, aplicando las
@@ -27,10 +44,14 @@ Los ejecutables comienzan con `#!/usr/bin/env bash` y `set -Eeuo pipefail`.
 Incluyen un encabezado breve con propósito, dependencias, efectos secundarios e
 interfaz. Terminan con `main "$@"`.
 
-El `main` permite leer las fases del proceso. Separar detalles en funciones con
-una responsabilidad concreta; no crear envoltorios que solo oculten una línea
-sin aportar significado. Los puntos de entrada de pruebas pueden ser secuencias
-lineales cuando eso resulte más claro.
+Mantener en `main` la selección de la acción y los mensajes generales de la
+interfaz. Delegar las operaciones en funciones con nombres explícitos, como
+`install`, `configure`, `verify` o `update`. Una llamada directa a `core/`
+basta cuando resuelve el paso completo. Pasar como argumentos el modo, las
+rutas y las demás entradas que necesitan las funciones. Reservar las variables
+de estado compartido para operaciones que las necesiten, como la limpieza al
+salir. Los puntos de entrada de pruebas pueden ser secuencias lineales cuando
+eso resulte más claro.
 
 Usar dos espacios de indentación, líneas en blanco entre funciones y entre
 fases distintas, y bloques `if` y `case` legibles. No acumular asignaciones,
@@ -75,10 +96,10 @@ Cada componente declara las cinco en su `case` de entrada. Las acciones aún sin
 implementar pueden compartir una rama.
 El perfil decide el orden de los componentes. Si `install` o `configure` no
 requieren trabajo en un componente, esa acción puede terminar correctamente
-sin salida. Cada perfil y componente muestra los títulos y la confirmación de
-éxito en la rama del `case` que ejecuta la acción. Las funciones de ejecución
-emiten diagnósticos y avisos ligados a un resultado concreto, como un respaldo
-creado o los paquetes que faltan.
+sin salida. Cada rama de `main` muestra los títulos, subtítulos y confirmaciones
+generales de éxito alrededor de las llamadas que ejecutan la acción. Las
+funciones emiten los mensajes que dependen de lo que sucede durante la
+ejecución, como errores, respaldos creados o resultados de una selección.
 Si un perfil todavía no tiene pasos, su etiqueta lo indica y las fases de
 instalación, configuración y cierre terminan sin cambios. Las demás acciones
 del contrato que todavía no están implementadas devuelven `2` con un diagnóstico.
@@ -86,10 +107,10 @@ El contrato interno no añade opciones públicas al instalador.
 
 El instalador valida el entorno común antes de ejecutar perfiles. El despacho
 interno utiliza las acciones declaradas en el repositorio. Cada componente
-valida las precondiciones de su acción, inspecciona el estado antes
-de modificarlo y comprueba el resultado observable. Una acción `verify`
-independiente permite consultar el estado sin modificarlo. Las acciones `install`
-y `configure` verifican su resultado aunque el perfil no invoque `verify`.
+valida las precondiciones de su acción y verifica los cambios que realiza.
+Si el comando o el mecanismo compartido ya ofrece esa garantía, su resultado
+basta. Una acción `verify` independiente permite consultar el estado sin
+modificarlo.
 La idempotencia se aplica a operaciones repetibles y las excepciones quedan
 descritas en el contrato funcional. Evitar módulos sin consumidores y
 abstracciones para necesidades hipotéticas.

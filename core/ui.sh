@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # Presentación en terminal. Solo para importar; sin manejadores de señales ni opciones de Bash.
 
-CORE_SELECTED_OPTIONS=()
-
 # print_message TIPO MENSAJE [SANGRÍA]; cada nivel de sangría añade dos espacios.
 print_message() {
   local type="$1"
@@ -109,11 +107,12 @@ print_header() {
   printf '  +--------------------------------------+\n\n'
 }
 
-# Recibe etiquetas y devuelve los índices seleccionados en CORE_SELECTED_OPTIONS.
+# Recibe el nombre del array de salida seguido de las etiquetas y marca los índices elegidos.
 # Solo redibuja las filas de opciones, sin borrar la pantalla ni ocultar el cursor.
 select_options() {
+  local -n selection_result="$1"
+  shift
   local options=("$@")
-  local selected=()
   local cursor=0
   local index
   local pointer
@@ -122,7 +121,7 @@ select_options() {
   local size columns=80 max_label label
   local color focus_color='' selected_color='' reset=''
 
-  CORE_SELECTED_OPTIONS=()
+  selection_result=()
 
   if [[ ! -t 0 || ! -t 1 || -z "${TERM:-}" || "$TERM" == dumb ]]; then
     return 4
@@ -144,10 +143,6 @@ select_options() {
   # Reservamos ocho columnas para el cursor y la casilla y una para evitar saltos de línea.
   max_label=$((columns - 9))
 
-  for index in "${!options[@]}"; do
-    selected[index]=false
-  done
-
   while true; do
     for index in "${!options[@]}"; do
       pointer=' '
@@ -157,7 +152,7 @@ select_options() {
         pointer='>'
         color="$focus_color"
       fi
-      if [[ "${selected[index]}" == true ]]; then
+      if [[ -n "${selection_result[index]:-}" ]]; then
         checkbox='x'
         color="$selected_color"
       fi
@@ -189,10 +184,10 @@ select_options() {
         cursor=$(( (cursor + 1) % ${#options[@]} ))
         ;;
       ' ')
-        if [[ "${selected[cursor]}" == true ]]; then
-          selected[cursor]=false
+        if [[ -n "${selection_result[cursor]:-}" ]]; then
+          unset 'selection_result[cursor]'
         else
-          selected[cursor]=true
+          selection_result[cursor]=true
         fi
         ;;
       '')
@@ -206,11 +201,5 @@ select_options() {
 
     # Retrocede sobre las filas recién impresas; el siguiente dibujo las sobrescribe.
     printf '\033[%dA\r' "${#options[@]}"
-  done
-
-  for index in "${!options[@]}"; do
-    if [[ "${selected[index]}" == true ]]; then
-      CORE_SELECTED_OPTIONS+=("$index")
-    fi
   done
 }

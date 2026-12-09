@@ -12,8 +12,6 @@ readonly REPO_DIR
 source "$REPO_DIR/core/ui.sh"
 # shellcheck source=../../core/common.sh
 source "$REPO_DIR/core/common.sh"
-# shellcheck source=../../core/system.sh
-source "$REPO_DIR/core/system.sh"
 
 CORE_SCRIPT_NAME='antidote'
 readonly ANTIDOTE_RELEASE='v2.4.0'
@@ -43,8 +41,7 @@ verify_checkout() {
 }
 
 install_antidote() {
-  local checkout="$1"
-  local download="$ANTIDOTE_TEMP_DIR/antidote"
+  local checkout="$1" download="$2"
 
   if [[ -e "$checkout" || -L "$checkout" ]]; then
     verify_checkout "$checkout"
@@ -58,12 +55,10 @@ install_antidote() {
 }
 
 generate_loader() {
-  local data_dir="$1"
-  local antidote_script="$2/antidote.zsh"
-  local list_name="$3"
+  local data_dir="$1" antidote_script="$2" list_name="$3" temp_dir="$4"
   local plugin_list="$REPO_DIR/config/antidote/$list_name.txt"
   local loader="$data_dir/$list_name.zsh"
-  local candidate="$ANTIDOTE_TEMP_DIR/$list_name.zsh"
+  local candidate="$temp_dir/$list_name.zsh"
 
   # Antidote lee la lista por la entrada estándar y escribe el código de carga por la salida estándar.
   # Los argumentos posicionales se expanden dentro de Zsh.
@@ -81,7 +76,7 @@ generate_loader() {
   fi
 }
 
-install_plugins() {
+install() {
   local data_dir="${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/antidote"
   local checkout="$data_dir/$ANTIDOTE_RELEASE"
   local lock_fd
@@ -95,18 +90,19 @@ install_plugins() {
   # El bloqueo del directorio serializa las instalaciones hasta que sale el script.
   exec {lock_fd}<"$data_dir"
   flock -x "$lock_fd"
+  # Crea los temporales junto al destino para publicarlos por renombrado.
   ANTIDOTE_TEMP_DIR="$(mktemp -d -- "$data_dir/.install.XXXXXXXX")"
 
-  install_antidote "$checkout"
-  generate_loader "$data_dir" "$checkout" plugins-pre-compinit
-  generate_loader "$data_dir" "$checkout" plugins-post-compinit
+  install_antidote "$checkout" "$ANTIDOTE_TEMP_DIR/antidote"
+  generate_loader "$data_dir" "$checkout/antidote.zsh" plugins-pre-compinit "$ANTIDOTE_TEMP_DIR"
+  generate_loader "$data_dir" "$checkout/antidote.zsh" plugins-post-compinit "$ANTIDOTE_TEMP_DIR"
 }
 
 main() {
   case "${1:-}" in
     install)
       print_message subtitle 'Antidote' 2
-      install_plugins
+      install
       print_message success 'Antidote and Zsh plugins ready' 3
       ;;
     configure)

@@ -38,30 +38,6 @@ cleanup() {
   fi
 }
 
-install_dependencies() {
-  require_commands apt-get dpkg-query
-  if ! apt_package_is_installed fontconfig || ! apt_package_is_installed libarchive-tools; then
-    authorize_sudo "$1"
-    install_apt_packages fontconfig libarchive-tools
-  fi
-  require_commands fc-cache fc-list bsdtar
-}
-
-download_verified() {
-  local url="$1" destination="$2" checksum="$3"
-
-  if command -v curl >/dev/null; then
-    run_command --indent curl --proto '=https' --proto-redir '=https' -fsSL "$url" -o "$destination"
-  elif command -v wget >/dev/null; then
-    run_command --indent wget --https-only -qO "$destination" "$url"
-  else
-    exit_with_error 4 'curl or wget is required to download fonts'
-  fi
-  if ! printf '%s  %s\n' "$checksum" "$destination" | sha256sum --check --status; then
-    exit_with_error 5 "font download checksum does not match: ${destination##*/}"
-  fi
-}
-
 stage_font_archive() {
   local staging="$1" url="$2" checksum="$3" pattern="$4" strip_components="$5"
   local archive="$staging.archive"
@@ -96,8 +72,7 @@ font_checksums() (
 install_family() {
   local name="$1" release_dir="$2" stage="$3"
   local assets="$FONTS_ASSET_DIR/$release_dir"
-  local staging="$FONTS_TEMP_DIR/$release_dir"
-  local font filename resource
+  local staging font filename resource
   shift 3
 
   print_message subtitle "$name" 2
@@ -107,6 +82,12 @@ install_family() {
       exit_with_error 5 "$name cached files could not be verified; they were preserved"
     fi
   else
+    if [[ -z "$FONTS_TEMP_DIR" ]]; then
+      mkdir -p -- "$FONTS_ASSET_DIR"
+      # Usa el mismo sistema de archivos que la caché para publicar por renombrado.
+      FONTS_TEMP_DIR="$(mktemp -d -- "$FONTS_ASSET_DIR/.install.XXXXXXXX")"
+    fi
+    staging="$FONTS_TEMP_DIR/$release_dir"
     mkdir -- "$staging"
     "$stage" "$staging" "$@"
     font_checksums "$staging" > "$staging/SHA256SUMS"
@@ -125,7 +106,6 @@ install_family() {
 verify_fonts() {
   local available font
 
-  require_commands fc-list
   available="$(fc-list --format '%{file}\n')"
   for font in 'MesloLGSNerdFontMono-Regular.ttf' 'Monaspace Krypton Var.ttf' 'FiraCodeiScript-Regular.ttf'; do
     if ! grep -Fxq -- "$FONTS_LINK_DIR/$font" <<< "$available"; then
@@ -134,14 +114,19 @@ verify_fonts() {
   done
 }
 
-configure_fonts() {
+install() {
+  local non_interactive="$1"
+
+  install_apt_packages --authorize "$non_interactive" fontconfig libarchive-tools
+  require_commands fc-cache fc-list bsdtar
+}
+
+configure() {
   require_commands bsdtar sha256sum fc-cache fc-list
   if [[ "$FONTS_DATA_DIR" != /* || "$FONTS_DATA_DIR" == *$'\n'* ]]; then
     exit_with_error 4 'invalid font data directory'
   fi
   initialize_resources
-  mkdir -p -- "$FONTS_ASSET_DIR"
-  FONTS_TEMP_DIR="$(mktemp -d -- "$FONTS_ASSET_DIR/.install.XXXXXXXX")"
 
   install_family 'MesloLGS Nerd Font Mono' "meslo-$MESLO_VERSION" stage_font_archive "$MESLO_URL" "$MESLO_SHA256" \
     'MesloLGSNerdFontMono-*.ttf' 0
@@ -159,14 +144,15 @@ main() {
       ;;
     install)
       print_message title 'Fonts' 1
-      install_dependencies "${2:-true}"
+      install "${2:-true}"
       ;;
     configure)
       printf '\n'
       print_message title 'Fonts' 1
-      configure_fonts
+      configure
       ;;
     verify)
+      require_commands fc-list
       verify_fonts
       ;;
     finish)

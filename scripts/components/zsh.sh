@@ -23,11 +23,11 @@ trap 'report_error "$LINENO"' ERR
 configure() {
   local shell_path account current_shell previous_file
 
-  require_commands zsh chsh getent grep
+  require_commands chsh grep
   if [[ -n "${ZDOTDIR:-}" && "$ZDOTDIR" != "$HOME" ]]; then
     exit_with_error 4 'custom ZDOTDIR is not supported'
   fi
-  shell_path="$(command -v zsh)"
+  shell_path="$(command -v zsh)" || exit_with_error 4 'required command is unavailable: zsh'
   if ! grep -Fxq -- "$shell_path" /etc/shells; then
     exit_with_error 4 'Zsh must be listed in /etc/shells'
   fi

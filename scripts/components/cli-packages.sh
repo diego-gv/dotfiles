@@ -24,17 +24,12 @@ trap 'report_error "$LINENO"' ERR
 readonly TERMINAL_APT_PACKAGES=(bat btop eza fastfetch fzf vim zsh)
 readonly TERMINAL_APT_COMMANDS=(batcat btop eza fastfetch fzf vim zsh)
 
-install_terminal_packages() {
-  require_commands apt-get dpkg-query
-  install_apt_packages "${TERMINAL_APT_PACKAGES[@]}"
-  require_commands "${TERMINAL_APT_COMMANDS[@]}"
-}
-
 main() {
   case "${1:-}" in
     install)
       print_message subtitle 'APT packages' 2
-      install_terminal_packages
+      install_apt_packages "${TERMINAL_APT_PACKAGES[@]}"
+      require_commands "${TERMINAL_APT_COMMANDS[@]}"
       print_message success 'Ready' 3
       ;;
     configure)

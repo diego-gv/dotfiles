@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Diagnósticos y comprobaciones de valores y comandos compartidos. Solo para importar; sin manejadores ni opciones de Bash.
+# Diagnósticos, comprobaciones y descargas compartidas. Solo para importar.
 # Quien importa el módulo define CORE_SCRIPT_NAME para identificar sus errores.
 # Requiere core/ui.sh para presentar los mensajes.
 
@@ -25,16 +25,27 @@ require_commands() {
   done
 }
 
-contains_value() {
-  local expected="$1"
-  local value
+# Recibe la ruta explícita del script, la acción y sus argumentos.
+run_component() {
+  local script="$1" component="${1##*/}"
   shift
 
-  for value in "$@"; do
-    if [[ "$value" == "$expected" ]]; then
-      return 0
-    fi
-  done
+  bash "$script" "$@" ||
+    exit_with_error "$?" "component ${component%.sh} failed during $1"
+}
 
-  return 1
+download_verified() {
+  local url="$1" destination="$2" checksum="$3"
+
+  if command -v curl >/dev/null; then
+    run_command --indent curl --proto '=https' --proto-redir '=https' -fsSL "$url" -o "$destination"
+  elif command -v wget >/dev/null; then
+    run_command --indent wget --https-only -qO "$destination" "$url"
+  else
+    exit_with_error 4 'curl or wget is required to download files'
+  fi
+
+  if ! printf '%s  %s\n' "$checksum" "$destination" | sha256sum --check --status; then
+    exit_with_error 5 "download checksum does not match: ${destination##*/}"
+  fi
 }

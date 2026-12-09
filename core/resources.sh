@@ -119,7 +119,7 @@ backup_link_destination() {
 manage_link() {
   local key="$1" source_path="$2" destination="$3"
   local record_dir="$CORE_STATE_DIR/$key"
-  local temporary_dir previous
+  local temporary_dir previous=absent
   local -A metadata=()
 
   if [[ ! "$key" =~ ^[a-z][a-z0-9-]*$ || "$source_path" != /* || "$destination" != /* ||
@@ -144,22 +144,21 @@ manage_link() {
       fi
       return
     fi
+    previous="${metadata[previous]}"
   else
     # Un enlace correcto preexistente se conserva sin atribuirse su creación.
     if [[ -L "$destination" && "$(readlink -- "$destination")" == "$source_path" ]]; then
       return
     fi
-    previous=absent
     if [[ -e "$destination" || -L "$destination" ]]; then
       previous="$(stat -c '%d:%i' -- "$destination")"
     fi
     temporary_dir="$(mktemp -d "$CORE_STATE_DIR/.link.XXXXXX")"
     write_link_metadata "$temporary_dir" "$source_path" "$destination" "$previous" false
     mv -T -- "$temporary_dir" "$record_dir"
-    read_link_metadata "$record_dir" metadata
   fi
 
-  backup_link_destination "$record_dir" "$destination" "${metadata[previous]}"
+  backup_link_destination "$record_dir" "$destination" "$previous"
 
   mkdir -p -- "$(dirname -- "$destination")"
   if [[ -e "$destination" || -L "$destination" ]]; then
@@ -169,5 +168,5 @@ manage_link() {
   else
     ln -sT -- "$source_path" "$destination"
   fi
-  write_link_metadata "$record_dir" "$source_path" "$destination" "${metadata[previous]}" true
+  write_link_metadata "$record_dir" "$source_path" "$destination" "$previous" true
 }

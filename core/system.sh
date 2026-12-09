@@ -47,22 +47,19 @@ run_as_root() {
   fi
 }
 
-apt_package_is_installed() {
-  local status
-
-  # dpkg puede conservar registros de paquetes desinstalados.
-  if ! status="$(dpkg-query --show --showformat='${db:Status-Status}' -- "$1" 2>/dev/null)"; then
-    return 1
-  fi
-  [[ "$status" == installed ]]
-}
-
 install_apt_packages() {
-  local package
+  local package status authorization=''
   local missing=()
 
+  # Los perfiles que ya autorizaron sudo pueden omitir esta opción.
+  if [[ "${1:-}" == --authorize ]]; then
+    authorization="$2"
+    shift 2
+  fi
+  require_commands apt-get dpkg-query
   for package in "$@"; do
-    if ! apt_package_is_installed "$package"; then
+    if ! status="$(dpkg-query --show --showformat='${db:Status-Status}' -- "$package" 2>/dev/null)" ||
+       [[ "$status" != installed ]]; then
       missing+=("$package")
     fi
   done
@@ -72,16 +69,13 @@ install_apt_packages() {
     return
   fi
 
+  if [[ -n "$authorization" ]]; then
+    authorize_sudo "$authorization"
+  fi
   print_message info "Installing from APT: ${missing[*]}" 3
   run_as_root apt-get update
   run_as_root env DEBIAN_FRONTEND=noninteractive \
     apt-get install -y --no-install-recommends -- "${missing[@]}"
-
-  for package in "${missing[@]}"; do
-    if ! apt_package_is_installed "$package"; then
-      exit_with_error 1 "APT package verification failed: $package"
-    fi
-  done
 }
 
 authorize_sudo() {
