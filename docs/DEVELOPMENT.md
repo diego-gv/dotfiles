@@ -48,13 +48,13 @@ paquetes y configurar su shell.
 La copia de trabajo se monta en `/workspace` en solo lectura y el contexto de construcción
 se limita a `.docker/` para reutilizar las capas de dependencias.
 
-El [punto de entrada](../.docker/entrypoint.sh) hace dos instalaciones del
-perfil `terminal`. Cada componente verifica su resultado. Entre ejecuciones,
-compara el registro de dpkg y el listado con fechas de `/usr/local/bin` para detectar
-reinstalaciones o reescrituras de binarios.
+El [punto de entrada](../.docker/entrypoint.sh) hace dos instalaciones de los
+perfiles `terminal` y `system`. Cada componente verifica su resultado. Entre
+ejecuciones, compara el registro de dpkg y el listado con fechas de
+`/usr/local/bin` para detectar reinstalaciones o reescrituras de binarios.
 Ambas ejecuciones también pasan por la fase de configuración del instalador,
 pero no hay comprobaciones automáticas específicas de enlaces, respaldos,
-shell predeterminada o comportamiento de Zsh.
+shell predeterminada, comportamiento de Zsh o configuración de Timeshift.
 
 Las instalaciones y comprobaciones se realizan dentro del contenedor. Se elimina al terminar, incluso si falla. No se ejecutan instalaciones
 en el sistema anfitrión.
@@ -123,6 +123,17 @@ para preparar cada escenario dentro de un contenedor desechable y ejecutar
   valores de prueba sin credenciales reales.
 
 Estos escenarios de configuración no tienen cobertura automática.
+
+Para revisar el perfil `system`, comprobar que `--non-interactive` instala
+Timeshift y omite la configuración con un aviso. En una terminal, ejecutar el
+perfil sin `--non-interactive` y revisar que se puede omitir la selección y
+que la raíz no aparece. En una instalación limpia, elegir una partición y
+comprobar que el JSON contiene su UUID, que cron ejecuta la comprobación de
+Timeshift y que una segunda aplicación con la misma partición conserva los
+archivos.
+Con un JSON o una tarea previos, comprobar que se conservan al rechazar la
+configuración y que se respalda cada archivo sustituido al aceptarla.
+BTRFS se revisa desde Timeshift.
 
 Para revisar el perfil `fonts`, ejecutar
 `bash /workspace/install.sh --profile fonts --non-interactive --yes` desde

@@ -29,7 +29,7 @@
 
     <text x="24" y="161" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">── Profiles ────────────────────────────</text>
     <text x="24" y="197" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#eeeeec">↑/↓: move | Space: toggle | ↵: continue | Esc/q: cancel</text>
-    <text x="56" y="233" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#ad7fa8">[x] system (no steps yet) - System administration and protection</text>
+    <text x="56" y="233" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#ad7fa8">[x] system - System administration and protection</text>
     <text x="40" y="251" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#ad7fa8">&gt; [x] terminal - Shell, prompt and command-line tools</text>
     <text x="56" y="269" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#eeeeec">[ ] developer (no steps yet) - Development tools</text>
     <text x="56" y="287" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#eeeeec">[ ] desktop (no steps yet) - Desktop applications and configuration</text>
@@ -41,7 +41,7 @@
 
     <text x="24" y="431" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">── Installation ────────────────────────────</text>
     <text x="40" y="467" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">System</text>
-    <text x="40" y="485" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#34e2e2">› system: no steps implemented.</text>
+    <text x="40" y="485" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" fill="#8ae234">✓ Timeshift installed</text>
 
     <text x="40" y="521" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#729fcf">Terminal</text>
     <text x="56" y="539" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#eeeeec">APT packages</text>

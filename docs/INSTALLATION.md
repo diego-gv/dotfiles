@@ -120,15 +120,16 @@ abajo conserva los respaldos y metadatos de configuración; no es un log de ejec
 ### Privilegios
 
 - El bootstrap autoriza sudo antes de preparar Git.
-- Después de confirmar la instalación, cada perfil autoriza sudo en las fases que lo
-  requieren. `terminal` lo hace al instalar paquetes y al configurar la shell.
-  `fonts` lo autoriza solo si faltan sus paquetes APT.
+- Después de confirmar la instalación, `terminal` autoriza sudo al instalar
+  paquetes y al configurar la shell. `system` lo autoriza si falta Timeshift y
+  también al confirmar una escritura de su configuración inicial. `fonts` lo
+  autoriza solo si faltan sus paquetes APT.
 - En modo no interactivo se requiere autorización previa o ejecución como administrador.
   El bootstrap, a diferencia del instalador, siempre rechaza la ejecución como administrador.
-- Los comandos privilegiados usan `sudo -n`; nunca preguntan desde un componente.
+- Los comandos privilegiados usan `sudo -n` después de que se autorice sudo.
 - Se renueva la autorización cada 30 segundos durante la fase que la necesita.
-  El perfil detiene esa tarea al salir de la fase y el bootstrap detiene la suya
-  antes de abrir el instalador.
+  La tarea se detiene al salir de la fase y el bootstrap detiene la suya antes
+  de abrir el instalador.
   La política local puede impedir reutilizarla: no se garantiza una sola pregunta
   con cualquier configuración de sudo.
 
@@ -208,6 +209,38 @@ Para actualizar un plugin compartido, se revisa el cambio de commit en la
 la versión y el commit fijados en su [componente](../scripts/components/antidote.sh).
 Tras actualizar el clon, vuelve a ejecutar `bash install.sh --profile terminal`
 para aplicar esas referencias. Las copias del gestor de versiones anteriores se conservan.
+
+## Instantáneas del sistema
+
+Ejecutar `bash install.sh --profile system` para instalar Timeshift y, en modo
+interactivo, aplicar su configuración inicial. Si hay un JSON o una tarea de
+Timeshift previos, el perfil pide permiso para aplicar la configuración del
+repositorio. Cada archivo que sustituye se respalda junto al original con
+un sufijo numerado, por ejemplo `timeshift.json.~1~`. Al rechazar el cambio,
+se conserva la configuración existente.
+
+El selector ofrece particiones Linux accesibles en modo escritura, con UUID
+y distintas de la raíz. Se recomienda un disco separado. La opción `Skip`
+omite la configuración. Si falta un destino compatible, el perfil avisa y
+termina.
+
+Elegir una partición aplica la [plantilla versionada](../config/timeshift/timeshift.json)
+en modo rsync con 7 instantáneas diarias, 4 semanales y 2 mensuales. El perfil
+inserta el UUID elegido en
+`/etc/timeshift/timeshift.json`. También instala
+`/etc/cron.d/timeshift-hourly`. El servicio de cron debe estar activo para
+ejecutar esa tarea.
+
+Los ajustes posteriores y la configuración para BTRFS se gestionan desde
+Timeshift.
+
+En modo no interactivo no se pregunta: se instala Timeshift y se omite la
+configuración con un aviso. `--yes` no sustituye esas preguntas; solo confirma la
+instalación. Para completar la configuración, ejecutar el perfil sin
+`--non-interactive` o usar Timeshift manualmente.
+
+Las instantáneas no sustituyen respaldos de datos fuera de su alcance. La
+restauración es manual y explícita.
 
 ## Fuentes de usuario
 

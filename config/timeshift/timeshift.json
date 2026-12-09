@@ -1,0 +1,11 @@
+{
+  "backup_device_uuid": "@BACKUP_DEVICE_UUID@",
+  "do_first_run": "false",
+  "btrfs_mode": "false",
+  "schedule_daily": "true",
+  "schedule_weekly": "true",
+  "schedule_monthly": "true",
+  "count_daily": "7",
+  "count_weekly": "4",
+  "count_monthly": "2"
+}

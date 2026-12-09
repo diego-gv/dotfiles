@@ -16,7 +16,7 @@ modificar el equipo.
 
 | Perfil | Responsabilidad | Estado |
 | --- | --- | --- |
-| `system` | Administración y protección del sistema. | Disponible sin pasos |
+| `system` | Administración y protección del sistema. | Disponible |
 | `terminal` | Shell, prompt y herramientas de consola. | Disponible |
 | `developer` | Herramientas de desarrollo. | Disponible sin pasos |
 | `desktop` | Aplicaciones y configuración gráfica. | Disponible sin pasos |
@@ -61,7 +61,7 @@ parte del componente, no son componentes separados.
 
 | Perfil | Componente | Método previsto | Descripción | Estado | Pendiente |
 | --- | --- | --- | --- | :---: | --- |
-| `system` | Timeshift | APT de Ubuntu | Instantáneas del sistema. | | Definir comportamiento de actualización sin Timeshift. |
+| `system` | [Timeshift](../scripts/components/timeshift.sh) | APT de Ubuntu | Instantáneas del sistema, con elección del destino en la configuración inicial. | ✅ | BTRFS y dispositivos cifrados, manuales. |
 | `terminal` | [Zsh](../scripts/components/zsh.sh) (`zsh`) | [Lote APT de terminal](../scripts/components/cli-packages.sh) | Shell interactiva; configuración enlazada, con respaldo y cambio de shell predeterminada. | ✅ | |
 | `terminal` | [Antidote](../scripts/components/antidote.sh) | Git oficial, versión y commit fijados | Gestor de plugins de Zsh. Prepara la carga durante la instalación. | ✅ | |
 | `terminal` | [Starship](../scripts/components/starship.sh) | [Binario oficial](https://github.com/starship/starship/releases) `x86_64-unknown-linux-musl`, con versión y SHA-256 fijados | Prompt de terminal; configuración enlazada y activación desde Zsh. | ✅ | Selección de la fuente en el emulador. |
@@ -189,13 +189,16 @@ al que selecciona el [instalador oficial](https://starship.rs/install.sh) para L
   `fonts` y seleccionarla en el emulador de terminal.
 
 
-**Planificado — Timeshift:** retención inicial de 7 instantáneas diarias,
-4 semanales y 2 mensuales. Se prevé una instantánea antes de una actualización
-gestionada del sistema; la restauración será manual y explícita.
+**Actual — Timeshift:** el perfil `system` instala el paquete APT y, en modo
+interactivo, permite configurar el destino y la programación de las
+[instantáneas del sistema](INSTALLATION.md#instantáneas-del-sistema).
+La restauración es manual y explícita.
 
-**Por decidir:** permitir o bloquear esa actualización sin Timeshift.
-Sus instantáneas no sustituyen respaldos de datos fuera de su alcance.
-La actualización del clon descrita en la guía de instalación no crea instantáneas.
+**Planificado:** se prevé una instantánea antes de una actualización gestionada
+del sistema. Esa actualización aún no existe. **Por decidir:** si se permite o se
+bloquea cuando Timeshift no esté configurado. Sus instantáneas no sustituyen
+respaldos de datos fuera de su alcance. La actualización del clon descrita en la
+guía de instalación no crea instantáneas.
 
 Para fuentes oficiales y tratamiento de secretos, aplicar las
 [políticas generales](OVERVIEW.md#seguridad).

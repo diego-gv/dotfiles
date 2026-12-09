@@ -102,10 +102,14 @@ privado versionado como `v1` y bloqueo exclusivo mediante `flock` durante cada
 componente de configuración. No se interpreta el registro como código.
 Su ubicación, conflictos y límites se describen en
 [Instalación](INSTALLATION.md#configuración-y-entrada-en-zsh).
+Timeshift guarda los [respaldos de su configuración](INSTALLATION.md#instantáneas-del-sistema)
+junto a los archivos que sustituye bajo `/etc`.
 
 ## Configuración compartida y local
 
-- Enlazar la configuración versionada desde su ubicación en el clon.
+- Enlazar la configuración versionada desde su ubicación en el clon cuando la
+  herramienta admite el enlace. Cuando necesita una copia local con valores
+  del equipo, generarla a partir de la plantilla versionada.
 - Admitir extensiones locales solo cuando la herramienta pueda cargarlas.
 - Mantener las extensiones y los archivos sensibles fuera del repositorio.
 - El usuario crea y mantiene las plantillas sensibles; no hay enlaces inversos
