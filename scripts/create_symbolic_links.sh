@@ -25,12 +25,16 @@ create_symlinks() {
         ["starship/starship.toml"]="${XDG_CONFIG_HOME}/starship/starship.toml"
         ["fzf/fzf-preview.zsh"]="${XDG_CONFIG_HOME}/fzf/fzf-preview.sh"
         ["bat/config"]="${XDG_CONFIG_HOME}/bat/config"
+        ["agents/AGENTS.md"]="${XDG_CONFIG_HOME}/opencode/AGENTS.md"
+        ["agents/opencode/agents"]="${XDG_CONFIG_HOME}/opencode/agents"
     )
 
     local i=""
     local sourceFile=""
     local targetFile=""
     local skipQuestions=false
+    local linkCommand
+    local targetDir
 
     # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -42,7 +46,7 @@ create_symlinks() {
     for i in "${!FILES_TO_SYMLINK[@]}"; do
 
         sourceFile="$(cd .. && pwd)/src/$i"
-		targetFile=${FILES_TO_SYMLINK[$i]}
+        targetFile=${FILES_TO_SYMLINK[$i]}
         targetDir=$(dirname "$targetFile")
 
         if [ ! -e "$targetDir" ] ; then
@@ -51,11 +55,11 @@ create_symlinks() {
 
         fi
 
+        printf -v linkCommand '%q ' ln -fsT -- "$sourceFile" "$targetFile"
+
         if [ ! -e "$targetFile" ] || $skipQuestions; then
 
-            execute \
-                "ln -fs $sourceFile $targetFile" \
-                "$targetFile → $sourceFile"
+            execute "$linkCommand" "$targetFile → $sourceFile"
 
         elif [ "$(readlink "$targetFile")" == "$sourceFile" ]; then
             print_success "$targetFile → $sourceFile"
@@ -68,9 +72,7 @@ create_symlinks() {
 
                     rm -rf "$targetFile"
 
-                    execute \
-                        "ln -fs $sourceFile $targetFile" \
-                        "$targetFile → $sourceFile"
+                    execute "$linkCommand" "$targetFile → $sourceFile"
 
                 else
                     print_error "$targetFile → $sourceFile"

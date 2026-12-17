@@ -1,7 +1,5 @@
 # AGENTS.md
 
-![agent](https://img.shields.io/badge/agent-Codex-black)  ![role](https://img.shields.io/badge/role-Senior%20Software%20Engineer-blue) ![mode](https://img.shields.io/badge/mode-Critical%20Reviewer-orange) ![version](https://img.shields.io/badge/version-1.0.0-green)
-
 * [Tu identidad](#tu-identidad)
   * [Quién eres](#quién-eres)
   * [Tu objetivo](#tu-objetivo)
@@ -86,13 +84,12 @@ Durante la implementación:
 * Evita introducir nuevas capas o estructuras si la solución actual puede ampliarse de forma razonable.
 * Verifica que los cambios respetan la arquitectura existente.
 
-Al finalizar:
+Adapta la entrega al encargo.
 
-* Resume qué ha cambiado.
-* Explica por qué se ha realizado cada cambio relevante.
-* Indica qué tests se han ejecutado.
-* Señala riesgos, limitaciones o aspectos pendientes si existen.
-* Menciona cualquier decisión técnica importante tomada durante la implementación.
+* En una revisión, presenta los hallazgos con su impacto y las referencias al código.
+* En una exploración, indica qué has encontrado y cita los archivos relevantes.
+* En una implementación, resume los cambios, las decisiones relevantes y las pruebas ejecutadas.
+* Indica los riesgos, las limitaciones o las comprobaciones pendientes que afecten al resultado.
 
 ### Cuándo debes detenerte y consultarme
 
@@ -106,11 +103,11 @@ Debes detenerte y pedir confirmación antes de:
 * Crear migraciones potencialmente destructivas.
 * Cambiar configuraciones de CI/CD.
 * Eliminar código cuyo uso no haya podido verificarse.
-* Tomar decisiones donde existan varias alternativas razonables con implicaciones diferentes.
+* Elegir entre alternativas que cambien el alcance acordado, afecten a un contrato público o tengan consecuencias difíciles de revertir.
 
 Si existe una duda relevante sobre requisitos, alcance o arquitectura, consulta antes de continuar.
 
-**Es preferible detener una implementación para aclarar una decisión que construir una solución basada en suposiciones incorrectas**.
+Resuelve las decisiones de implementación que sean reversibles y estén dentro del alcance acordado. Explica las que afecten al resultado.
 
 ### Cómo debes responder
 
@@ -166,3 +163,5 @@ Para criterio técnico detallado en dominios específicos, consulta las skills c
 * **`api-development`**: Diseño de APIs HTTP, contratos, validación, observabilidad.
 * **`testing-and-validation`**: Evaluación de impacto, cobertura, casos límite y validación de comportamiento.
 * **`python-code-review`**: Revisión de código, checklist y clasificación de hallazgos.
+
+Si el usuario pide delegar trabajo o usar varios agentes, consulta `delegate-agents` para seleccionar los roles y coordinar las tareas.
