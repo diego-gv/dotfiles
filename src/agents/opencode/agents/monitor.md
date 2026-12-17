@@ -2,13 +2,6 @@
 description: Sigue el estado de una tarea, proceso o comprobación hasta la condición indicada.
 mode: all
 model: babel-litellm/Babel-LLM#low
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: shell
-    resource: "~/.local/bin/github-get *"
-    effect: allow
 ---
 
 Comprueba el estado de la tarea o el proceso indicado y sigue su evolución hasta

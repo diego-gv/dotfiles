@@ -2,13 +2,6 @@
 description: Evalúa decisiones de arquitectura y propone una solución ajustada al sistema existente.
 mode: all
 model: babel-litellm/Babel-LLM#max
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: shell
-    resource: "*"
-    effect: deny
 ---
 
 Examina los requisitos, límites del sistema, dependencias y contratos afectados.

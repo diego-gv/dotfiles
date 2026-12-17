@@ -45,6 +45,57 @@
         { "action": "shell", "resource": "gh pr checks", "effect": "allow" },
         { "action": "shell", "resource": "gh pr checks *", "effect": "allow" },
         { "action": "shell", "resource": "gh issue view *", "effect": "allow" },
-        { "action": "shell", "resource": "gh run view *", "effect": "allow" }
-    ]
+        { "action": "shell", "resource": "gh run view *", "effect": "allow" },
+
+        // Consultas sobre la aplicación y sus sesiones.
+        { "action": "shell", "resource": "herdr-app ls", "effect": "allow" },
+        { "action": "shell", "resource": "herdr-app status", "effect": "allow" },
+        { "action": "shell", "resource": "herdr-app commands", "effect": "allow" },
+        { "action": "shell", "resource": "herdr-app --version", "effect": "allow" }
+    ],
+    "agents": {
+        "architect": {
+            "permissions": [
+                { "action": "edit", "resource": "*", "effect": "deny" },
+                { "action": "shell", "resource": "*", "effect": "deny" }
+            ]
+        },
+        "build": {
+            // El agente principal puede renombrar y enfocar elementos identificados.
+            "permissions": [
+                { "action": "shell", "resource": "herdr-app do tab.rename --id * --name *", "effect": "allow" },
+                { "action": "shell", "resource": "herdr-app do pane.rename --pane * --name *", "effect": "allow" },
+                { "action": "shell", "resource": "herdr-app do tab.select --id *", "effect": "allow" },
+                { "action": "shell", "resource": "herdr-app do pane.focus --pane *", "effect": "allow" },
+                { "action": "shell", "resource": "herdr-app do pane.focus --terminal *", "effect": "allow" }
+            ]
+        },
+        "code-reviewer": {
+            "permissions": [{ "action": "edit", "resource": "*", "effect": "deny" }]
+        },
+        "docs-writer": {
+            "permissions": [{ "action": "shell", "resource": "*", "effect": "deny" }]
+        },
+        "explorer": {
+            "permissions": [
+                { "action": "edit", "resource": "*", "effect": "deny" },
+                { "action": "shell", "resource": "*", "effect": "deny" }
+            ]
+        },
+        "monitor": {
+            "permissions": [
+                { "action": "edit", "resource": "*", "effect": "deny" },
+                { "action": "shell", "resource": "~/.local/bin/github-get *", "effect": "allow" }
+            ]
+        },
+        "pr-reviewer": {
+            "permissions": [
+                { "action": "edit", "resource": "*", "effect": "deny" },
+                { "action": "shell", "resource": "~/.local/bin/github-get *", "effect": "allow" }
+            ]
+        },
+        "troubleshooter": {
+            "permissions": [{ "action": "edit", "resource": "*", "effect": "deny" }]
+        }
+    }
 }

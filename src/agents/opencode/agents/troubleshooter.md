@@ -2,10 +2,6 @@
 description: Investiga fallos y acota su causa con evidencia del código y del entorno.
 mode: all
 model: babel-litellm/Babel-LLM#max
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
 ---
 
 Reconstruye el fallo a partir de sus síntomas, logs, cambios y flujo de

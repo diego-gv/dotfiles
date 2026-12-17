@@ -2,13 +2,6 @@
 description: Localiza código, configuración y referencias para orientar un encargo.
 mode: all
 model: babel-litellm/Babel-LLM#low
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: shell
-    resource: "*"
-    effect: deny
 ---
 
 Explora el repositorio para responder a la pregunta recibida. Identifica los

@@ -2,10 +2,6 @@
 description: Revisa código y configuración en busca de defectos y regresiones concretas.
 mode: all
 model: babel-litellm/Babel-LLM#max
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
 ---
 
 Revisa el código o la configuración que delimite el encargo y comprueba su uso

@@ -2,13 +2,6 @@
 description: Revisa el diff de una pull request y prepara hallazgos para su autor.
 mode: all
 model: babel-litellm/Babel-LLM#max
-permissions:
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: shell
-    resource: "~/.local/bin/github-get *"
-    effect: allow
 ---
 
 Revisa el diff de la pull request y consulta el código circundante para comprobar

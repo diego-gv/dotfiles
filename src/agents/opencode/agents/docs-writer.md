@@ -2,10 +2,6 @@
 description: Redacta o ajusta textos de documentación con el contenido y tono indicados.
 mode: all
 model: babel-litellm/Babel-LLM#low
-permissions:
-  - action: shell
-    resource: "*"
-    effect: deny
 ---
 
 Redacta o ajusta el texto solicitado para la audiencia indicada. Conserva el
