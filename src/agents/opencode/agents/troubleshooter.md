@@ -6,9 +6,6 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
-  - action: shell
-    resource: "*"
-    effect: ask
 ---
 
 Reconstruye el fallo a partir de sus síntomas, logs, cambios y flujo de

@@ -25,8 +25,10 @@ create_symlinks() {
         ["starship/starship.toml"]="${XDG_CONFIG_HOME}/starship/starship.toml"
         ["fzf/fzf-preview.zsh"]="${XDG_CONFIG_HOME}/fzf/fzf-preview.sh"
         ["bat/config"]="${XDG_CONFIG_HOME}/bat/config"
+        ["bin/github-get"]="${HOME}/.local/bin/github-get"
         ["agents/AGENTS.md"]="${XDG_CONFIG_HOME}/opencode/AGENTS.md"
         ["agents/opencode/agents"]="${XDG_CONFIG_HOME}/opencode/agents"
+        ["agents/opencode/opencode.jsonc"]="${XDG_CONFIG_HOME}/opencode/opencode.jsonc"
     )
 
     local i=""

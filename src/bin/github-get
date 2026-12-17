@@ -1,0 +1,10 @@
+#!/bin/bash -p
+
+endpoint_pattern='^[A-Za-z0-9][A-Za-z0-9._~/%-]*(\?[A-Za-z0-9._~%&=+,:@/-]+)?$'
+
+if [[ $# -ne 1 || ! $1 =~ $endpoint_pattern || ${1%%\?*} == graphql ]]; then
+    printf 'Usage: %s <relative GitHub REST API endpoint>\n' "${0##*/}" >&2
+    exit 2
+fi
+
+exec /usr/bin/gh api --hostname github.com --method GET -- "$1"

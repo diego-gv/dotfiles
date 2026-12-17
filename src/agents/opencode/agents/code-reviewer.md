@@ -6,9 +6,6 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
-  - action: shell
-    resource: "*"
-    effect: ask
 ---
 
 Revisa el código o la configuración que delimite el encargo y comprueba su uso

@@ -1,0 +1,50 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "permissions": [
+        // Pide confirmación para los comandos que queden fuera de esta lista.
+        { "action": "shell", "resource": "*", "effect": "ask" },
+
+        // Búsqueda e inspección local. Usa -- antes de los argumentos variables.
+        { "action": "shell", "resource": "pwd", "effect": "allow" },
+        { "action": "shell", "resource": "ls", "effect": "allow" },
+        { "action": "shell", "resource": "ls -la", "effect": "allow" },
+        { "action": "shell", "resource": "ls -- *", "effect": "allow" },
+        { "action": "shell", "resource": "rg --files", "effect": "allow" },
+        { "action": "shell", "resource": "rg --files -- *", "effect": "allow" },
+        { "action": "shell", "resource": "rg -- *", "effect": "allow" },
+        { "action": "shell", "resource": "rg -n -- *", "effect": "allow" },
+        { "action": "shell", "resource": "git grep -- *", "effect": "allow" },
+        { "action": "shell", "resource": "stat -- *", "effect": "allow" },
+
+        // Consultas de Git. Para leer un diff completo, desactiva los programas externos y textconv.
+        { "action": "shell", "resource": "git status", "effect": "allow" },
+        { "action": "shell", "resource": "git status *", "effect": "allow" },
+        { "action": "shell", "resource": "git diff --stat", "effect": "allow" },
+        { "action": "shell", "resource": "git diff --name-only", "effect": "allow" },
+        { "action": "shell", "resource": "git diff --name-status", "effect": "allow" },
+        { "action": "shell", "resource": "git diff --cached --stat", "effect": "allow" },
+        { "action": "shell", "resource": "git diff --no-ext-diff --no-textconv", "effect": "allow" },
+        { "action": "shell", "resource": "git diff --no-ext-diff --no-textconv -- *", "effect": "allow" },
+        { "action": "shell", "resource": "git diff --cached --no-ext-diff --no-textconv", "effect": "allow" },
+        { "action": "shell", "resource": "git log --oneline", "effect": "allow" },
+        { "action": "shell", "resource": "git log --oneline -- *", "effect": "allow" },
+        { "action": "shell", "resource": "git show --stat", "effect": "allow" },
+        { "action": "shell", "resource": "git rev-parse --show-toplevel", "effect": "allow" },
+        { "action": "shell", "resource": "git ls-files", "effect": "allow" },
+        { "action": "shell", "resource": "git ls-files -- *", "effect": "allow" },
+        { "action": "shell", "resource": "git branch --list", "effect": "allow" },
+        { "action": "shell", "resource": "git tag --list", "effect": "allow" },
+        { "action": "shell", "resource": "git worktree list", "effect": "allow" },
+
+        // Consultas de GitHub. Los agentes autorizados usan github-get para acceder a la API.
+        { "action": "shell", "resource": "gh pr status", "effect": "allow" },
+        { "action": "shell", "resource": "gh pr view", "effect": "allow" },
+        { "action": "shell", "resource": "gh pr view *", "effect": "allow" },
+        { "action": "shell", "resource": "gh pr diff", "effect": "allow" },
+        { "action": "shell", "resource": "gh pr diff *", "effect": "allow" },
+        { "action": "shell", "resource": "gh pr checks", "effect": "allow" },
+        { "action": "shell", "resource": "gh pr checks *", "effect": "allow" },
+        { "action": "shell", "resource": "gh issue view *", "effect": "allow" },
+        { "action": "shell", "resource": "gh run view *", "effect": "allow" }
+    ]
+}
