@@ -164,4 +164,4 @@ Para criterio técnico detallado en dominios específicos, consulta las skills c
 * **`testing-and-validation`**: Evaluación de impacto, cobertura, casos límite y validación de comportamiento.
 * **`python-code-review`**: Revisión de código, checklist y clasificación de hallazgos.
 
-Si el usuario pide delegar trabajo o usar varios agentes, consulta `delegate-agents` para seleccionar los roles y coordinar las tareas.
+Consulta `delegate-agents` si el usuario pide delegar trabajo o usar varios agentes, o si el encargo tiene tareas independientes o se beneficiaría de una segunda revisión.
